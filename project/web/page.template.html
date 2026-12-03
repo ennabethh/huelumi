@@ -1,0 +1,752 @@
+<meta charset="utf-8">
+<title>Huelumi</title>
+<link rel="icon" href="__FAVICON__">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product, confident and calm
+   IDEA a Wi-Fi survey and mesh planner laid over your own HDB floor plan, at night
+   PICTURE the live signal map, drawn large; routers draggable, rooms numbered on it
+   COLOUR plum-black ground, white ink, rose accent, amber and lime from the logo arcs
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT nav; headline; map + room report left / controls right (stack on phone); features; steps; guide; FAQ */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--panel2:#2b1b33;--line:#3d2b47;--ink:#fbf7fc;--soft:#c9bcd2;--dusk:#8f7aa8;--rose:#ff8fa3;--amber:#ffb23e;--lime:#c6e84b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav.band{padding-block:18px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.logo svg{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #4a3354}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--soft);flex-wrap:wrap}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--ink)}
+@media(max-width:600px){nav ul{gap:14px;font-size:14px}}
+.hero{padding-top:8px}
+h1{font:600 clamp(34px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch}
+.lede{color:var(--soft);margin:0;max-width:62ch;font-size:17px}
+h2{font:600 clamp(28px,3.4vw,38px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:62ch}
+.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:28px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.left{display:grid;gap:14px}
+.stage{position:relative;background:#0d0710;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas.edit{cursor:crosshair}
+.pill{position:absolute;left:12px;top:12px;background:rgba(26,15,31,.88);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--soft);pointer-events:none}
+.pill b{color:var(--ink);font-weight:600}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(13,7,16,.86);padding:24px}
+.overlay p{margin:6px 0;color:var(--soft)}
+.bar{height:6px;width:min(280px,70vw);background:var(--line);border-radius:3px;overflow:hidden;margin:10px auto 0}
+.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .2s}
+.tip{position:absolute;pointer-events:none;background:rgba(26,15,31,.92);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap;transform:translate(12px,-120%)}
+.legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.legend .ramp{flex:1;height:10px;border-radius:5px}
+.panel{display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.card-head h3{margin:0}
+.card-head span{color:var(--soft);font-size:13px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:12px 10px}
+.fig{display:grid;gap:2px;align-content:start}
+.fig b{font:600 clamp(22px,2.6vw,28px)/1 "Inter Tight",Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--soft)}
+.quality{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
+.quality i{display:block;height:100%;transition:width .25s}
+.qkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px 12px;font-size:13px;color:var(--soft)}
+.qkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.muted{color:var(--soft);font-size:14px;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--dusk)}
+.btn:focus-visible,.sw:focus-visible,.chip:focus-visible,.seg button:focus-visible,.rt:focus-visible,.star:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.btn.primary{background:var(--rose);color:#2a0f1a;border-color:var(--rose);font-weight:600}
+.btn[disabled]{opacity:.5;cursor:default}
+.grow{flex:1}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 6px;cursor:pointer;min-height:44px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lbl{font-size:13px;color:var(--soft);margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.routers{display:grid;gap:8px;margin-bottom:12px}
+.rt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:14px Inter,sans-serif;text-align:left;cursor:pointer}
+.rt[aria-pressed=true]{border-color:var(--rose);background:#3a2333}
+.rt i{width:16px;height:16px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.rt small{display:block;color:var(--soft);font-size:13px}
+.rt small.bad{color:#ff9b8a}
+.rt .x{border:0;background:transparent;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:6px}
+.rt .x:hover{background:var(--panel2);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px Inter,sans-serif;cursor:pointer;min-height:44px}
+.sw i{width:16px;height:16px;border-radius:3px;border:1px solid #fff4}
+.sw[aria-pressed=true]{border-color:var(--rose);background:#3a2333}
+input[type=range]{width:100%;accent-color:var(--rose)}
+label.up{position:relative;overflow:hidden}
+label.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+details.more summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.more summary::after{content:"+";color:var(--soft);font-size:20px;line-height:1}
+details.more[open] summary::after{content:"−"}
+.rooms{display:grid;gap:6px}
+.room{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 40px;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel2)}
+.room .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter,sans-serif;background:var(--ink);color:var(--bg)}
+.room input{background:transparent;border:1px solid transparent;color:var(--ink);font:500 15px Inter,sans-serif;padding:6px 6px;border-radius:6px;width:100%}
+.room input:hover{border-color:var(--line)}
+.room input:focus{outline:none;border-color:var(--rose)}
+.room .val{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--soft);text-align:right}
+.room .val b{color:var(--ink);font-weight:600}
+.grade{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;color:#1a0f1f;white-space:nowrap;background:var(--c)}
+.star{border:0;background:transparent;color:var(--dusk);font-size:20px;cursor:pointer;width:40px;height:40px;border-radius:8px;line-height:1}
+.star[aria-pressed=true]{color:var(--amber)}
+.star:hover{background:var(--panel)}
+@media(max-width:560px){.room{grid-template-columns:28px minmax(0,1fr) auto 40px}.room .val{display:none}}
+.saved{display:grid;gap:6px;margin-top:10px}
+.saved div{display:flex;gap:8px;align-items:center}
+.saved button.ld{flex:1;text-align:left;justify-content:flex-start}
+.share-out{width:100%;margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font:14px Inter,sans-serif}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.features{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.feat svg{width:40px;height:40px;margin-bottom:14px}
+.feat p{margin:0;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:2px solid var(--line);padding-top:16px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#2a0f1a;font-weight:600;margin-bottom:12px}
+.step p{margin:0;color:var(--soft)}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
+.scale{display:grid;gap:8px}
+.lvl{display:grid;grid-template-columns:14px max-content minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.lvl i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.lvl b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvl span{color:var(--soft)}
+@media(max-width:560px){.lvl{grid-template-columns:14px minmax(0,1fr)}.lvl span{grid-column:2}}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--soft);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;color:var(--soft)}
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
+footer .logo{font-size:18px;color:var(--ink)}
+footer .logo svg{width:28px;height:28px;border-radius:8px}
+</style>
+
+<nav class="band"><div class="wrap">
+  <a class="logo" href="#top">__MARK__Huelumi</a>
+  <ul><li><a href="#try">Planner</a></li><li><a href="#why">Why Huelumi</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul>
+</div></nav>
+
+<section class="band hero" id="top"><div class="wrap" id="try">
+  <h1>Plan your home Wi-Fi before you drill a single hole.</h1>
+  <p class="lede">Load your HDB floor plan and see the signal in every room instantly. Find the best router spot, plan mesh nodes around the bomb shelter, and check every room before you move in.</p>
+
+  <div class="app">
+    <div class="left">
+      <div class="stage" id="stage">
+        <canvas id="cv" width="1024" height="1024" aria-label="Wi-Fi signal map. Drag a router to move it."></canvas>
+        <div class="pill" id="pill" hidden>Updated in <b id="ms">–</b></div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="overlay" id="ov"><div><h3 id="ovT">Getting Huelumi ready…</h3><p id="ovP">Loading</p><div class="bar"><i id="ovBar"></i></div></div></div>
+      </div>
+      <div class="legend"><span>Weak</span><div class="ramp" id="ramp"></div><span>Strong</span></div>
+
+      <div class="card">
+        <div class="card-head"><h3>Room by room</h3><span>Star the rooms that matter most</span></div>
+        <div class="rooms" id="rooms"></div>
+        <p class="muted" id="roomTip"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <div class="figs">
+          <div class="fig"><b id="fGood">–</b><span id="fGoodL">Good for video calls</span></div>
+          <div class="fig"><b id="fDead">–</b><span>Dead zones</span></div>
+          <div class="fig"><b id="fHere">–</b><span id="fHereL">Signal here</span></div>
+          <div class="fig"><b id="fSpeed">–</b><span>Speed here</span></div>
+        </div>
+        <div class="quality" id="qbar"></div>
+        <div class="qkey" id="qkey"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Routers</h3><span id="rtCount">1 of 3</span></div>
+        <div class="routers" id="routerList"></div>
+        <div class="row">
+          <button class="btn primary grow" id="bBest">Find the best spot</button>
+          <button class="btn grow" id="bMesh">Add mesh node</button>
+        </div>
+        <p class="muted" id="bestMsg">Drag a router on the map, or let Huelumi place it.</p>
+      </div>
+
+      <div class="card">
+        <h3>Floor plan</h3>
+        <div class="row" id="samples" role="group" aria-label="Sample floor plans"></div>
+        <div class="row" style="margin-top:10px">
+          <label class="btn up">Upload your floor plan<input type="file" id="fUp" accept="image/*"></label>
+        </div>
+        <p class="muted" id="upMsg">A clear plan image with dark walls on a light background works best.</p>
+      </div>
+
+      <div class="card">
+        <h3>Your setup</h3>
+        <p class="lbl">What do you need Wi-Fi for?</p>
+        <div class="seg" id="goalSeg" role="group" aria-label="Wi-Fi needs">
+          <button data-v="-75">Browsing</button><button data-v="-67" aria-pressed="true">Video calls</button><button data-v="-60">4K & gaming</button>
+        </div>
+        <p class="lbl">Router strength</p>
+        <div class="seg" id="txSeg" role="group" aria-label="Router strength">
+          <button data-v="-3">Basic</button><button data-v="0" aria-pressed="true">Standard</button><button data-v="3">High-power</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <details class="more" id="editBox">
+          <summary>Edit walls</summary>
+          <div class="row" id="swatches" style="margin-top:12px"></div>
+          <div class="row" style="margin-top:10px">
+            <label for="brush" style="font-size:14px;color:var(--soft);white-space:nowrap">Brush size</label>
+            <input type="range" id="brush" min="1" max="8" value="3" style="flex:1">
+          </div>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" id="bUndo" disabled>Undo</button>
+            <button class="btn" id="bReset">Restore plan</button>
+            <button class="btn" id="bClear">Start from empty</button>
+          </div>
+          <p class="muted">Add a wall you plan to build or remove one you plan to hack, and watch the coverage change.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Save and share</h3>
+        <div class="row">
+          <button class="btn" id="bSave">Save this setup</button>
+          <button class="btn" id="bShare">Copy share link</button>
+          <button class="btn" id="bPng">Download image</button>
+        </div>
+        <input class="share-out" id="shareOut" readonly hidden aria-label="Share link">
+        <p class="muted" id="saveMsg">Setups are saved in this browser only.</p>
+        <div class="saved" id="savedList"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="why"><div class="wrap">
+  <h2>Why Huelumi</h2>
+  <p class="sub">Generic Wi-Fi advice assumes plasterboard walls. HDB flats are built from reinforced concrete, and the household shelter is designed to stop far more than radio waves.</p>
+  <div class="features">
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#fbf7fc" stroke-linejoin="round"/><path d="M8 20h10M24 20h8M20 8v8M20 24v8" stroke="#fbf7fc"/><rect x="24" y="24" width="8" height="8" fill="#fbf7fc" stroke="none"/></svg><h3>Built for HDB flats</h3><p>Drywall, brick, glass and reinforced concrete each weaken the signal differently. Huelumi treats them that way, so shelter walls show up as the dead zones they really are.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="28" r="5" stroke="#ff8fa3"/><circle cx="29" cy="12" r="5" stroke="#ffb23e"/><path d="M15 25l10-10" stroke="#c6e84b" stroke-dasharray="3 4"/></svg><h3>Mesh planning</h3><p>Add mesh nodes and Huelumi places each one where it fills the most gaps while still holding a strong link back to your main router.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 10h24M8 20h24M8 30h24" stroke="#c6e84b"/><circle cx="8" cy="10" r="1" stroke="#c6e84b"/></svg><h3>Room-by-room report</h3><p>Every room gets a grade and an expected speed. Star your home office or bedroom and placement favours those rooms.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M22 4 10 22h10l-2 14 12-18H20z" stroke="#ffb23e" stroke-linejoin="round"/></svg><h3>Instant, as you drag</h3><p>The map redraws in milliseconds while you move a router, so you can try a dozen spots in seconds.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l8 8v24H10z" stroke="#ff8fa3"/><path d="M24 4v8h8M16 22h10M16 28h10" stroke="#ff8fa3"/></svg><h3>Your plan, not a template</h3><p>Upload the floor plan from your BTO brochure or resale listing. Huelumi reads the walls and ignores the furniture.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3" stroke="#fbf7fc"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" stroke="#fbf7fc"/></svg><h3>Private, and easy to share</h3><p>Everything runs in your browser, with no account. Share a link with your family or contractor when you want a second opinion.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Three steps, about a minute.</p>
+  <div class="steps">
+    <div class="step"><h3>Load your floor plan</h3><p>Pick a sample flat or upload an image of your own plan. Huelumi reads the walls, how thick they are and where the rooms are.</p></div>
+    <div class="step"><h3>Place your router</h3><p>Drag it to where your fibre point is, or let Huelumi find the spot that covers your starred rooms best.</p></div>
+    <div class="step"><h3>Fix the weak rooms</h3><p>Check the room report. If a room is still weak, add a mesh node and Huelumi will place it for you.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap guide">
+  <div>
+    <h2>Reading the map</h2>
+    <p class="sub" style="margin-bottom:0">Signal strength is measured in dBm. Numbers closer to zero are stronger, so −45 dBm beats −75 dBm. Speeds are typical for a Wi-Fi 6 router on 2.4 GHz and depend on your devices and broadband plan.</p>
+  </div>
+  <div class="scale" id="scale"></div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq">
+    <details open><summary>Why is the signal so weak behind the bomb shelter?</summary><p>The household shelter has thick reinforced-concrete walls and a steel door. A single concrete wall can cut Wi-Fi strength by 90% or more, so rooms behind it often need their own mesh node.</p></details>
+    <details><summary>Where should a mesh node go?</summary><p>Between the main router and the weak rooms, not inside them. The node needs a good signal from the main router to pass on. Huelumi shows that link as a line on the map and warns you when it is too weak.</p></details>
+    <details><summary>Can I use my own floor plan?</summary><p>Yes. Upload a picture or screenshot of your plan. Walls are read from the drawing, and furniture, labels and door swings are ignored. If something is read wrongly, open Edit walls to fix it.</p></details>
+    <details><summary>Is my floor plan uploaded anywhere?</summary><p>No. The plan is read and the map is calculated inside your browser. Share links carry the plan in the link itself, so nothing is stored on a server.</p></details>
+    <details><summary>Does it cover 5 GHz Wi-Fi?</summary><p>Huelumi maps 2.4 GHz, the band that reaches furthest through walls. 5 GHz is faster but fades sooner, so expect its coverage to be smaller than what you see here.</p></details>
+    <details><summary>How exact is the map?</summary><p>Huelumi estimates how much signal each wall absorbs on the way from the router. It does not account for furniture, people or reflections, so use it to compare spots and find likely dead zones rather than as a guarantee.</p></details>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cta">
+  <h2>Find your flat's best router spot.</h2>
+  <a class="btn primary" href="#try">Open the planner</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="logo" href="#top">__MARK__Huelumi</a>
+  <span>© 2026 Huelumi</span>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.22.0/tf.min.js"></script>
+<script>
+{
+const S = 128, SC = 8, DMIN = -90, DMAX = -30;
+const LOSS = [0, 3, 6, 18];
+const hexLut = h => { const a = new Uint8Array(h.length / 2); for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; };
+const TURBO = hexLut("__TURBO__");
+const WALLC = [null, [143, 122, 168], [203, 191, 212], [251, 247, 252]];
+const MATS = [["Router", null], ["Eraser", "#0d0710"], ["Drywall / door", "rgb(143,122,168)"], ["Brick / glass", "rgb(203,191,212)"], ["Concrete", "rgb(251,247,252)"]];
+const BANDS = [[-50, "Excellent", "#ff5a36", "4K streaming and big downloads"], [-60, "Very good", "#ffb23e", "Smooth streaming and gaming"], [-67, "Good", "#c6e84b", "Reliable video calls"], [-75, "Fair", "#3fd0c9", "Browsing and messaging, video may stutter"], [-85, "Weak", "#3d6fe0", "Slow and drops out"], [-999, "Dead zone", "#8a5cc0", "No usable connection"]];
+const SPEED = [[-50, 350], [-55, 290], [-60, 230], [-65, 160], [-67, 140], [-70, 100], [-75, 55], [-80, 20], [-85, 5], [-90, 0]];
+const GOALS = { "-75": "Good for browsing", "-67": "Good for video calls", "-60": "Good for 4K & gaming" };
+const RCOL = ["#ff8fa3", "#ffb23e", "#c6e84b"], BACKHAUL = -70, MAXR = 3;
+const SAMPLES = [254, 23, 378, 136, 88, 45];
+const $ = id => document.getElementById(id);
+const dbm = v => String(Math.round(v)).replace("-", "−");
+const band = v => BANDS.find(b => v >= b[0]);
+const speed = v => { if (v >= SPEED[0][0]) return SPEED[0][1]; for (let k = 1; k < SPEED.length; k++) if (v >= SPEED[k][0]) { const [a, sa] = SPEED[k - 1], [b, sb] = SPEED[k]; return sb + (sa - sb) * (v - b) / (a - b); } return 0; };
+const fmtSpeed = v => { const s = speed(v); return s < 1 ? "none" : `${s >= 100 ? Math.round(s / 10) * 10 : Math.round(s)} Mbps`; };
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const inFrame = (() => { try { return window.top !== window; } catch (e) { return true; } })();
+
+__CORE__
+
+// ---------- state ----------
+const cv = $("cv"), ctx = cv.getContext("2d"), img = ctx.createImageData(S, S), off = document.createElement("canvas");
+off.width = off.height = S; const octx = off.getContext("2d");
+let art = null, artOn = false, mat, inside, main, orig, ai = null, tool = 0, brush = 3, undo = [];
+let routers = [{ x: 64, y: 64, map: null }], sel = 0, goal = -67, tx = 0;
+let rooms = { lab: new Int16Array(S * S), list: [] }, roomMeta = {};   // roomMeta[index] = {name, star}
+let busy = false, pending = false, ready = false, noNet = false, searching = false;
+
+// ---------- plan geometry ----------
+function computeInside() {           // inside the flat = air not reachable from the map edge, with door gaps closed
+  const R = 4, blocked = new Uint8Array(S * S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x])
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < S && xx < S) blocked[yy * S + xx] = 1; }
+  const out = new Int16Array(S * S).fill(-1), q = [];
+  for (let i = 0; i < S; i++) for (const j of [i, (S - 1) * S + i, i * S, i * S + S - 1]) if (!blocked[j] && out[j] < 0) { out[j] = 0; q.push(j); }
+  for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (!blocked[k] && out[k] < 0) { out[k] = 0; q.push(k); } } }
+  for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S; if (out[j] > R) continue; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (!mat[k] && out[k] < 0) { out[k] = out[j] + 1; q.push(k); } } }
+  inside = new Uint8Array(S * S); let n = 0;
+  for (let i = 0; i < S * S; i++) if (!mat[i] && out[i] < 0) { inside[i] = 1; n++; }
+  if (n < 400) { n = 0; for (let i = 0; i < S * S; i++) { inside[i] = mat[i] ? 0 : 1; n += inside[i]; } }
+  findMain(false);
+  computeRooms();
+}
+function findMain(move) {             // largest open area = main living space (never the shelter)
+  const comp = new Int32Array(S * S), size = [0]; let id = 0;
+  for (let i = 0; i < S * S; i++) if (inside[i] && !comp[i]) {
+    id++; size[id] = 0; const st = [i]; comp[i] = id;
+    while (st.length) { const j = st.pop(), y = (j / S) | 0, x = j % S; size[id]++;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const q = yy * S + xx; if (inside[q] && !comp[q]) { comp[q] = id; st.push(q); } } }
+  }
+  let big = 1; for (let k = 2; k <= id; k++) if (size[k] > size[big]) big = k;
+  main = new Uint8Array(S * S); let cx = 0, cy = 0, n = 0;
+  for (let i = 0; i < S * S; i++) if (comp[i] === big) { main[i] = 1; cx += i % S; cy += (i / S) | 0; n++; }
+  if (!move) return;
+  cx /= Math.max(n, 1); cy /= Math.max(n, 1);
+  let best = [64, 64], bd = 1e9;
+  for (let i = 0; i < S * S; i++) if (main[i]) { const d = (i % S - cx) ** 2 + (((i / S) | 0) - cy) ** 2; if (d < bd) { bd = d; best = [i % S, (i / S) | 0]; } }
+  routers = [{ x: best[0], y: best[1], map: null }]; sel = 0;
+}
+function computeRooms() {             // rooms = open areas separated by walls once door gaps are closed
+  const R = 3, near = new Uint8Array(S * S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x])
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < S && xx < S) near[yy * S + xx] = 1; }
+  const lab = new Int16Array(S * S), q = []; let id = 0; const sizes = [0];
+  for (let i = 0; i < S * S; i++) if (inside[i] && !near[i] && !lab[i]) {
+    id++; let n = 0; const st = [i]; lab[i] = id; const cells = [];
+    while (st.length) { const j = st.pop(), y = (j / S) | 0, x = j % S; n++; cells.push(j);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !near[k] && !lab[k]) { lab[k] = id; st.push(k); } } }
+    if (n < 12) { for (const j of cells) lab[j] = 0; id--; } else { sizes.push(n); for (const j of cells) q.push(j); }
+  }
+  for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S;   // grow seeds to fill each room up to its walls
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !lab[k]) { lab[k] = lab[j]; q.push(k); } } }
+  const area = new Int32Array(id + 1), sx = new Float64Array(id + 1), sy = new Float64Array(id + 1);
+  for (let i = 0; i < S * S; i++) if (lab[i]) { area[lab[i]]++; sx[lab[i]] += i % S; sy[lab[i]] += (i / S) | 0; }
+  let list = [];
+  for (let k = 1; k <= id; k++) if (area[k] >= 70) {
+    // label point: the room cell furthest from its edge
+    let best = -1, bp = 0; const dist = new Int16Array(S * S).fill(-1), qq = [];
+    for (let i = 0; i < S * S; i++) if (lab[i] === k) { const y = (i / S) | 0, x = i % S; if (x === 0 || y === 0 || x === S - 1 || y === S - 1 || lab[i - 1] !== k || lab[i + 1] !== k || lab[i - S] !== k || lab[i + S] !== k) { dist[i] = 0; qq.push(i); } }
+    for (let h = 0; h < qq.length; h++) { const j = qq[h], y = (j / S) | 0, x = j % S; if (dist[j] > best) { best = dist[j]; bp = j; } for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const t = yy * S + xx; if (lab[t] === k && dist[t] < 0) { dist[t] = dist[j] + 1; qq.push(t); } } }
+    // shelter: small room whose walls are mostly concrete
+    let wc = 0, w3 = 0;
+    for (let i = 0; i < S * S; i++) if (lab[i] === k) { for (const d of [1, -1, S, -S]) { const t = i + d; if (t >= 0 && t < S * S && mat[t]) { wc++; if (mat[t] === 3) w3++; } } }
+    list.push({ id: k, area: area[k], lx: bp % S, ly: (bp / S) | 0, cy: sy[k] / area[k], cx: sx[k] / area[k], shelter: area[k] < 700 && wc > 0 && w3 / wc > 0.75, conc: wc ? w3 / wc : 0 });
+  }
+  const sh = list.filter(r => r.shelter).sort((a, b) => b.conc - a.conc);
+  sh.slice(1).forEach(r => { r.shelter = false; });
+  const remap = new Int16Array(id + 1);
+  list.sort((a, b) => (Math.round(a.cy / 24) - Math.round(b.cy / 24)) || (a.cx - b.cx));
+  list.forEach((r, n) => { remap[r.id] = n + 1; r.no = n + 1; });
+  for (let i = 0; i < S * S; i++) lab[i] = remap[lab[i]];
+  const biggest = list.reduce((m, r) => (r.area > (m ? m.area : 0) ? r : m), null);
+  list.forEach(r => { r.auto = r.shelter ? "Household shelter" : r === biggest ? "Living and dining" : `Room ${r.no}`; });
+  rooms = { lab, list };
+}
+
+// ---------- signal ----------
+function combined() {
+  const out = new Float32Array(S * S).fill(DMIN);
+  for (const r of routers) if (r.map) for (let i = 0; i < S * S; i++) { const v = r.map[i] + tx; if (v > out[i]) out[i] = v; }
+  for (let i = 0; i < S * S; i++) out[i] = Math.min(DMAX, Math.max(DMIN, out[i]));
+  return out;
+}
+const weights = () => { const w = new Float32Array(S * S); for (let i = 0; i < S * S; i++) if (inside[i]) { const r = rooms.lab[i]; w[i] = r && roomMeta[r] && roomMeta[r].star ? 3 : 1; } return w; };
+const coverage = v => { let g = 0, n = 0; for (let i = 0; i < S * S; i++) if (inside[i]) { n++; if (v[i] >= goal) g++; } return g / Math.max(n, 1); };
+
+async function update() {
+  if (!ready) return;
+  if (busy) { pending = true; return; }
+  busy = true;
+  do {
+    pending = false;
+    const t0 = performance.now(); let ran = 0;
+    for (const r of routers) if (!r.map) { r.map = noNet ? simulate(mat, r.x, r.y) : await predict(mat, r.x, r.y); ran++; }
+    if (ran && !noNet) $("ms").textContent = `${Math.max(1, Math.round((performance.now() - t0) / ran))} ms`;
+    ai = combined(); draw(); stats(); renderRouters(); renderRooms();
+  } while (pending);
+  busy = false;
+}
+const invalidate = () => { for (const r of routers) r.map = null; };
+
+// ---------- drawing ----------
+const wallCv = document.createElement("canvas"); wallCv.width = wallCv.height = S;
+const wctx = wallCv.getContext("2d"), wimg = wctx.createImageData(S, S), heat = new Float32Array(S * S);
+function draw() {
+  const R = cv.width, d = img.data, u = R / 512;
+  if (ai) {                          // fill wall cells from open neighbours so smoothing doesn't bleed halos
+    heat.set(ai);
+    let todo = []; for (let i = 0; i < S * S; i++) if (mat[i]) todo.push(i);
+    const known = new Uint8Array(S * S); for (let i = 0; i < S * S; i++) known[i] = mat[i] ? 0 : 1;
+    for (let pass = 0; pass < 6 && todo.length; pass++) {
+      const next = [], got = [];
+      for (const i of todo) { const y = (i / S) | 0, x = i % S; let s = 0, n = 0;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const q = yy * S + xx; if (known[q]) { s += heat[q]; n++; } }
+        if (n) got.push([i, s / n]); else next.push(i); }
+      for (const [i, v] of got) { heat[i] = v; known[i] = 1; }
+      todo = next;
+    }
+  }
+  for (let i = 0; i < S * S; i++) {
+    let c = [13, 7, 16];
+    if (ai) { const t = Math.min(255, Math.max(0, (heat[i] - DMIN) / (DMAX - DMIN) * 255)) | 0; c = [TURBO[t * 3], TURBO[t * 3 + 1], TURBO[t * 3 + 2]]; }
+    d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255;
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(off, 0, 0, R, R);
+  if (art && artOn) ctx.drawImage(art.canvas, art.gx * SC, art.gy * SC, art.gw * SC, art.gh * SC);
+  else {
+    const w = wimg.data;
+    for (let i = 0; i < S * S; i++) { const c = mat[i] ? WALLC[mat[i]] : null; w[i * 4] = c ? c[0] : 0; w[i * 4 + 1] = c ? c[1] : 0; w[i * 4 + 2] = c ? c[2] : 0; w[i * 4 + 3] = c ? 255 : 0; }
+    wctx.putImageData(wimg, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(wallCv, 0, 0, R, R);
+  }
+  // room numbers
+  ctx.font = `600 ${11 * u}px Inter, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  for (const r of rooms.list) {
+    const x = (r.lx + .5) * SC, y = (r.ly + .5) * SC, star = roomMeta[r.no] && roomMeta[r.no].star;
+    ctx.beginPath(); ctx.arc(x, y, 10 * u, 0, 7); ctx.fillStyle = star ? "#ffb23e" : "rgba(251,247,252,.92)"; ctx.fill();
+    ctx.fillStyle = "#1a0f1f"; ctx.fillText(String(r.no), x, y + .5 * u);
+  }
+  // backhaul links, then routers
+  const m0 = routers[0];
+  routers.forEach((r, k) => { if (!k || !m0.map) return;
+    const v = m0.map[r.y * S + r.x] + tx; ctx.save(); ctx.setLineDash([6 * u, 6 * u]); ctx.lineWidth = 2.5 * u;
+    ctx.strokeStyle = v >= BACKHAUL ? "rgba(198,232,75,.95)" : "rgba(255,110,90,.95)";
+    ctx.beginPath(); ctx.moveTo((m0.x + .5) * SC, (m0.y + .5) * SC); ctx.lineTo((r.x + .5) * SC, (r.y + .5) * SC); ctx.stroke(); ctx.restore(); });
+  routers.forEach((r, k) => {
+    const cx = (r.x + .5) * SC, cy = (r.y + .5) * SC;
+    if (k === sel && routers.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, 13 * u, 0, 7); ctx.strokeStyle = "rgba(251,247,252,.9)"; ctx.lineWidth = 2 * u; ctx.stroke(); }
+    for (const rr of [18, 12]) { ctx.beginPath(); ctx.arc(cx, cy - 3 * u, rr * u, Math.PI * 1.2, Math.PI * 1.8); ctx.strokeStyle = "#fbf7fc"; ctx.lineWidth = 3 * u; ctx.lineCap = "round"; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(cx, cy, 7 * u, 0, 7); ctx.fillStyle = RCOL[k]; ctx.fill(); ctx.lineWidth = 2.5 * u; ctx.strokeStyle = "#1a0f1f"; ctx.stroke();
+  });
+}
+
+// ---------- panels ----------
+function stats() {
+  if (!ai) return;
+  const cnt = BANDS.map(() => 0); let n = 0;
+  for (let i = 0; i < S * S; i++) { if (!inside[i]) continue; n++; cnt[BANDS.findIndex(b => ai[i] >= b[0])]++; }
+  const pct = k => Math.round(cnt[k] / n * 100);
+  $("fGood").textContent = `${Math.round(coverage(ai) * 100)}%`; $("fGoodL").textContent = GOALS[goal];
+  $("fDead").textContent = `${pct(5)}%`;
+  $("qbar").innerHTML = BANDS.map((b, k) => `<i style="width:${cnt[k] / n * 100}%;background:${b[2]}" title="${b[1]}"></i>`).join("");
+  $("qkey").innerHTML = BANDS.map((b, k) => `<span style="--c:${b[2]}">${b[1]} ${pct(k)}%</span>`).join("");
+}
+const rName = k => k ? `Mesh node ${k}` : "Main router";
+function renderRouters() {
+  const m0 = routers[0];
+  $("routerList").innerHTML = routers.map((r, k) => {
+    let sub = "Drag on the map to move";
+    if (k && m0.map) { const v = m0.map[r.y * S + r.x] + tx; sub = v >= BACKHAUL ? `Link to main router ${dbm(v)} dBm · strong` : `Link to main router ${dbm(v)} dBm · too weak, move closer`; }
+    const bad = sub.includes("too weak");
+    return `<div class="rt" role="button" tabindex="0" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${RCOL[k]}"></i><span>${rName(k)}<small class="${bad ? "bad" : ""}">${sub}</small></span>${k ? `<button class="x" data-del="${k}" aria-label="Remove ${rName(k)}">×</button>` : "<span></span>"}</div>`;
+  }).join("");
+  $("rtCount").textContent = `${routers.length} of ${MAXR}`;
+  $("bMesh").disabled = routers.length >= MAXR || searching;
+  $("bBest").textContent = routers.length > 1 ? `Find the best spot for ${rName(sel).toLowerCase()}` : "Find the best spot";
+}
+function roomStats() {
+  const acc = rooms.list.map(() => ({ s: 0, n: 0, g: 0 }));
+  for (let i = 0; i < S * S; i++) { const r = rooms.lab[i]; if (!r || !ai) continue; const a = acc[r - 1]; if (!a) continue; a.s += ai[i]; a.n++; if (ai[i] >= goal) a.g++; }
+  return acc.map(a => ({ avg: a.n ? a.s / a.n : DMIN, good: a.n ? a.g / a.n : 0 }));
+}
+function renderRooms() {
+  if (!ai) return;
+  const st = roomStats(), el = $("rooms");
+  if (!rooms.list.length) { el.innerHTML = ""; $("roomTip").textContent = "No separate rooms found. Rooms appear once the plan has walls around them."; return; }
+  const focus = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.room;
+  if (!focus) el.innerHTML = rooms.list.map((r, k) => {
+    const m = roomMeta[r.no] || {}, s = st[k], b = band(s.avg);
+    return `<div class="room"><span class="no" style="${m.star ? "background:var(--amber)" : ""}">${r.no}</span><input data-room="${r.no}" value="${esc(m.name || r.auto)}" aria-label="Room ${r.no} name"><span class="val"><b>${dbm(s.avg)}</b> dBm · ${fmtSpeed(s.avg)}</span><span class="grade" style="--c:${b[2]}">${b[1]}</span><button class="star" data-star="${r.no}" aria-pressed="${!!m.star}" aria-label="Priority room">${m.star ? "★" : "☆"}</button></div>`;
+  }).join("");
+  const weak = rooms.list.map((r, k) => [r, st[k]]).filter(([r, s]) => s.avg < goal && !r.shelter);
+  $("roomTip").textContent = weak.length
+    ? `${weak.map(([r]) => (roomMeta[r.no] || {}).name || r.auto).join(", ")} ${weak.length > 1 ? "fall" : "falls"} short for ${GOALS[goal].replace("Good for ", "")}. ${routers.length < MAXR ? "Try adding a mesh node." : "Try moving the mesh nodes closer."}`
+    : `Every room meets your needs for ${GOALS[goal].replace("Good for ", "")}.`;
+}
+
+// ---------- placement ----------
+async function bestSpot(k) {           // optimise router k with the others fixed; weighted by starred rooms
+  const w = weights(), others = new Float32Array(S * S).fill(-999);
+  routers.forEach((r, j) => { if (j !== k && r.map) for (let i = 0; i < S * S; i++) others[i] = Math.max(others[i], r.map[i] + tx); });
+  const m0 = k ? routers[0].map : null;
+  const ok = (x, y) => main[y * S + x] && (!m0 || m0[y * S + x] + tx >= BACKHAUL);
+  const scoreMap = v => { let s = 0; for (let i = 0; i < S * S; i++) if (w[i] && Math.max(others[i], Math.min(DMAX, v(i)) + tx) >= goal) s += w[i]; return s; };
+  let best = [routers[k].x, routers[k].y], bestScore = routers[k].map ? scoreMap(i => routers[k].map[i]) : -1, tested = 0;
+  const btn = $("bBest");
+  const grid = (x0, x1, y0, y1, st) => { const c = []; for (let y = y0; y <= y1; y += st) for (let x = x0; x <= x1; x += st) if (x >= 0 && y >= 0 && x < S && y < S && ok(x, y)) c.push([x, y]); return c; };
+  async function run(cands, label) {
+    for (let i = 0; i < cands.length; i += 8) {
+      const chunk = cands.slice(i, i + 8); tested += chunk.length; btn.textContent = `${label}… ${tested} spots`;
+      let maps;
+      if (noNet) maps = chunk.map(([x, y]) => { const a = simulate(mat, x, y); return i2 => a[i2]; });
+      else {
+        const buf = new Float32Array(chunk.length * S * S * 3);
+        chunk.forEach(([x, y], j) => buf.set(encode(mat, x, y), j * S * S * 3));
+        const t = tf.tidy(() => forward(tf.tensor4d(buf, [chunk.length, S, S, 3]))); const v = await t.data(); t.dispose();
+        maps = chunk.map((_, j) => i2 => Math.min(1, Math.max(0, v[j * S * S + i2])) * (DMAX - DMIN) + DMIN);
+      }
+      maps.forEach((m, j) => { const sc = scoreMap(m); if (sc > bestScore) { bestScore = sc; best = chunk[j]; } });
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  await run(grid(6, S - 1, 6, S - 1, 12), "Scanning");
+  const [bx, by] = best;
+  await run(grid(bx - 8, bx + 8, by - 8, by + 8, 4).filter(([x, y]) => x !== bx || y !== by), "Fine-tuning");
+  return best;
+}
+async function place(k, verb) {
+  if (!ready || searching) return;
+  searching = true; $("bBest").disabled = true; $("bMesh").disabled = true;
+  const before = coverage(ai);
+  let x, y;
+  try { [x, y] = await bestSpot(k); }
+  catch (e) { searching = false; $("bBest").disabled = false; renderRouters(); $("bestMsg").textContent = "Couldn't finish the search. Try again or drag the router yourself."; return; }
+  routers[k] = { x, y, map: null }; sel = k;
+  await update();
+  const after = coverage(ai), what = GOALS[goal].replace("Good for ", "").toLowerCase();
+  $("bestMsg").textContent = after > before + 0.005
+    ? `${verb}: ${what} coverage is now ${Math.round(after * 100)}% of the flat, up from ${Math.round(before * 100)}%.`
+    : `That's already the best spot we found: ${Math.round(after * 100)}% of the flat is good for ${what}.`;
+  searching = false; $("bBest").disabled = false; renderRouters();
+}
+
+// ---------- interaction ----------
+const cellAt = ev => { const r = cv.getBoundingClientRect(); return [Math.min(S - 1, Math.max(0, Math.floor((ev.clientX - r.left) / r.width * S))), Math.min(S - 1, Math.max(0, Math.floor((ev.clientY - r.top) / r.height * S)))]; };
+let dragging = false;
+function paint([x, y]) {
+  const r = brush / 2;
+  for (let yy = Math.floor(y - r); yy <= y + r; yy++) for (let xx = Math.floor(x - r); xx <= x + r; xx++)
+    if (yy >= 0 && xx >= 0 && yy < S && xx < S && (xx - x) ** 2 + (yy - y) ** 2 <= r * r + .5) mat[yy * S + xx] = tool - 1;
+  for (const rt of routers) mat[rt.y * S + rt.x] = 0;
+}
+function moveSel([x, y]) { const r = routers[sel]; if (r.x === x && r.y === y) return; r.x = x; r.y = y; r.map = null; update(); }
+cv.addEventListener("pointerdown", ev => {
+  if (!ready || searching) return; cv.setPointerCapture(ev.pointerId); dragging = true;
+  const c = cellAt(ev);
+  if (tool === 0) {
+    let pick = -1, pd = 64; routers.forEach((r, k) => { const d = (r.x - c[0]) ** 2 + (r.y - c[1]) ** 2; if (d < pd) { pd = d; pick = k; } });
+    if (pick >= 0) sel = pick;
+    moveSel(c); renderRouters();
+  } else { undo.push(mat.slice()); if (undo.length > 30) undo.shift(); $("bUndo").disabled = false; artOn = false; paint(c); invalidate(); update(); }
+});
+cv.addEventListener("pointermove", ev => {
+  const c = cellAt(ev);
+  if (dragging && !searching) { if (tool === 0) moveSel(c); else { paint(c); invalidate(); update(); } }
+  showTip(ev, c);
+});
+const end = () => { if (dragging && tool > 0) { computeInside(); renderRooms(); draw(); } dragging = false; };
+cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+cv.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+function showTip(ev, [x, y]) {
+  if (!ai) return;
+  const i = y * S + x, v = ai[i], b = band(v), r = $("stage").getBoundingClientRect(), tip = $("tip"), rm = rooms.lab[i];
+  const roomName = rm ? ((roomMeta[rm] || {}).name || rooms.list[rm - 1].auto) + " · " : "";
+  tip.textContent = mat[i] ? MATS[mat[i] + 1][0] + " wall" : `${roomName}${dbm(v)} dBm · ${b[1]}`;
+  tip.hidden = false; tip.style.left = (ev.clientX - r.left) + "px"; tip.style.top = (ev.clientY - r.top) + "px";
+  if (!mat[i]) { $("fHere").textContent = dbm(v); $("fHereL").textContent = `dBm here · ${b[1]}`; $("fSpeed").textContent = fmtSpeed(v); }
+}
+
+// routers panel
+$("routerList").addEventListener("click", ev => {
+  const del = ev.target.closest("[data-del]");
+  if (del) { if (searching) return; routers.splice(+del.dataset.del, 1); sel = 0; update(); return; }
+  const it = ev.target.closest(".rt"); if (it) { sel = +it.dataset.k; renderRouters(); draw(); }
+});
+$("routerList").addEventListener("keydown", ev => { const it = ev.target.closest(".rt"); if (it && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); sel = +it.dataset.k; renderRouters(); draw(); } });
+$("bBest").onclick = () => place(sel, "Moved");
+$("bMesh").onclick = async () => {
+  if (routers.length >= MAXR || searching || !routers[0].map) return;
+  routers.push({ x: routers[0].x, y: routers[0].y, map: routers[0].map.slice() });
+  await place(routers.length - 1, `Added mesh node ${routers.length - 1}`);
+};
+// rooms panel
+$("rooms").addEventListener("click", ev => { const b = ev.target.closest("[data-star]"); if (!b) return; const k = +b.dataset.star; roomMeta[k] = Object.assign({}, roomMeta[k], { star: !(roomMeta[k] || {}).star }); renderRooms(); draw(); });
+$("rooms").addEventListener("change", ev => { const k = ev.target.dataset.room; if (!k) return; const v = ev.target.value.trim().slice(0, 40); roomMeta[k] = Object.assign({}, roomMeta[k], { name: v || undefined }); ev.target.blur(); renderRooms(); });
+$("rooms").addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.dataset.room) ev.target.blur(); });
+$("rooms").addEventListener("focusout", () => setTimeout(renderRooms, 0));
+// setup
+function segPick(id, fn) { $(id).addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; for (const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); fn(+b.dataset.v); }); }
+segPick("goalSeg", v => { goal = v; if (ai) { stats(); renderRooms(); } });
+segPick("txSeg", v => { tx = v; if (routers[0].map) { ai = combined(); draw(); stats(); renderRouters(); renderRooms(); } });
+// plan
+function setPlan(m, a = null, rts = null) {
+  art = a; artOn = !!a; mat = m; orig = m.slice(); undo = []; roomMeta = {}; $("bUndo").disabled = true;
+  computeInside(); findMain(true);
+  if (rts) { routers = rts.map(([x, y]) => ({ x, y, map: null })); sel = 0; }
+  $("bestMsg").textContent = "Drag a router on the map, or let Huelumi place it."; update();
+}
+function loadSample(k) {
+  seed = SAMPLES[k]; setPlan(genPlan().m);
+  for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", +c.dataset.k === k);
+}
+$("samples").innerHTML = SAMPLES.map((_, k) => `<button class="chip" data-k="${k}" aria-pressed="${k === 0}">Sample ${k + 1}</button>`).join("");
+$("samples").onclick = ev => { const b = ev.target.closest(".chip"); if (b && !searching) loadSample(+b.dataset.k); };
+$("fUp").onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const im = new Image(); $("upMsg").textContent = "Reading your floor plan…";
+  im.onload = () => { setTimeout(() => {
+    const r = imageToMaterial(im), m = r && r.mat, c = [0, 0, 0, 0]; if (m) for (const v of m) c[v]++;
+    URL.revokeObjectURL(im.src);
+    if (!m || c[1] + c[2] + c[3] < 50) { $("upMsg").textContent = "We couldn't find walls in that image. Try a plan with dark wall lines on a light background."; return; }
+    setPlan(m, r.art);
+    for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
+    $("upMsg").textContent = `Loaded ${file.name}. If a wall looks wrong, fix it in Edit walls.`;
+  }, 20); };
+  im.onerror = () => { $("upMsg").textContent = "That file couldn't be opened as an image."; };
+  im.src = URL.createObjectURL(file); e.target.value = "";
+};
+// walls
+$("swatches").innerHTML = MATS.map((m, i) => `<button class="sw" data-i="${i}" aria-pressed="${i === 0}">${m[1] ? `<i style="background:${m[1]}"></i>` : `<i style="background:var(--rose);border-radius:50%"></i>`} ${m[0]}</button>`).join("");
+$("swatches").onclick = ev => { const b = ev.target.closest(".sw"); if (!b) return; tool = +b.dataset.i; for (const s of document.querySelectorAll(".sw")) s.setAttribute("aria-pressed", s === b); cv.classList.toggle("edit", tool > 0); };
+$("editBox").addEventListener("toggle", e => { if (!e.target.open) { tool = 0; cv.classList.remove("edit"); for (const s of document.querySelectorAll(".sw")) s.setAttribute("aria-pressed", s.dataset.i === "0"); } });
+$("brush").oninput = e => { brush = +e.target.value; };
+const wallsChanged = () => { computeInside(); invalidate(); update(); };
+$("bUndo").onclick = () => { if (undo.length) { mat = undo.pop(); artOn = !!art && mat.every((v, i) => v === orig[i]); $("bUndo").disabled = !undo.length; wallsChanged(); } };
+$("bReset").onclick = () => { undo.push(mat.slice()); $("bUndo").disabled = false; mat = orig.slice(); artOn = !!art; wallsChanged(); };
+$("bClear").onclick = () => { undo.push(mat.slice()); $("bUndo").disabled = false; mat = new Uint8Array(S * S); artOn = false; wallsChanged(); };
+
+// ---------- save, share, download ----------
+function encodeSetup() {
+  const runs = []; let i = 0;
+  while (i < S * S) { const v = mat[i]; let n = 1; while (i + n < S * S && mat[i + n] === v && n < 63) n++; runs.push((v << 6) | n); i += n; }
+  let bin = ""; for (const b of runs) bin += String.fromCharCode(b);
+  const meta = { r: routers.map(r => [r.x, r.y]), g: goal, t: tx, m: roomMeta };
+  return "plan=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "&s=" + encodeURIComponent(JSON.stringify(meta));
+}
+function decodeSetup(str) {
+  const p = new URLSearchParams(str), b64 = (p.get("plan") || "").replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(b64 + "===".slice((b64.length + 3) % 4)), m = new Uint8Array(S * S); let i = 0;
+  for (let k = 0; k < bin.length && i < S * S; k++) { const c = bin.charCodeAt(k), v = c >> 6, n = c & 63; m.fill(Math.min(3, v), i, Math.min(S * S, i + n)); i += n; }
+  if (i !== S * S) throw new Error("bad plan");
+  return { m, meta: JSON.parse(p.get("s") || "{}") };
+}
+function applySetup(str) {
+  const { m, meta } = decodeSetup(str);
+  const rts = (meta.r || []).filter(r => Array.isArray(r) && r.length === 2).slice(0, MAXR).map(([x, y]) => [Math.min(S - 1, Math.max(0, x | 0)), Math.min(S - 1, Math.max(0, y | 0))]);
+  goal = [-75, -67, -60].includes(meta.g) ? meta.g : -67; tx = [-3, 0, 3].includes(meta.t) ? meta.t : 0;
+  for (const [id, v] of [["goalSeg", goal], ["txSeg", tx]]) for (const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === v);
+  setPlan(m, null, rts.length ? rts : null);
+  const rm = {}; if (meta.m && typeof meta.m === "object") for (const [k, v] of Object.entries(meta.m)) if (v && typeof v === "object") rm[+k] = { name: typeof v.name === "string" ? v.name.slice(0, 40) : undefined, star: !!v.star };
+  roomMeta = rm;
+  for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
+}
+const SKEY = "huelumi.saved";
+const readSaved = () => { try { return JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch (e) { return []; } };
+function renderSaved() {
+  const list = readSaved();
+  $("savedList").innerHTML = list.map((s, k) => `<div><button class="btn ld" data-load="${k}">${esc(s.name)} <span style="color:var(--soft);font-size:13px">${esc(s.when)}</span></button><button class="btn" data-drop="${k}" aria-label="Delete ${esc(s.name)}">Delete</button></div>`).join("");
+}
+$("bSave").onclick = () => {
+  const list = readSaved(), d = new Date();
+  const named = rooms.list.find(r => roomMeta[r.no] && roomMeta[r.no].name);
+  list.unshift({ name: `Setup ${list.length + 1}${named ? " · " + roomMeta[named.no].name : ""}`, when: d.toLocaleDateString(undefined, { day: "numeric", month: "short" }), data: encodeSetup() });
+  try { localStorage.setItem(SKEY, JSON.stringify(list.slice(0, 12))); $("saveMsg").textContent = "Saved in this browser."; }
+  catch (e) { $("saveMsg").textContent = "This browser blocked saving. Use Copy share link instead."; }
+  renderSaved();
+};
+$("savedList").onclick = ev => {
+  const l = ev.target.closest("[data-load]"), d = ev.target.closest("[data-drop]"), list = readSaved();
+  if (l && list[+l.dataset.load]) { try { applySetup(list[+l.dataset.load].data); $("saveMsg").textContent = `Loaded ${list[+l.dataset.load].name}.`; } catch (e) { $("saveMsg").textContent = "That saved setup couldn't be opened."; } }
+  if (d) { list.splice(+d.dataset.drop, 1); try { localStorage.setItem(SKEY, JSON.stringify(list)); } catch (e) {} renderSaved(); }
+};
+$("bShare").onclick = async () => {
+  const url = location.origin + location.pathname + "#" + encodeSetup(), out = $("shareOut");
+  out.value = url; out.hidden = false; out.select();
+  try { await navigator.clipboard.writeText(url); $("saveMsg").textContent = "Link copied. Anyone with it sees this exact flat and router setup."; }
+  catch (e) { $("saveMsg").textContent = "Copy the link above to share this exact setup."; }
+};
+$("bPng").onclick = () => {
+  const W = 1200, H = 1400, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  g.fillStyle = "#1a0f1f"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#fbf7fc"; g.font = "600 44px Inter, system-ui, sans-serif"; g.fillText("Huelumi Wi-Fi map", 60, 90);
+  g.fillStyle = "#c9bcd2"; g.font = "26px Inter, system-ui, sans-serif";
+  g.fillText(`${$("fGood").textContent} ${GOALS[goal].toLowerCase()} · ${$("fDead").textContent} dead zones · ${routers.length} router${routers.length > 1 ? "s" : ""}`, 60, 136);
+  g.drawImage(cv, 60, 170, 1080, 1080);
+  const grad = g.createLinearGradient(160, 0, 1040, 0); for (let k = 0; k <= 10; k++) { const t = Math.round(k * 25.5); grad.addColorStop(k / 10, `rgb(${TURBO[t * 3]},${TURBO[t * 3 + 1]},${TURBO[t * 3 + 2]})`); }
+  g.fillStyle = grad; g.fillRect(160, 1290, 880, 18);
+  g.fillStyle = "#c9bcd2"; g.font = "24px Inter, system-ui, sans-serif"; g.fillText("Weak", 60, 1308); g.fillText("Strong", 1060, 1308);
+  c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "huelumi-wifi-map.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+};
+if (inFrame) { $("bShare").hidden = true; $("bPng").hidden = true; }
+
+// ---------- static content ----------
+$("ramp").style.background = `linear-gradient(90deg,${[0, 51, 102, 153, 204, 255].map(i => `rgb(${TURBO[i * 3]},${TURBO[i * 3 + 1]},${TURBO[i * 3 + 2]})`).join(",")})`;
+$("scale").innerHTML = BANDS.map((b, k) => `<div class="lvl" style="--c:${b[2]}"><i></i><b>${b[1]} · ${k === 5 ? "below −85" : (k === 0 ? "−50 or better" : `${dbm(BANDS[k - 1][0] - 1)} to ${dbm(b[0])}`)}</b><span>${b[3]}${k < 5 ? ` · about ${fmtSpeed(k === 0 ? -45 : (BANDS[k - 1][0] + b[0]) / 2)}` : ""}</span></div>`).join("");
+renderSaved();
+
+// ---------- start ----------
+seed = SAMPLES[0]; mat = genPlan().m; orig = mat.slice(); computeInside(); findMain(true); draw();
+(async () => {
+  let shared = null; window.__encode = encodeSetup;
+  if (location.hash.startsWith("#plan=")) shared = location.hash.slice(1);
+  try {
+    if (!window.tf) throw new Error("no tf");
+    await loadNet();
+    ready = true;
+    if (shared) { try { applySetup(shared); $("upMsg").textContent = "Opened a shared setup."; } catch (e) { await update(); } } else await update();
+    $("ov").hidden = true; $("pill").hidden = false;
+    window.__selftest = async ref => { const v = await predictRaw(Uint8Array.from(ref.material), ref.router[0], ref.router[1]); let mx = 0; for (let i = 0; i < v.length; i++) mx = Math.max(mx, Math.abs(v[i] - ref.out[i])); return { maxAbs: mx * 60, backend: tf.getBackend() }; };
+    window.__readPlan = async url => { const im = new Image(); im.src = url; await im.decode(); const r = imageToMaterial(im); return r ? Array.from(r.mat) : null; };
+
+  } catch (err) {
+    console.warn("Huelumi: running without AI model", err); noNet = true; ready = true; $("ov").hidden = true;
+    if (shared) { try { applySetup(shared); } catch (e) { update(); } } else update();
+  }
+})();
+}
+</script>

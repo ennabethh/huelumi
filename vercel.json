@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p public && cp index.html manifest.json weights.txt logo.png public/",
+  "outputDirectory": "public"
+}
