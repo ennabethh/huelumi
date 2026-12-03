@@ -170,9 +170,17 @@ function imageToMaterial(img) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
   const px = g.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H), hist = new Float64Array(256);
-  for (let i = 0; i < W * H; i++) { const v = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8; gray[i] = v; hist[v]++; }
-  let sum = 0, sumB = 0, wB = 0, best = 0, th = 128; for (let i = 0; i < 256; i++) sum += i * hist[i];
-  for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = W * H - wB; if (!wF) break; sumB += i * hist[i]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; th = i; } }
+  for (let i = 0; i < W * H; i++) gray[i] = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8;
+  // dark-background drawings (blueprints, night mode): flip so walls are the dark ink
+  const ring = []; for (let x = 0; x < W; x += 2) ring.push(gray[x], gray[(H - 1) * W + x]); for (let y = 0; y < H; y += 2) ring.push(gray[y * W], gray[y * W + W - 1]);
+  ring.sort((p, q) => p - q);
+  if (ring[ring.length >> 1] < 110) for (let i = 0; i < W * H; i++) gray[i] = 255 - gray[i];
+  for (let i = 0; i < W * H; i++) hist[gray[i]]++;
+  const otsu = hi => { let n = 0, sum = 0, sumB = 0, wB = 0, best = -1, t = hi >> 1; for (let i = 0; i <= hi; i++) { n += hist[i]; sum += i * hist[i]; }
+    for (let i = 0; i < hi; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sumB += i * hist[i]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; t = i; } } return t; };
+  let th = otsu(255);
+  // coloured or textured floors: if too much of the page reads as ink, split again inside the dark part (walls are the darkest)
+  for (let it = 0; it < 2; it++) { let n = 0; for (let i = 0; i <= th; i++) n += hist[i]; if (n / (W * H) < 0.22) break; th = otsu(th); }
   const dark = new Uint8Array(W * H), white = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) { dark[i] = gray[i] <= th ? 1 : 0; white[i] = 1 - dark[i]; }
   // 2. fill hollow walls: enclosed white regions that are never wider than ~1.8% of the plan
@@ -181,7 +189,7 @@ function imageToMaterial(img) {
   for (let x = 0; x < W; x++) { onEdge[wc.lab[x]] = 1; onEdge[wc.lab[(H - 1) * W + x]] = 1; }
   for (let y = 0; y < H; y++) { onEdge[wc.lab[y * W]] = 1; onEdge[wc.lab[y * W + W - 1]] = 1; }
   const solid = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) { const l = wc.lab[i]; solid[i] = dark[i] || (l && !onEdge[l] && maxd[l] <= 0.009 * N) ? 1 : 0; }
+  for (let i = 0; i < W * H; i++) { const l = wc.lab[i]; solid[i] = dark[i] || (l && !onEdge[l] && maxd[l] <= 0.013 * N) ? 1 : 0; }
   // 3. drop thin strokes  4. keep the wall network
   let walls = opening(solid, W, H, Math.max(3, Math.round(0.0055 * N)));
   const cc = components(walls, W, H, true); let big = 0; for (let k = 1; k <= cc.n; k++) big = Math.max(big, cc.size[k]);
@@ -199,20 +207,34 @@ function imageToMaterial(img) {
   let x0 = W, x1 = 0, y0 = H, y1 = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (walls[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const cell = Math.max(x1 - x0 + 1, y1 - y0 + 1) / 120, ox = (S - (x1 - x0 + 1) / cell) / 2, oy = (S - (y1 - y0 + 1) / cell) / 2;
-  const cnt = new Float32Array(S * S * 4);
+  const cnt = new Float32Array(S * S * 4), ink = new Float32Array(S * S);   // ink: share of non-wall drawing (glazing lines, door swings, text)
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-    const cx = Math.min(S - 1, Math.max(0, Math.floor((x - x0) / cell + ox))), cy = Math.min(S - 1, Math.max(0, Math.floor((y - y0) / cell + oy)));
-    cnt[(cy * S + cx) * 4 + cls[y * W + x]]++;
+    const cx = Math.min(S - 1, Math.max(0, Math.floor((x - x0) / cell + ox))), cy = Math.min(S - 1, Math.max(0, Math.floor((y - y0) / cell + oy))), k = cls[y * W + x];
+    cnt[(cy * S + cx) * 4 + k]++; if (!k && dark[y * W + x]) ink[cy * S + cx]++;
   }
+  for (let i = 0; i < S * S; i++) { const t = cnt[i * 4] + cnt[i * 4 + 1] + cnt[i * 4 + 2] + cnt[i * 4 + 3]; ink[i] = t ? ink[i] / t : 0; }
   const mat = new Uint8Array(S * S);
   for (let i = 0; i < S * S; i++) { const a = cnt[i * 4], w1 = cnt[i * 4 + 1], w2 = cnt[i * 4 + 2], w3 = cnt[i * 4 + 3], tw = w1 + w2 + w3;
     if (tw / Math.max(1, a + tw) > 0.3) mat[i] = w3 >= w2 && w3 >= w1 ? 3 : w2 >= w1 ? 2 : 1; }
+  // windows: thin glazing lines bridging two wall ends read as glass (brick class), not as holes
+  const glass = [];
+  for (const [n1, n2, st1, st2] of [[S, S, S, 1], [S, S, 1, S]]) for (let a = 0; a < n1; a++) {
+    let b = 0;
+    while (b < n2) {
+      if (!mat[a * st1 + b * st2]) { b++; continue; }
+      let e = b + 1; while (e < n2 && mat[a * st1 + e * st2]) e++;      // end of this wall run
+      let f = e; while (f < n2 && !mat[a * st1 + f * st2] && ink[a * st1 + f * st2] >= 0.03) f++;
+      if (f < n2 && f > e && f - e <= 30 && mat[a * st1 + f * st2]) for (let g = e; g < f; g++) glass.push(a * st1 + g * st2);
+      b = e;
+    }
+  }
+  for (const i of glass) mat[i] = 2;
   // full-resolution drawing for display: walls in material colours, other ink (labels, furniture) faint
   const aw = x1 - x0 + 1, ah = y1 - y0 + 1, ac = document.createElement("canvas"); ac.width = aw; ac.height = ah;
-  const actx = ac.getContext("2d"), ai2 = actx.createImageData(aw, ah), ad = ai2.data, COL = [null, [143, 122, 168], [203, 191, 212], [251, 247, 252]];
+  const actx = ac.getContext("2d"), ai2 = actx.createImageData(aw, ah), ad = ai2.data, COL = [null, [180, 156, 200], [108, 88, 120], [42, 23, 51]];
   for (let y = 0; y < ah; y++) for (let x = 0; x < aw; x++) { const i = (y + y0) * W + x + x0, o = (y * aw + x) * 4, k = cls[i];
     if (k) { ad[o] = COL[k][0]; ad[o + 1] = COL[k][1]; ad[o + 2] = COL[k][2]; ad[o + 3] = 255; }
-    else if (dark[i]) { ad[o] = 255; ad[o + 1] = 255; ad[o + 2] = 255; ad[o + 3] = 70; } }
+    else if (dark[i]) { ad[o] = 42; ad[o + 1] = 23; ad[o + 2] = 51; ad[o + 3] = 60; } }
   actx.putImageData(ai2, 0, 0);
-  return { mat, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell } };
+  return { mat, ink, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell } };
 }

@@ -2,66 +2,89 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Huelumi shows the Wi-Fi signal in every room of your HDB flat and finds the best spot for your router.">
+<meta name="description" content="Huelumi shows the Wi-Fi signal in every room of any home, from HDB flats and condos to landed houses, and finds the best spot for your router.">
 <meta charset="utf-8">
 <title>Huelumi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%232a1733%22/%3E%20%3Cpath%20d%3D%22M14%2012V50H52%22%20fill%3D%22none%22%20stroke%3D%22%23fbf7fc%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cg%20fill%3D%22none%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%3E%20%3Cpath%20d%3D%22M23.74%2032.15A10%2010%200%200%201%2031.85%2040.26%22%20stroke%3D%22%23ff8fa3%22/%3E%20%3Cpath%20d%3D%22M25.13%2024.27A18%2018%200%200%201%2039.73%2038.87%22%20stroke%3D%22%23ffb23e%22/%3E%20%3Cpath%20d%3D%22M26.51%2016.40A26%2026%200%200%201%2047.61%2037.49%22%20stroke%3D%22%23c6e84b%22/%3E%20%3C/g%3E%20%3Ccircle%20cx%3D%2222%22%20cy%3D%2242%22%20r%3D%224.5%22%20fill%3D%22%23ff8fa3%22/%3E%20%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday product, confident and calm
-   IDEA a Wi-Fi survey and mesh planner laid over your own HDB floor plan, at night
+   IDEA a Wi-Fi survey and mesh planner laid over your own HDB floor plan, in daylight
    PICTURE the live signal map, drawn large; routers draggable, rooms numbered on it
-   COLOUR plum-black ground, white ink, rose accent, amber and lime from the logo arcs
-   TYPE Inter Tight 600 display + Inter text
+   COLOUR warm paper ground with soft rose/amber/lilac glows, plum ink, rose-to-amber gradient accent
+   TYPE Unbounded display + Plus Jakarta Sans text
    LAYOUT nav; headline; map + room report left / controls right (stack on phone); features; steps; guide; FAQ */
-:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--panel2:#2b1b33;--line:#3d2b47;--ink:#fbf7fc;--soft:#c9bcd2;--dusk:#8f7aa8;--rose:#ff8fa3;--amber:#ffb23e;--lime:#c6e84b}
+:root{color-scheme:light;--bg:#fbf7fc;--panel:#ffffff;--panel2:#f8f2f7;--line:#ece2ec;--ink:#2a1733;--soft:#66536f;--dusk:#b7a6bf;--rose:#e8557a;--amber:#e8961a;--lime:#8db82a;--plum2:#3d2448;--grad:linear-gradient(120deg,#ff8fa3,#ffb23e);--grad2:linear-gradient(90deg,#ff8fa3,#ffb23e 55%,#c6e84b);--gradText:linear-gradient(90deg,#e8557a,#e8961a);--shadow:0 1px 2px rgba(42,23,51,.05),0 8px 24px -8px rgba(122,60,140,.18)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(900px 600px at 6% -8%,#ffe1e8 0%,transparent 60%),radial-gradient(800px 520px at 96% 2%,#fff0d4 0%,transparent 60%),radial-gradient(800px 600px at 4% 85%,#eff8d6 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 nav.band{padding-block:18px}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
-.logo svg{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #4a3354}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px/1 Unbounded,sans-serif;letter-spacing:-.02em}
+.logo svg{width:38px;height:38px;border-radius:11px;box-shadow:0 6px 16px -8px rgba(42,23,51,.5)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;color:var(--soft);flex-wrap:wrap}
 nav ul a{text-decoration:none}
 nav ul a:hover{color:var(--ink)}
 @media(max-width:600px){nav ul{gap:14px;font-size:14px}}
 .hero{padding-top:8px}
-h1{font:600 clamp(34px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch}
+h1{font:700 clamp(30px,3.6vw,46px)/1.08 Unbounded,sans-serif;letter-spacing:-.03em;margin:0 0 16px;max-width:20ch}
+h1 em{font-style:normal;background:var(--gradText);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{color:var(--soft);margin:0;max-width:62ch;font-size:17px}
-h2{font:600 clamp(28px,3.4vw,38px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
-h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 10px}
+h2{font:600 clamp(24px,3vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.025em;margin:0 0 10px}
+h3{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
 .sub{color:var(--soft);margin:0 0 28px;max-width:62ch}
-.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:28px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}.app>.left,.app>.panel{display:contents}.app>*>*{min-width:0}
+.left>.stage{order:1}.left>.legend{order:2}.s-home{order:3}.s-route{order:4}.left>.card{order:5}.s-tune{order:6}.s-save{order:7}}   /* phones: your home right under the map */
 .left{display:grid;gap:14px}
-.stage{position:relative;background:#0d0710;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1;user-select:none;-webkit-user-select:none}
+.stage{position:relative;background:#fbf7f4;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1;user-select:none;-webkit-user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .stage canvas.edit{cursor:crosshair}
-.pill{position:absolute;left:12px;top:12px;background:rgba(26,15,31,.88);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--soft);pointer-events:none}
+.levels{position:absolute;right:12px;top:12px;display:flex;gap:4px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:4px;z-index:2}
+.levels button{border:0;background:transparent;font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--soft);border-radius:99px;padding:6px 11px;min-height:32px;cursor:pointer}
+.levels button[aria-pressed=true]{background:var(--plum2);color:#fff}
+.levels button.add{color:var(--rose)}
+.pill{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;color:var(--soft);pointer-events:none}
 .pill b{color:var(--ink);font-weight:600}
-.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(13,7,16,.86);padding:24px}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(253,246,243,.92);padding:24px}
 .overlay p{margin:6px 0;color:var(--soft)}
 .bar{height:6px;width:min(280px,70vw);background:var(--line);border-radius:3px;overflow:hidden;margin:10px auto 0}
-.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .2s}
-.tip{position:absolute;pointer-events:none;background:rgba(26,15,31,.92);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap;transform:translate(12px,-120%)}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s}
+.tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.95);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap;transform:translate(12px,-120%)}
 .legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
 .legend .ramp{flex:1;height:10px;border-radius:5px}
 .panel{display:grid;gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.sec{--acc:#e8557a;--tint:#fff1f4;border-top:4px solid var(--acc);background:linear-gradient(180deg,var(--tint),#fff 72px)}
+.sec.s-home{--acc:#ff8fa3;--tint:#fff0f3}.sec.s-route{--acc:#ffb23e;--tint:#fff6e8}.sec.s-tune{--acc:#b5d93a;--tint:#f6fbe6}.sec.s-save{--acc:#3d2448;--tint:#f5eff7}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec-h i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#2a1733;font:700 13px Unbounded,sans-serif;font-style:normal;display:grid;place-items:center}
+.sec.s-save .sec-h i{color:#fff}
+.sec-h h3{margin:0}.sec-h small{margin-left:auto;color:var(--soft);font-size:13px}
+.sub-h{margin:16px 0 8px;font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed #ff8fa3;background:#fff;border-radius:14px;padding:16px;cursor:pointer;position:relative;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{background:#fff0f3;border-color:#e8557a}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{flex:none;width:44px;height:44px}
+.drop b{display:block;font:600 16px Unbounded,sans-serif;color:var(--ink)}
+.drop span{font-size:13px;color:var(--soft)}
+.drop:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+.stage.over{outline:3px dashed #e8557a;outline-offset:-10px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px;flex-wrap:wrap}
+.card-head h3{white-space:nowrap}
 .card-head h3{margin:0}
 .card-head span{color:var(--soft);font-size:13px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:12px 10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5em,1fr));gap:12px 14px}
 .fig{display:grid;gap:2px;align-content:start}
-.fig b{font:600 clamp(22px,2.6vw,28px)/1 "Inter Tight",Inter,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig b small{font:600 13px "Plus Jakarta Sans",sans-serif;margin-left:3px;color:var(--soft)}
+.fig b{font:600 clamp(19px,1.9vw,24px)/1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fig span{font-size:13px;color:var(--soft)}
 .quality{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
 .quality i{display:block;height:100%;transition:width .25s}
@@ -69,81 +92,92 @@ h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 10px}
 .qkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
 .muted{color:var(--soft);font-size:14px;margin:8px 0 0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14px "Plus Jakarta Sans",sans-serif;padding:10px 14px;border-radius:8px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{border-color:var(--dusk)}
 .btn:focus-visible,.sw:focus-visible,.chip:focus-visible,.seg button:focus-visible,.rt:focus-visible,.star:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-.btn.primary{background:var(--rose);color:#2a0f1a;border-color:var(--rose);font-weight:600}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;box-shadow:0 8px 20px -10px rgba(42,23,51,.6)}
+.btn.primary:hover{background:var(--plum2);border-color:var(--plum2)}
 .btn[disabled]{opacity:.5;cursor:default}
 .grow{flex:1}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Plus Jakarta Sans",sans-serif;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 6px;cursor:pointer;min-height:44px}
+.seg button{flex:1;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Plus Jakarta Sans",sans-serif;padding:10px 6px;cursor:pointer;min-height:44px}
 .seg button:last-child{border-right:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 .lbl{font-size:13px;color:var(--soft);margin:12px 0 6px}
 .lbl:first-child{margin-top:0}
 .routers{display:grid;gap:8px;margin-bottom:12px}
-.rt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:14px Inter,sans-serif;text-align:left;cursor:pointer}
-.rt[aria-pressed=true]{border-color:var(--rose);background:#3a2333}
-.rt i{width:16px;height:16px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1.5px var(--ink)}
+.rt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:14px "Plus Jakarta Sans",sans-serif;text-align:left;cursor:pointer}
+.rt[aria-pressed=true]{border-color:#ff8fa3;background:#fff3f5}
+.rt i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
 .rt small{display:block;color:var(--soft);font-size:13px}
-.rt small.bad{color:#ff9b8a}
+.rt small.bad{color:#c43a5c}
 .rt .x{border:0;background:transparent;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:6px}
 .rt .x:hover{background:var(--panel2);color:var(--ink)}
-.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px Inter,sans-serif;cursor:pointer;min-height:44px}
-.sw i{width:16px;height:16px;border-radius:3px;border:1px solid #fff4}
-.sw[aria-pressed=true]{border-color:var(--rose);background:#3a2333}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px}
+.sw i{width:16px;height:16px;border-radius:3px;border:1px solid rgba(42,23,51,.25)}
+.sw[aria-pressed=true]{border-color:#ff8fa3;background:#fff3f5}
 input[type=range]{width:100%;accent-color:var(--rose)}
 label.up{position:relative;overflow:hidden}
+.sz{margin-top:12px}
+.s-tune details.more{padding-top:14px;border-top:1px solid var(--line)}
+.sz-h{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--soft);margin-bottom:4px}
+.sz-h b{font:600 15px Unbounded,sans-serif;color:var(--ink)}
+#samples .chip{padding:6px 12px;min-height:36px;font-size:13px}
+.grp+.grp{margin-top:10px}
+.grp-h{margin:0 0 6px;font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 label.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
 details.more summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.more summary::after{content:"+";color:var(--soft);font-size:20px;line-height:1}
 details.more[open] summary::after{content:"−"}
 .rooms{display:grid;gap:6px}
 .room{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 40px;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel2)}
-.room .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px Inter,sans-serif;background:var(--ink);color:var(--bg)}
-.room input{background:transparent;border:1px solid transparent;color:var(--ink);font:500 15px Inter,sans-serif;padding:6px 6px;border-radius:6px;width:100%}
+.room .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px "Plus Jakarta Sans",sans-serif;background:var(--ink);color:#fff}
+.room input{background:transparent;border:1px solid transparent;color:var(--ink);font:500 15px "Plus Jakarta Sans",sans-serif;padding:6px 6px;border-radius:6px;width:100%}
 .room input:hover{border-color:var(--line)}
 .room input:focus{outline:none;border-color:var(--rose)}
 .room .val{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--soft);text-align:right}
 .room .val b{color:var(--ink);font-weight:600}
-.grade{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;color:#1a0f1f;white-space:nowrap;background:var(--c)}
-.star{border:0;background:transparent;color:var(--dusk);font-size:20px;cursor:pointer;width:40px;height:40px;border-radius:8px;line-height:1}
+.grade{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;color:#1a0f1f;white-space:nowrap;background:var(--c)}
+.star{border:0;background:transparent;color:#c9b6d6;font-size:20px;cursor:pointer;width:40px;height:40px;border-radius:8px;line-height:1}
 .star[aria-pressed=true]{color:var(--amber)}
 .star:hover{background:var(--panel)}
 @media(max-width:560px){.room{grid-template-columns:28px minmax(0,1fr) auto 40px}.room .val{display:none}}
 .saved{display:grid;gap:6px;margin-top:10px}
 .saved div{display:flex;gap:8px;align-items:center}
 .saved button.ld{flex:1;text-align:left;justify-content:flex-start}
-.share-out{width:100%;margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font:14px Inter,sans-serif}
+.share-out{width:100%;margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font:14px "Plus Jakarta Sans",sans-serif}
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.features{grid-template-columns:minmax(0,1fr)}}
-.feat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--grad2)}
 .feat svg{width:40px;height:40px;margin-bottom:14px}
 .feat p{margin:0;color:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
 @media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 .step{border-top:2px solid var(--line);padding-top:16px}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#2a0f1a;font-weight:600;margin-bottom:12px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);color:var(--ink);font:600 15px Unbounded,sans-serif;margin-bottom:12px}
 .step p{margin:0;color:var(--soft)}
 .guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
 @media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}}
 .scale{display:grid;gap:8px}
-.lvl{display:grid;grid-template-columns:14px max-content minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.lvl{display:grid;grid-template-columns:14px max-content minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .lvl i{width:14px;height:14px;border-radius:3px;background:var(--c)}
 .lvl b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lvl span{color:var(--soft)}
 @media(max-width:560px){.lvl{grid-template-columns:14px minmax(0,1fr)}.lvl span{grid-column:2}}
 .faq{display:grid;gap:10px;max-width:820px}
-.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
 .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::after{content:"+";color:var(--soft);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq p{margin:10px 0 0;color:var(--soft)}
-.cta{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.cta h2{margin:0}
+.cta{background:var(--ink);color:#fff;border-radius:24px;box-shadow:0 20px 40px -20px rgba(42,23,51,.55);position:relative;overflow:hidden;padding:clamp(24px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0;color:#fff;position:relative}
+.cta::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--grad2)}
+.cta .btn.primary{background:#fff;color:var(--ink);border-color:#fff;box-shadow:none;position:relative}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 footer .logo{font-size:18px;color:var(--ink)}
 footer .logo svg{width:28px;height:28px;border-radius:8px}
@@ -167,14 +201,15 @@ Huelumi</a>
 </div></nav>
 
 <section class="band hero" id="top"><div class="wrap" id="try">
-  <h1>Plan your home Wi-Fi before you drill a single hole.</h1>
-  <p class="lede">Load your HDB floor plan and see the signal in every room instantly. Find the best router spot, plan mesh nodes around the bomb shelter, and check every room before you move in.</p>
+  <h1>Plan your home Wi-Fi <em>before you drill</em> a single hole.</h1>
+  <p class="lede">Load any floor plan, from an HDB flat, condo or penthouse to a terrace, bungalow or shophouse, and see the signal in every room instantly. Find the best router spot, plan mesh nodes around concrete walls and stairwells, and check every room before you move in.</p>
 
   <div class="app">
     <div class="left">
       <div class="stage" id="stage">
         <canvas id="cv" width="1024" height="1024" aria-label="Wi-Fi signal map. Drag a router to move it."></canvas>
         <div class="pill" id="pill" hidden>Updated in <b id="ms">–</b></div>
+        <div class="levels" id="levels" role="group" aria-label="Levels"></div>
         <div class="tip" id="tip" hidden></div>
         <div class="overlay" id="ov"><div><h3 id="ovT">Getting Huelumi ready…</h3><p id="ovP">Loading</p><div class="bar"><i id="ovBar"></i></div></div></div>
       </div>
@@ -188,7 +223,30 @@ Huelumi</a>
     </div>
 
     <div class="panel">
-      <div class="card">
+      <div class="card sec s-home">
+        <div class="sec-h"><i>1</i><h3>Your home</h3></div>
+        <label class="drop" id="drop">
+          <svg viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="40" height="40" rx="12" fill="#ffe3e9"/><path d="M22 29V14m-6 6 6-6 6 6" stroke="#e8557a" stroke-width="3"/><path d="M13 31h18" stroke="#2a1733" stroke-width="3"/></svg>
+          <span><b>Upload your floor plan</b><span>Drop an image here or tap to choose. A photo, screenshot or brochure page works.</span></span>
+          <input type="file" id="fUp" accept="image/*" aria-label="Upload your floor plan">
+        </label>
+        <p class="muted" id="upMsg">Any home type and any number of levels. Clear plans with dark walls read best.</p>
+        <p class="sub-h">Or try a sample home</p>
+        <div id="samples" role="group" aria-label="Sample floor plans"></div>
+        <p class="sub-h">Levels and size</p>
+        <div class="row" id="lvlRow"><button class="btn" id="bAddLvl">Add a level</button><button class="btn" id="bDelLvl" hidden>Remove this level</button></div>
+        <div class="sz"><div class="sz-h"><span>Home width</span><b id="szV">–</b></div><input type="range" id="sz" min="4" max="45" step="0.5" aria-label="Home width in metres"><p class="muted" style="margin:4px 0 0">We size the plan from its doors. Slide to match the real width if it looks off.</p></div>
+      </div>
+
+      <div class="card sec s-route">
+        <div class="sec-h"><i>2</i><h3>Place your routers</h3><small id="rtCount">1 of 3</small></div>
+        <div class="routers" id="routerList"></div>
+        <div class="row">
+          <button class="btn primary grow" id="bBest">Find the best spot</button>
+          <button class="btn grow" id="bMesh">Add mesh node</button>
+        </div>
+        <p class="muted" id="bestMsg">Drag a router on the map, or let Huelumi place it.</p>
+        <p class="sub-h">Coverage</p>
         <div class="figs">
           <div class="fig"><b id="fGood">–</b><span id="fGoodL">Good for video calls</span></div>
           <div class="fig"><b id="fDead">–</b><span>Dead zones</span></div>
@@ -199,27 +257,8 @@ Huelumi</a>
         <div class="qkey" id="qkey"></div>
       </div>
 
-      <div class="card">
-        <div class="card-head"><h3>Routers</h3><span id="rtCount">1 of 3</span></div>
-        <div class="routers" id="routerList"></div>
-        <div class="row">
-          <button class="btn primary grow" id="bBest">Find the best spot</button>
-          <button class="btn grow" id="bMesh">Add mesh node</button>
-        </div>
-        <p class="muted" id="bestMsg">Drag a router on the map, or let Huelumi place it.</p>
-      </div>
-
-      <div class="card">
-        <h3>Floor plan</h3>
-        <div class="row" id="samples" role="group" aria-label="Sample floor plans"></div>
-        <div class="row" style="margin-top:10px">
-          <label class="btn up">Upload your floor plan<input type="file" id="fUp" accept="image/*"></label>
-        </div>
-        <p class="muted" id="upMsg">A clear plan image with dark walls on a light background works best.</p>
-      </div>
-
-      <div class="card">
-        <h3>Your setup</h3>
+      <div class="card sec s-tune">
+        <div class="sec-h"><i>3</i><h3>Fine-tune</h3></div>
         <p class="lbl">What do you need Wi-Fi for?</p>
         <div class="seg" id="goalSeg" role="group" aria-label="Wi-Fi needs">
           <button data-v="-75">Browsing</button><button data-v="-67" aria-pressed="true">Video calls</button><button data-v="-60">4K & gaming</button>
@@ -228,10 +267,14 @@ Huelumi</a>
         <div class="seg" id="txSeg" role="group" aria-label="Router strength">
           <button data-v="-3">Basic</button><button data-v="0" aria-pressed="true">Standard</button><button data-v="3">High-power</button>
         </div>
-      </div>
-
-      <div class="card">
-        <details class="more" id="editBox">
+        <div id="slabBox" hidden>
+          <p class="lbl">Floors between levels</p>
+          <div class="seg" id="slabSeg" role="group" aria-label="Floor construction">
+            <button data-v="15" aria-pressed="true">Concrete</button><button data-v="6">Timber</button>
+          </div>
+          <p class="muted" style="margin:6px 0 0">Signal to another level travels up through the floor slab and the storey height, about 3.2 m each.</p>
+        </div>
+        <details class="more" id="editBox" style="margin-top:16px">
           <summary>Edit walls</summary>
           <div class="row" id="swatches" style="margin-top:12px"></div>
           <div class="row" style="margin-top:10px">
@@ -247,8 +290,8 @@ Huelumi</a>
         </details>
       </div>
 
-      <div class="card">
-        <h3>Save and share</h3>
+      <div class="card sec s-save">
+        <div class="sec-h"><i>4</i><h3>Save and share</h3></div>
         <div class="row">
           <button class="btn" id="bSave">Save this setup</button>
           <button class="btn" id="bShare">Copy share link</button>
@@ -264,14 +307,14 @@ Huelumi</a>
 
 <section class="band" id="why"><div class="wrap">
   <h2>Why Huelumi</h2>
-  <p class="sub">Generic Wi-Fi advice assumes plasterboard walls. HDB flats are built from reinforced concrete, and the household shelter is designed to stop far more than radio waves.</p>
+  <p class="sub">Generic Wi-Fi advice assumes one kind of wall. Real homes mix reinforced concrete, brick, drywall and glass, and a three-storey terrace or a 20 m bungalow loses signal to distance as much as to walls.</p>
   <div class="features">
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#fbf7fc" stroke-linejoin="round"/><path d="M8 20h10M24 20h8M20 8v8M20 24v8" stroke="#fbf7fc"/><rect x="24" y="24" width="8" height="8" fill="#fbf7fc" stroke="none"/></svg><h3>Built for HDB flats</h3><p>Drywall, brick, glass and reinforced concrete each weaken the signal differently. Huelumi treats them that way, so shelter walls show up as the dead zones they really are.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="28" r="5" stroke="#ff8fa3"/><circle cx="29" cy="12" r="5" stroke="#ffb23e"/><path d="M15 25l10-10" stroke="#c6e84b" stroke-dasharray="3 4"/></svg><h3>Mesh planning</h3><p>Add mesh nodes and Huelumi places each one where it fills the most gaps while still holding a strong link back to your main router.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 10h24M8 20h24M8 30h24" stroke="#c6e84b"/><circle cx="8" cy="10" r="1" stroke="#c6e84b"/></svg><h3>Room-by-room report</h3><p>Every room gets a grade and an expected speed. Star your home office or bedroom and placement favours those rooms.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#2a1733" stroke-linejoin="round"/><path d="M8 20h10M24 20h8M20 8v8M20 24v8" stroke="#2a1733"/><rect x="24" y="24" width="8" height="8" fill="#2a1733" stroke="none"/></svg><h3>Built for every kind of home</h3><p>Every Singapore home: HDB from Community Care Apartments and 2-room Flexis to 3Gen, Executive, jumbo flats and maisonettes; shoeboxes, condos, ECs, dual-keys, lofts and penthouses; terraces, cluster houses, semi-Ds, bungalows, GCBs, black-and-whites and shophouses. Drywall, brick, glass and concrete each weaken the signal differently, and Huelumi sizes each home so bigger ones lose signal over distance.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="28" r="5" stroke="#ff8fa3"/><circle cx="29" cy="12" r="5" stroke="#ffb23e"/><path d="M15 25l10-10" stroke="#8db82a" stroke-dasharray="3 4"/></svg><h3>Mesh planning</h3><p>Add mesh nodes and Huelumi places each one where it fills the most gaps while still holding a strong link back to your main router.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 10h24M8 20h24M8 30h24" stroke="#8db82a"/><circle cx="8" cy="10" r="1" stroke="#8db82a"/></svg><h3>Room-by-room report</h3><p>Every room gets a grade and an expected speed. Star your home office or bedroom and placement favours those rooms.</p></div>
     <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M22 4 10 22h10l-2 14 12-18H20z" stroke="#ffb23e" stroke-linejoin="round"/></svg><h3>Instant, as you drag</h3><p>The map redraws in milliseconds while you move a router, so you can try a dozen spots in seconds.</p></div>
     <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l8 8v24H10z" stroke="#ff8fa3"/><path d="M24 4v8h8M16 22h10M16 28h10" stroke="#ff8fa3"/></svg><h3>Your plan, not a template</h3><p>Upload the floor plan from your BTO brochure or resale listing. Huelumi reads the walls and ignores the furniture.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3" stroke="#fbf7fc"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" stroke="#fbf7fc"/></svg><h3>Private, and easy to share</h3><p>Everything runs in your browser, with no account. Share a link with your family or contractor when you want a second opinion.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3" stroke="#2a1733"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" stroke="#2a1733"/></svg><h3>Private, and easy to share</h3><p>Everything runs in your browser, with no account. Share a link with your family or contractor when you want a second opinion.</p></div>
   </div>
 </div></section>
 
@@ -279,7 +322,7 @@ Huelumi</a>
   <h2>How it works</h2>
   <p class="sub">Three steps, about a minute.</p>
   <div class="steps">
-    <div class="step"><h3>Load your floor plan</h3><p>Pick a sample flat or upload an image of your own plan. Huelumi reads the walls, how thick they are and where the rooms are.</p></div>
+    <div class="step"><h3>Load your floor plan</h3><p>Pick a sample home or upload an image of your own plan. Huelumi reads the walls, how thick they are, where the rooms are, how big the home is and where your front door is.</p></div>
     <div class="step"><h3>Place your router</h3><p>Drag it to where your fibre point is, or let Huelumi find the spot that covers your starred rooms best.</p></div>
     <div class="step"><h3>Fix the weak rooms</h3><p>Check the room report. If a room is still weak, add a mesh node and Huelumi will place it for you.</p></div>
   </div>
@@ -298,7 +341,10 @@ Huelumi</a>
   <div class="faq">
     <details open><summary>Why is the signal so weak behind the bomb shelter?</summary><p>The household shelter has thick reinforced-concrete walls and a steel door. A single concrete wall can cut Wi-Fi strength by 90% or more, so rooms behind it often need their own mesh node.</p></details>
     <details><summary>Where should a mesh node go?</summary><p>Between the main router and the weak rooms, not inside them. The node needs a good signal from the main router to pass on. Huelumi shows that link as a line on the map and warns you when it is too weak.</p></details>
-    <details><summary>Can I use my own floor plan?</summary><p>Yes. Upload a picture or screenshot of your plan. Walls are read from the drawing, and furniture, labels and door swings are ignored. If something is read wrongly, open Edit walls to fix it.</p></details>
+    <details><summary>How does Huelumi find my front door?</summary><p>It looks for a door-sized opening in the outer wall that leads into the living area. If the arrow points to the wrong spot or none appears, open Edit walls, pick Entrance and tap where your door is.</p></details>
+    <details><summary>Can I use my own floor plan?</summary><p>Yes. Upload a picture or screenshot of your plan. Black-and-white drawings, coloured or wood-textured floors, grey walls and white-on-blue blueprints all work. Walls are read from the drawing, and furniture, labels and door swings are ignored. If something is read wrongly, open Edit walls to fix it.</p></details>
+    <details><summary>How does it know how big my home is?</summary><p>From the doors. Most doors are about 85 cm wide, so Huelumi measures the door openings on your plan to work out its scale. If the home width under Floor plan looks wrong, slide it to the real width. A bigger home spreads the same signal over more distance.</p></details>
+    <details><summary>Does it work for homes with more than one storey?</summary><p>Yes. Use Add a level, then upload each storey's plan. Routers and mesh nodes sit on a level, and Huelumi works out their signal on every other level from the real 3D distance (about 3.2 m per storey) plus the floor slabs in between, around −15 dB for concrete and −6 dB for timber. Mesh nodes can relay through each other, so a node on the middle level can carry the signal to the top. Line the plans up so the stairs sit in the same place on each level.</p></details>
     <details><summary>Is my floor plan uploaded anywhere?</summary><p>No. The plan is read and the map is calculated inside your browser. Share links carry the plan in the link itself, so nothing is stored on a server.</p></details>
     <details><summary>Does it cover 5 GHz Wi-Fi?</summary><p>Huelumi maps 2.4 GHz, the band that reaches furthest through walls. 5 GHz is faster but fades sooner, so expect its coverage to be smaller than what you see here.</p></details>
     <details><summary>How exact is the map?</summary><p>Huelumi estimates how much signal each wall absorbs on the way from the router. It does not account for furniture, people or reflections, so use it to compare spots and find likely dead zones rather than as a guarantee.</p></details>
@@ -306,7 +352,7 @@ Huelumi</a>
 </div></section>
 
 <section class="band"><div class="wrap cta">
-  <h2>Find your flat's best router spot.</h2>
+  <h2>Find your home's best router spot.</h2>
   <a class="btn primary" href="#try">Open the planner</a>
 </div></section>
 
@@ -331,14 +377,17 @@ Huelumi</a>
 const S = 128, SC = 8, DMIN = -90, DMAX = -30;
 const LOSS = [0, 3, 6, 18];
 const hexLut = h => { const a = new Uint8Array(h.length / 2); for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; };
-const TURBO = hexLut("30123b32154333184a341b51351e5836215f37246638276d392a733a2d793b2f803c32863d358b3e38913f3b973f3e9c4040a24143a74146ac4249b1424bb5434eba4451bf4454c34456c74559cb455ccf455ed34661d64664da4666dd4669e0466be3476ee64771e94773eb4776ee4778f0477bf2467df44680f64682f84685fa4687fb458afc458cfd448ffe4391fe4294ff4196ff4099ff3e9bfe3d9efe3ba0fd3aa3fc38a5fb37a8fa35abf833adf731aff52fb2f42eb4f22cb7f02ab9ee28bceb27bee925c0e723c3e422c5e220c7df1fc9dd1ecbda1ccdd81bd0d51ad2d21ad4d019d5cd18d7ca18d9c818dbc518ddc218dec018e0bd19e2bb19e3b91ae4b61ce6b41de7b21fe9af20eaac22ebaa25eca727eea42aefa12cf09e2ff19b32f29835f39438f4913cf58e3ff68a43f78746f8844af8804ef97d52fa7a55fa7659fb735dfc6f61fc6c65fd6969fd666dfe6271fe5f75fe5c79fe597dff5680ff5384ff5188ff4e8bff4b8fff4992ff4796fe4499fe429cfe409ffd3fa1fd3da4fc3ca7fc3aa9fb39acfb38affa37b1f936b4f836b7f735b9f635bcf534bef434c1f334c3f134c6f034c8ef34cbed34cdec34d0ea34d2e935d4e735d7e535d9e436dbe236dde037dfdf37e1dd37e3db38e5d938e7d739e9d539ebd339ecd13aeecf3aefcd3af1cb3af2c93af4c73af5c53af6c33af7c13af8be39f9bc39faba39fbb838fbb637fcb336fcb136fdae35fdac34fea933fea732fea431fea130fe9e2ffe9b2dfe992cfe962bfe932afe9029fd8d27fd8a26fc8725fc8423fb8122fb7e21fa7b1ff9781ef9751df8721cf76f1af66c19f56918f46617f36315f26014f15d13f05b12ef5811ed5510ec530feb500eea4e0de84b0ce7490ce5470be4450ae2430ae14109df3f08dd3d08dc3b07da3907d83706d63506d43305d23105d02f05ce2d04cc2b04ca2a04c82803c52603c32503c12302be2102bc2002b91e02b71d02b41b01b21a01af1801ac1701a91601a71401a41301a112019e10019b0f01980e01950d01920b018e0a018b09028808028507028106027e05027a0403");
-const WALLC = [null, [143, 122, 168], [203, 191, 212], [251, 247, 252]];
-const MATS = [["Router", null], ["Eraser", "#0d0710"], ["Drywall / door", "rgb(143,122,168)"], ["Brick / glass", "rgb(203,191,212)"], ["Concrete", "rgb(251,247,252)"]];
+const TURBO = hexLut("a097a7a097a7a198a8a198a8a299a9a299a9a39aaaa39aaaa49aaba49baba59baca59caca69cada69cada79daea79daea89eafa89eafa89fafa99fb0aba2bbada5c8afa9d5b1ace2b3afefb3b0f2b4b1f2b4b1f2b4b1f2b4b1f3b5b2f3b5b2f3b5b2f3b6b3f3b6b3f3b6b3f3b7b4f3b7b4f3b7b4f4b8b5f4b8b5f4b8b5f4b8b5f4b9b6f4b9b6f4b9b6f4bab7f4bab7f5bab7f5bbb8f5bbb8f5bbb8f5bcb9f5bcb9f5bcb9f5bcb9f5bdbaf6bdbaf6bdbaf6bebbf6bebcf5c1c2e7c4c9d8c7d0cacad7bbcddeadd0e49fd2ea93d2ea94d3ea95d3eb95d4eb96d4eb97d4eb97d5ec98d5ec99d5ec99d6ec9ad6ec9bd6ed9bd7ed9cd7ed9dd8ed9dd8ee9ed8ee9fd9eea0d9eea0d9eea1daefa2daefa2daefa3dbefa4dbefa4dcf0a5dcf0a6e0efa4e5eda0ebec9cf0ea98f6e994fbe791ffe68effe68dffe58cffe58cffe48bffe48affe489ffe388ffe388ffe287ffe286ffe285ffe185ffe184ffe183ffe082ffe082ffdf81ffdf80ffdf7fffde7fffde7effde7dffdd7cffdb7bffd779ffd378ffd076ffcc75ffc873ffc672ffc572ffc572ffc571ffc471ffc471ffc471ffc371ffc371ffc370ffc270ffc270ffc270ffc170ffc170ffc06fffc06fffc06fffbf6fffbf6fffbf6fffbe6effbe6effbe6effbd6effbd6effbd6effbc6dffbc6dffbc6dffbb6dffbb6dffba6dffba6cffba6cffb96cffb96cffb773ffb47affb281ffaf89ffad90ffaa97ffa99affa99affa89bffa89bffa89bffa89bffa89cffa79cffa79cffa79cffa79cffa69dffa69dffa69dffa69dffa69effa59effa59effa59effa59fffa49fffa49fffa49fffa49fffa4a0ffa3a0ffa3a0ffa3a0ffa3a1ffa2a1ffa2a1ffa2a1ffa2a2ffa2a2ffa1a2ffa1a2ffa1a3ffa1a3ffa0a3ffa0a3ffa0a3ffa0a4ffa0a4ff9fa4ff9fa4ff9fa5ff9fa5ff9ea5ff9ea5ff9ea6ff9ea6ff9ea6ff9da6ff9da6ff9da7ff9da7ff9da7ff9ca7ff9ca8ff9ca8ff9ca8ff9ba8ff9ba9ff9ba9ff9ba9ff9ba9ff9aaaff9aaaff9aaaff9aaaff99aaff99abff99abff99abff99abff98acff98acff98acff98acff97adff97adff97ad");
+const WALLC = [null, [180, 156, 200], [108, 88, 120], [42, 23, 51]];
+const MATS = [["Router", null], ["Eraser", "#ffffff"], ["Drywall / door", "rgb(180,156,200)"], ["Brick / glass", "rgb(108,88,120)"], ["Concrete", "rgb(42,23,51)"], ["Entrance", "ENT"]];
 const BANDS = [[-50, "Excellent", "#ff5a36", "4K streaming and big downloads"], [-60, "Very good", "#ffb23e", "Smooth streaming and gaming"], [-67, "Good", "#c6e84b", "Reliable video calls"], [-75, "Fair", "#3fd0c9", "Browsing and messaging, video may stutter"], [-85, "Weak", "#3d6fe0", "Slow and drops out"], [-999, "Dead zone", "#8a5cc0", "No usable connection"]];
+const lutHex = v => { const t = Math.min(255, Math.max(0, Math.round((v - DMIN) / (DMAX - DMIN) * 255))); return "#" + [0, 1, 2].map(j => TURBO[t * 3 + j].toString(16).padStart(2, "0")).join(""); };
+[-42, -55, -63.5, -71, -80, -88].forEach((v, k) => { BANDS[k][2] = lutHex(v); });
 const SPEED = [[-50, 350], [-55, 290], [-60, 230], [-65, 160], [-67, 140], [-70, 100], [-75, 55], [-80, 20], [-85, 5], [-90, 0]];
 const GOALS = { "-75": "Good for browsing", "-67": "Good for video calls", "-60": "Good for 4K & gaming" };
-const RCOL = ["#ff8fa3", "#ffb23e", "#c6e84b"], BACKHAUL = -70, MAXR = 3;
-const SAMPLES = [254, 23, 378, 136, 88, 45];
+const RCOL = ["#ff8fa3", "#ffb23e", "#c6e84b", "#7fd8be", "#b9a2ff"], BACKHAUL = -70, STOREY = 3.2, MAXL = 4;
+let MAXR = 3;
+const SAMPLES = [{"name":"Community Care Apartment","group":"HDB","seed":1000,"pxm":0.0582,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_McYRy5vUkNAPwoHDrtaK3Q_CgcMRnuSTxQ_CgcE_A0MkxA_CgT8EQyXDD8KBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcMPgcGBPwRDJcKBD4HBgT8EQyXCgQ-BwYE1QwtDJcKBD4HBgTVDC0MlwoEPgcGBNUMLQyXCgQ-BwYE1QwtDJcKBD4HBgTVDC0MlwoEPgcGBNUMLQyXCgQ-BwYE1QwtDJcKBD4HBgTVDC0MlwoEPgcGBNUMLQyXCgQ-BwYE1QwtDJcKBD4HBgTVDC0MlwoEPgcGBNUMLQyXCgQ-BwYE1QwtDJcKBD4HBgTVDC0MlwoEPgcGBNUMLQyXCgQ-DNUMLQyXCgQ-DNUMLQyXCgQ-DNUMLQyXBgg-DNUMLQyXBgg-DNUMLQyXBgg-DNUMLQyXBgcEPgzVDC0MlgsEPgzVDC0MlgsEPgzVDC0MlgsEPgzVDC0MlgsEPgzVDC0MlgsEPgzVDC0MlgsEPgzVDC0MlgsEPgsE1QwtDJYLBD4LBNUMLQyWCwQ-CwTVDC0MlgsEPgsE1QwtDJYLBD4LBNUMLQyWBwg-CwTVDC0MlgcIPgsE1QwtDJYHCD4LBNUMLQyXDD4LBNUMLQyXDD4LBNUMLQyXDD4LBNUMLQyXDD4LBNUMLQyXDD4LBNVUPUsMPgsE1VQ9Sww-CwTpQD1LDD4LBPyzDD4LBPyzDD4LBPyyBwg-CwT8sgcIPwYHBPyyBwg_DPyyBwg_DPyyBwg_DPyyBwg_DPyyBwg_DPyyBwg_DPyyBwg_DPyyBwg_DPyzDD8M_LMMPwz8sww_DPyzDD8M_LMMPwz8sww_DPyzDD8M_LMMPwz8sww_DPyzDD8M_LMMPwz8sww_EHscexx_ED96YB9mPzA_VnsMHlOAPwq_Ukto_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8y","entrance":[21.5,22.0,0.0,1.0],"doors":[[64.0,105.0,64.0,77.0,92.0,105.0],[64.0,35.0,64.0,23.0,76.0,35.0],[84.0,77.0,99.0,77.0,84.0,62.0],[13.0,22.0,30.0,22.0,13.0,39.0]],"labels":[["Living and dining",35.5,63.5],["Kitchen",92.0,91.5],["Master bath",71.5,48.5],["Master bedroom",99.0,48.5]]},{"name":"1-room rental","group":"HDB","seed":1001,"pxm":0.0546,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8fxqQS4SPejBKK1yPDoMeS4SPkhhKYySPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxbEI8Q_FsQjxD8WxCPEPxaBwyPEPxaBwyPEPxaBwyPEPxaBwoEjxD8WgcKBI8Q_FoHCgSPEPxaBwoEjxD8WgcKBI8Q_FoLBgSPEPxaEI8Q_FoQjxD8WhCPEPxaEI8GBwYE_FoQjwYHBgT8WhCOCwYE_FoQjgsGBPxaEI4LBgT8WhCOCwYE_FoQjgsGBPxaEI4LBgT8WhCOCwYE_FoQjgsGBPxaEI4LBgT8WhCOCwYE_FoQjgsGBPxaEI4LBgT8WwYMjgsGBPxbBgyOCwYE_FsGDI4LBgT8WwYMjgsGBPxbBgyOCwYE_FsGDI4LBgT8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjhD8WwYMjg8E_FsGDI4PBPxbCgiODwT8Ww4Ejg8E_FsOBI4PBPxbDgSODwT8Ww4Ejg8E_FsOBI4HBgcE_FsOBI4HBgcE_FsOBI4HBgcE_FsOBI4HBgcE_FsOBI4HBgcE_FsQjgcGBwT8WxCOBwYHBPxbEI4HBgcE_FsQjgcGBwYkNliSFxCOBwYHBiQ2WJIXEI8KBwYkNliSFxCPCgcEegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTCgcEjxB6DNMKBwSPEHoM0woHBI8QegzTCgcEjxB6DNMKBwSPEHoM0woHBI8QegzTCgcEjxB6DNMKBwSPEHoM0woHBI8QegzTCgcEjxB6DNMKBwSPEHoM0woHBI8QegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTEI8QegzTEI--N4SPjjO4j_8OPzCPqjeY_Pz8_Pz8_Pz8_Pz8_Pz8_Ig","entrance":[67.0,9.0,0.0,1.0],"doors":[[100.0,89.0,64.0,89.0,100.0,125.0],[42.0,89.0,29.0,89.0,42.0,102.0],[76.0,9.0,58.0,9.0,76.0,27.0]],"labels":[["Kitchen",80.5,104.0],["Bathroom",34.0,104.0],["Living and dining",63.0,47.5]]},{"name":"2-room Flexi","group":"HDB","seed":1002,"pxm":0.0631,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Py_dl92TzQ_qktWewg_clM6T4A_EMceCL8QPwziDMMMPwziDMMMPwziDMMMPwziDMMMPwz8sww_DPyzDD8M_LMMPwz8swoEPwz8swoEPwz8swoEPwz8swoEPwoE_LMKBD8KBPyzCgQ_CgT8swYIPwoE_LMGCD4HBgT8swYIPgcGBPyzBgg-BwYE_LMGCD4HBgTiDMMGCD4HBgTiDMYEQgziDMYEQgziDMYEQgziDMYEQgziDMYEQgsE4gzGBEILBOIMxgRCCwTiDMYEQgsE4gzGBEMGBwTiDMYEQwYHBOIMxgRDBgcE4gzGBEMGBwTiDMYEQwYHBOIMxgRDBgcF6gTGBEMGBwXsxgRDDezCDD8M4QzCDD8M_LIMPwz8sgw_DPyyDD8M_LIMPwz8sgw_DPyyDD8GBwT8sgw_BgcE_LILBD8GBwT8sgsEPwYHBPyyCwQ_BgcE_LILBD8GBwT8sgsEPwYHBPyyCwQ_BgcE_LILBD8GBwT8sgsEPwYHBPyyCwQ_DPyyCwQ_DPyyCwQ_DPyyCwQ_DPyyCwQ_BOkMwgsEPwSjVMILBD8ELUQzWL4LBD8ELT4IM1i_DD8ELT4IM1i_DD8EaggzWL8MPwRqCDNYvww_DGIMJxgzGL8MPwxiDCcYMxi_DD8MYgwnGDMYvww_DGIMJxgzGL8MPwxiDCcYPwTHDD8MYgwnGD8Exww_DGIMJxg_BMcMPwxiDCcYPwTHDD8MYgwnGD8Exww_DGIMJxg_BMcMPwxiDCcYPwTHDD8MYgwnGD8Exww_DGIMJxg_BMcMPwxiDCcYPwTHDD8MYgwnGD8Exww_DGIMJxg_BMcMPwxiDCcYPwTHDD8QXgwnGDMYuxA__1ZXID__Sl8kP_qTPPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8u","entrance":[118.0,51.0,-1.0,0.0],"doors":[[67.0,61.0,67.0,81.0,47.0,61.0],[67.0,28.0,67.0,42.0,53.0,28.0],[67.0,92.0,67.0,105.0,54.0,92.0],[47.0,84.0,35.0,84.0,47.0,96.0],[18.0,84.0,7.0,84.0,18.0,95.0],[118.0,43.0,118.0,59.0,102.0,43.0]],"labels":[["Living and dining",93.0,64.0],["Master bedroom",36.5,39.0],["Kitchen",36.5,71.5],["Household shelter",57.5,96.5],["Service yard",41.5,96.5],["Master bath",20.5,96.5]]},{"name":"3-room","group":"HDB","seed":1003,"pxm":0.1,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_CcWHyZbKCdaHxSDFh8mWyonWh8UgxYfJlsoJ1ofFIMMMgh7DDcMLwwzEIMMMgh7DDcMLww3DIMMMgh7DDcMLww3DIIMMgh7DDcMLww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDsEMww3DIIMMgh7DDcMLww3DIIMMgh7DDcMLww3DIIMMgh7DDcMLww3DIIMMgh7DDdENwyCDDIIeww3RDcMggwyCHsMN0Q3DIIMMgh7DK8MggwyCHsMrwyCDDIIewyvDIIMMgh7DK8MgwwyCHsMrwyDDDIIewyvDIMMMgh7DK8MgwwyCHsMrwyDDggeSCYrBHYQKwyDDgkeSCYoehArDIMM_G8Mgwz8bwyDDPxvDIMM_G8Mgwz8bwyDDPxvDIMM_G8Mgwz8bwyDDPxvDIMM_G8Mgw5cJjizDIMOXCY4swyDDDoIdwivDIMMOgh3CK8Mgww6CHcIrwyDDDoIdwivDIMMOQR7CK8Mgww5BHsIrwyDDDkEewivDIMMOQR7CK8Mgww5BHsIrwyDDDkEewivDIMMOQR7CK8Mgww6CHcIrwyDDDoIdwivDIMMOgh3CK8Mgww6CHcIrwyDDDoIdwivDIMMOgh3CK8Mgw5AdwivDIMOQHcIrwyDDLcIrwyDDLcIrwyDDLcIrwyDDLcIrwyDDLcIrwyDDLcIrwyDDLcIrwyDELMIrwyDVltOZySDVltOZySDVltOZyT8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8H","entrance":[72.5,28.5,0.0,1.0],"doors":[[77.0,29.0,68.0,29.0,77.0,38.0],[80.0,35.0,80.0,43.0,72.0,35.0],[108.0,58.0,98.0,58.0,108.0,68.0],[54.0,58.0,45.0,58.0,54.0,49.0],[27.0,58.0,20.0,58.0,27.0,51.0],[50.0,70.0,41.0,70.0,50.0,79.0],[33.0,75.0,33.0,82.0,40.0,75.0]],"labels":[["Living and dining",87.5,79.0],["Kitchen",103.0,43.0],["Household shelter",87.0,38.0],["Corridor",40.0,64.0],["Bedroom 2",47.5,43.0],["Bathroom",23.5,43.0],["Master bedroom",48.5,85.0],["Master bath",24.5,79.5]]},{"name":"4-room","group":"HDB","seed":1004,"pxm":0.1,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PznNl9Sd1BfNl9Sd1BfELMUxwxfELYI0whfCL4I0whfCL4I0whfCL4I0ghfCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4I0gheCL4IkkheCL4IkkheCL4Ikgg6CF4IvgiSCDoIXgi-CJIIOgheCL4Ikgg6CF4IvgiSCDoIXgi-CJIIOgheCL4Ikgg6CF4IvgjSCF4IvgjSCF4IvgjSCF4IvgjSCF4IvgjSCF4IvgjSCF4IvgjTCF4IvgiSCDsIXgi-CJIIOwheCL4Ikgg7CF4IvgiSCDsIXgjBNCU-CTsIXgj8mwheCPybCF4I_JsIXgj8mwheCPybCF4I_JsIXwj8mwhfCPybCF8I_JsIXwj8mwhfCMEQHQ4JlwhfCL4MMgiXCF8IvgwyCJcIXwoMMhByDDIIlwhfCgwyEHIMMgiXCF8IvgwyCJcIXwi-DDIIlghfCL4MMgiWCF8IvgwyCJYIXwhLRDIMMgiWCF8IS0QyDDIIlghfCEtEMgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDDMENgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJYIXwhLDC8MMgwyCJcIXwhLDC8MMgwyCJcIXxBDDC8MKxwqCJcIXxBDRCscKgiTDF8WL1onHh8qcxhfFi9YJx4fKnMY_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz88","entrance":[53.5,102.5,0.0,-1.0],"doors":[[49.0,102.0,58.0,102.0,49.0,93.0],[46.0,95.0,46.0,87.0,54.0,95.0],[16.0,74.0,28.0,74.0,16.0,62.0],[65.0,71.0,72.0,71.0,65.0,78.0],[97.0,71.0,106.0,71.0,97.0,80.0],[74.0,60.0,83.0,60.0,74.0,51.0],[99.0,55.0,99.0,48.0,92.0,55.0]],"labels":[["Living and dining",36.0,48.5],["Kitchen",21.0,88.5],["Household shelter",39.0,91.5],["Corridor",88.0,65.5],["Bathroom",68.5,87.0],["Bedroom 2",95.5,87.0],["Master bedroom",80.0,41.5],["Master bath",107.0,50.0]]},{"name":"5-room","group":"HDB","seed":1005,"pxm":0.1,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyvDusW2wwXDusW2wwXDusW2wwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFlA1BHYI3gwWUDUEdgjeDBYMPgg1BHYI3gwWDD4INQR2CN4MFgw-CDUEdgjeDBYMPgg1BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMeQR2CN4MFgx5BHYI3gwWDHkEdgjeDBYMPgg1BHYI3gwWDD4INQR2CN4MFgw-CDUEdgjeDBYMPgg1BHYI3gwWDD4INQR2CN4MFgw-CDUEdgjeDBYMPgg1BHYI3gwWDT4JBCWI4gwWDPzaDBYM_NoMFgz82gwWDPzaDBYM_NoMFgz82gwWDPzaDBYM_NoMFgz82gwWDPzaDBYM_NoMFgz82gwWQCZoHhjiDBZAJmgeHN4MFgymCEYI3gwWDKYIRgh6IC4kFgymCEYIeiAuJBYMpghGCN4MFgymCEYI3gwWDKYIRgjeDBYMpghGCN4MFgymCEYI3gwWDKYIRgjeDBYMpghGCN4MFgymCEYI3gwWDKYIRgjeDBYMpghGCDtEYgwWDKYIRgg7RGIMFgymCEYIO0RiDBYMpghGCDsMLwxiDBYMpghGCDsMLwxiDBYMpghGCDsMLwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCD8EMwxiDBYMpghGCDsMLwxiDBYMpghGCDsMLwxiDBYMpghGCDsMLwxiDBcQoghGCDsMLwxiDBcS5xYIJq8MFxLnFtsMFxLnFggmrwz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8q","entrance":[74.5,106.5,0.0,-1.0],"doors":[[79.0,106.0,70.0,106.0,79.0,97.0],[83.0,100.0,83.0,92.0,75.0,100.0],[116.0,76.0,105.0,76.0,116.0,65.0],[60.0,73.0,53.0,73.0,60.0,80.0],[27.0,73.0,18.0,73.0,27.0,82.0],[60.0,60.0,51.0,60.0,60.0,51.0],[32.0,60.0,23.0,60.0,32.0,51.0],[21.0,52.0,21.0,45.0,28.0,52.0]],"labels":[["Living and dining",95.5,48.0],["Kitchen",111.5,91.5],["Household shelter",90.0,97.0],["Corridor",34.5,66.5],["Bathroom",56.5,90.0],["Bedroom 2",25.0,90.0],["Bedroom 3",51.0,40.0],["Master bedroom",28.5,40.0],["Master bath",12.0,50.0]]},{"name":"3Gen","group":"HDB","seed":1006,"pxm":0.1042,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8gwYvxkAnGJMaS3aHGJMMpQSzDJMIqQS3CJMIqQS3CJMIqQS3CJMIqQS3CJIHBKkEtwiSBwSpBLcIkgcEqQS3CJIHBKkEtwiSBwSpCLMIkgcEqQizCJIHBKkIswiSBwSpCLMIkgcEqQizCJIHBKkIswiSBwSpCLMIkwipCLMIkwipCLMIkwipCLMIkwipCLMIkwipCLMIkwipCLIHBJMIqQiyBwSTCKkIsgcEkwipCLIIkwipCLIIkwYEqQiyCJMGBKkIsgiTBgSpCLIIkwYEqQiyCJMGBKkIsgiTBgSpCLIIkrEIsgiSsQiyCJILBKUIsgiSBwj8YgiSBwj8YgiSBwj8YgiSBwj8YgiTCPxmCJMI_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GcGBJMGBPxnBgSTBgSpCLMGBJMIqQizBgSTCKkIswYEkwipCLMGBJMIqQizBgSTCKkIswYEkwipCLMGBJMIqQizBgSTCB0wHUghBlwiEwYEkwgdMB0aBSwiYSITBgSTCDUIRghKCIsGBJMINQhGCEoIiwiTCDUIRghKCIsIkwg1CEYISgiLCJMINQhGCEoIiwiTCDUIRghKCIsIkwg1CEYISgiLCJMINQhGCEoIiwiTCDUIRghKCIsIkwg1CEcoIwoIiwiTCDUIQywjCgsEhwiTCDUIQ2CHCJMINQhDLCMUhwiTCDUIQxBDEIcIkwwxCEMQQxCGBwSTDDEIQxBDEIYHBJMMMQhDEEMQhgiTDDEIQxBDEIYIkwwxCEMQQxCGCJMINQhDEEMQhgiTCDUIQxBDEIYIkwg1CEMMRxCGCJMINQhDDBNEhgiTCjVLDBNEhgiTCjlHDRNEhgiTCIMIEzCaCJMImQjCBwSTCJkIwgcEkwiZCDFUIR4HBJMGBJkIMVQhHwiTBgSZCDEIiwiTBgSZCDEIiwiTBgSZCDEIigiSCJkIMQiKCJIImQgxCIoIkgiZCDEIigiSCJkIMQiKCJIHBJkIMQiKCJIHBJkIMQiKCJIHBJkIMQiKCJIHBJkIMQiKCJIHBJkIMQiKBwSTCJkIMQiKBwSTCJkIMQiLCJMImQgxCIsIkwiZCDEIiwiTCJkIMQiLCJMImQgxCIsIkwiZCDEIiwiTCJkIMQiLCJMImQgxCIsIkwyVCDEIhwyTMkNyI3CTKjPSOxD8_Pz8_Pz8_Pz8_Pz8_Pz8i","entrance":[99.5,8.0,0.0,1.0],"doors":[[62.0,55.0,62.0,43.0,50.0,55.0],[62.0,17.0,62.0,8.0,53.0,17.0],[64.0,65.0,72.0,65.0,64.0,73.0],[96.0,65.0,104.0,65.0,96.0,73.0],[20.0,65.0,27.0,65.0,20.0,72.0],[39.0,65.0,46.0,65.0,39.0,72.0],[62.0,77.0,70.0,77.0,62.0,85.0],[72.0,93.0,72.0,90.0,69.0,93.0],[93.0,95.0,101.0,95.0,93.0,103.0],[54.0,90.0,58.0,90.0,54.0,94.0],[95.0,8.0,104.0,8.0,95.0,17.0]],"labels":[["Bedroom 4",38.0,104.5],["Master bath",65.5,104.5],["Bathroom 3",25.5,77.0],["Bathroom",43.0,77.0],["Household shelter",62.5,83.0],["Service yard",62.5,70.5],["Bedroom 3",91.0,107.0],["Bedroom 2",91.0,79.5],["Kitchen",40.0,53.0],["Master bedroom",40.0,24.0],["Living and dining",86.0,35.5]]},{"name":"Executive flat","group":"HDB","seed":1007,"pxm":0.1036,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8YwY__yYzHgcETzZHZjeeBwRPDGoIVQjTBgcETwhuCFUI1gcETwhuCFUI1gcETwhuCFUI1gcETwhuCFUI1gcETwhuCFUI1gcETwhuCFUI1gcETgcEbghVCNYHBE4HBG4IVQjXCE4IbghVCNcGBE4IbghVCNcGBE4IbghVBNsGBE4IbghVBNsGBE4IbghVBNsGBE4IbghVBNsGBE4LDEceCFUE2wYETwYHDEcoUQTbBgRPBgcMRyhRBNsGBE8URyhRCNcGBE8Iawlg1whPCGsJWgjXCE8IaxBSCNcITwhrEFKgIh8ITwhrEFKgIh8ITwhrEFII1whPCGsQUgjXCE8IaxBSCNcIT0QjHFII1whPgFII1whOB0AjEgsEUgjXCE4HQCMSCFYI1whOBwRuCFYI1gcETgcEbghWCNYHBE4HBG4IVgjWBwROBwRuCFYI1gcETgcEbghWCNYITwhuCFYI1ghPBgRuCFYI1ghPBgRuCFYI1ghPBgRuBVoI1ghPBgRtCB06CNYITwYEbQhWCNYITwYEbQhWCNYITwYEbQhWCNYITwYEbQhWCNcGBE8GBG0IVgjXBgRPBgRtCFYI1wYETwhtCFYI1wYETwhtCFYI1wYETwhtCFYI1whPCG0IVgjXCE8KBCJJXgVYIWMITgcGBCJNRBVcIV8MTgcErQjvDE4HBK0I7wxOBwStCO8MTgcErQjvDE4HBK0I8whOBwStCPMITgcErQjzCE4HBK0I8whOBwStCPMITgcErQjzCE4HBK0I8whOBwStCPMITgcErQjzCE4HBK0I8whOBwStCPMITgcErQjzCE8IrQjzCE8GBK0I8gcETwYErQjyCE8GBK0I8ghPBgStCPIITwYErQjyCE8GBK0I8ghPBgStCPIITwYErQjyCE8GBK0I8ghPBgT8qghPBgT8qghPBgT8qghPBgT8qghPBgT8qghPCPyqCE8I_KoITwj8qghPCPyqCE8IrQjyCE8JtPIITwmuCPIITwiuCPIITwiuCPIITwj8qghPCPyqCE8I_KoITwj8qghPBgT8qghOCPyqCE4I_KoITgj8qghOCPyqCE4I_KoITgj8qghOCPyqCE4HBPyqBwROBwT8qgcETwj8qgcETwz8owxPSjd-lyhPJk9miCc0_Pz8_Pz8_Pz8_Pz8_Pz8_GQ","entrance":[101.5,118.0,0.0,-1.0],"doors":[[55.0,102.0,55.0,118.0,39.0,102.0],[55.0,88.0,55.0,97.0,46.0,88.0],[57.0,60.0,62.0,60.0,57.0,55.0],[85.0,60.0,93.0,60.0,85.0,52.0],[13.0,60.0,21.0,60.0,13.0,52.0],[41.0,48.0,48.0,48.0,41.0,41.0],[102.0,31.0,110.0,31.0,102.0,23.0],[27.0,37.0,35.0,37.0,27.0,29.0],[62.0,20.0,62.0,27.0,55.0,20.0],[15.0,25.0,32.0,25.0,15.0,8.0],[97.0,118.0,106.0,118.0,97.0,109.0]],"labels":[["Balcony",24.5,16.0],["Household shelter",24.5,31.5],["Study",24.5,49.0],["Master bath",51.0,17.5],["Bathroom",51.0,38.5],["Service yard",51.0,54.5],["Bedroom 2",90.5,19.0],["Bedroom 3",90.5,46.0],["Master bedroom",32.5,79.5],["Kitchen",32.5,109.0],["Living and dining",87.0,90.0]]},{"name":"Executive maisonette \u00b7 2 levels","group":"HDB","seed":1008,"pxm":0.0961,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_PxnhC8ytyRLWpvIS4QvTp8gSwz8pwxLDPynDEsM_KcKBEsM_KcKBEsM_KcKBEsM_KcKBEsM_KcKBEsM_KcKBEsM_KcKBEsM_KcKBEoHBgT8pwoESgcGBPynCgRKBwYE_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KcKBEoM_KYHBgRKDPymBwYESgz8pgcISgz8pgsESgcGBPymCwRLCgT8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8pgsESwz8FxwnUgsESw0kVS4JBB1CBxwnUgsESwYHBSRVLgkEHUIHHCdSBwhLBgcEpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsGCKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLBgimDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwYIpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsGCKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLBgimDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwYIpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsGCKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLBgimDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwYIpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsKBKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLCgSmDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwoEpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsKBKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLCgSmDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwoEpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsKBKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxLCgSmDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwoEpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEoHBgSmDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSgcGBKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxKBwimDF4MBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSgcIpgxeDAUECQQJBAkECQQJBAkECQQJBAkECQQLDEoHCKYMXgwFBAkECQQJBAkECQQJBAkECQQJBAkECwxKBwimDF4HPCNASgcIpgxfoEoHCKYMX0AjQEoHCKYMX0AjQEoHCKYMXxCHDEoHCKYMXxCHDEoHCKYMXxCHDEoHCKYMXxCHDEoHCKYMXxCHDEsMpgxfEIcMSwymDF8QhwxLDKYMXxCHDEsMpgxfEIcMSwymDF8QhwxLDKYMXxCHDEsMpgxfEIcMSwymDF8QhwxLDKYMXxCHDEsMpgxfEIcMSwymDF8QhwxLDKYMXxCHDEseK5YbyEs2M6YbmEsWU_9Y_Pz8_Pz8_Pz8_Pz8_Pz8_GQ","entrance":[47.5,9.0,0.0,1.0],"doors":[[21.0,70.0,42.0,70.0,21.0,91.0],[56.0,70.0,63.0,70.0,56.0,77.0],[87.0,70.0,96.0,70.0,87.0,79.0],[95.0,97.0,103.0,97.0,95.0,105.0],[42.0,9.0,53.0,9.0,42.0,20.0]],"labels":[["Living and dining",63.5,39.0],["Kitchen",31.5,95.0],["Bathroom",67.5,95.0],["Stairs",99.5,84.0],["Household shelter",99.5,108.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pxn_xKPHgRLChuaU64ES95_XgRLDF0I_EMKBEsMXQj8QwoESwxdCPxDCgRLDF0I_EMKBEsMXQj8QwoESwxdCPxDCgRLDF0I_EMKBEsMXQj8QgcGBEsMXQj8QgcGBEsMXQj8QgcGBEsMXQj8QgcGBEsMXQj8QgcGBEsMXQj8QgcGBEsMXQj8QgcGBEsGBwRdCPxCBwYESwYHBF0I_EIHBgRLBgcEXQj8QgcGBEsGBwRdCPxCBwYESwYHBF0I_EIHCEsGBwRdCPxCBwhLBgcEXQj8QgcISwxdCPxCBwhLDF0E_EYHCEsMXQT8RwxLDF0E_EcGBwRLDF0E_EcGBwRLDF0E_EcGBwRLDF0E_EcGBwRLDF0E_EcGBwRKBwYEXQT8RwYHBEoHBgRdCPxDBgcESgcGBF0I_EMGBwRKBwYEXQj8QwYHBEoHBgRdCPxDBgcESgcGBF0I_EMGBwRKBwYEXQj8QwYHBEoHBgRdCPxDBgcESgcGBF0I_EMGBwRKBwYEXQj8QwYHBEsKBF0I_EMGBwRLCgRdCPxDBgcESwoEXQj8QwYHBEsMXQj8QwxLDF0I_EMMSwxdCPxDDEsMXQj8QwxLCgRekLcMSwoFDCEykbcMSwoFDCEykbcGBwRKBwYE5gyzBgcESgcGBOYMswYHBEoHBgTmDLMGBwRKBwYE5gyzBgcESgcGBOYMswYHBEoHBgTmDLMGBwRKBwYE5gyzBgcESgcI5gyzBgcESgcI5gyzBgcESgcI5gyzBgcESgcI5gwiOCozBgcESgcI5gwiOCozBgcESgcI5gwiCAUECQQJBAkECQQJBAkECQQJBAkECQQLBgcESgcI5gwiCAUECQQJBAkECQQJBAkECQQJBAkECQQLBgcESwzmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAsGBwRLDOYMIggFBAkECQQJBAkECQQJBAkECQQJBAkECwYHBEsM5gwiCAUECQQJBAkECQQJBAkECQQJBAkECQQLBgcESwz8FggFBAkECQQJBAkECQQJBAkECQQJBAkECwYHBEsM_BYIBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwz8FggFBAkECQQJBAkECQQJBAkECQQJBAkECwxLDPwWCAUECQQJBAkECQQJBAkECQQJBAkECQQLDEsM_BYIBQQJBAkECQQJBAkECQQJBAkECQQJBAsMSwz8FggFBAkECQQJBAkECQQJBAkECQQJBAkECgcISwYHBPwWCAUECQQJBAkECQQJBAkECQQJBAkECQQKBwhLBgcE_BYIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHCEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHBgRLBgcE5gwiCAUECQQJBAkECQQJBAkECQQJBAkECQQKBwYESwYHBOYMIggFBAkECQQJBAkECQQJBAkECQQJBAkECgcGBEsGBwTmDCIIBQQJBAkECQQJBAkECQQJBAkECQQJBAoHBgRLBgcE5gwilwYESwYHBOYMIpMKBEsGBwUkIaIMswoESwYHBSQhogyzCgRLBgcE5gyzCgRLBgcE5gyzCgRLDOYMswoESwzmDLMKBEsM5gyzCgRLDOYMswoESwzmDLMKBEsM5gyzCgRLDOYMswoESwzmDLMKBEsM5gyzCgRLDOYMswxLDOYMswxLDOYMswxLDOYMswxLDOYMswxLDOYMswxLBjfWT2BLKjeaO4xLuj8eQ2j8_Pz8_Pz8_Pz8_Pz8_Pz8Z","entrance":null,"doors":[[35.0,33.0,35.0,41.0,43.0,33.0],[15.0,58.0,23.0,58.0,15.0,66.0],[21.0,98.0,29.0,98.0,21.0,106.0],[70.0,77.0,70.0,85.0,78.0,77.0]],"labels":[["Master bath",22.0,33.0],["Master bedroom",77.0,33.0],["Bedroom 3",39.5,78.5],["Bathroom",39.5,109.0],["Bedroom 2",91.8,92.3],["Stairs",99.0,83.5]]}]},{"name":"Jumbo flat","group":"HDB","seed":1009,"pxm":0.1354,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_-AeMwYbfD_SQ0ofTgQ_CC4ILwxjBGMIfwYEPwguCJsEYwh_BgQ_CC4ImwRjCH8GBD8ILgibBGMIfwYEPwguCJsEYwh_BgQ_CC4ImwRjCH8GBD8ILggvdF8IfwYEPwguCC90Xwh_BgQ_CC4IM2oIXwh_BgQ_CC0ENwhiCF8IfwYEPwgtBDcIYgjjBgQ_CC0ENwhiCOMIPwgtBDcIYgjjCD8GBC0ENwhiCOMIPwYELQQ3CGII4wg_BgQuCDMIYgjjCD8GBC4IMwhiCF8Ifwg_BgQuCDMIYghfCH8IPwguCDMIYghfCH8IPwguCDMIYghfCH4HBD90YghfCH4HBD90YghfCH4HBD8IZwjHCH4HBD8IZwjHCH4HBD8I_DcIfgcEPwj8Nwh-BwQ_CPw3CH4HBD8I_DcIfgcEPwjOCF8IfgcEPwhnCGIIXwh-BwQ_CkcmCRoLQgRfBoMIPwpDKggaDzoIXocIPwhDCEYIOgjjCD8IQwhGCDoI4wg-BwRDCEYIOgjjCD4HBEMIRgg6COMIPgcEQwhGCDoI4wg-BwRDCEYIOgjjBgQ-BwRDCEYIOgjiCD4IQwhGCDoI4gg-CEMIRgg6COIIPghDCEYIOgjiCD4IQwhGCDoI4wYEPghDCEYIOgjjCD8GBEMIRgg6COMIPwYEQwhGCDoI4wg_BgRDCEYIOgjjCD8GBEMIRgg6CF4HiD8GBEMIRgg6CF-MPwhDCEYIOghfCH8IPwhDCEYIOghfCH4HBD8IQwhGCDoIXwh-BwQ_CI4IOghfCH4HBD8Ijgg6CF8IfgcEPwiOCDoI4gcEPwiOCDoI4gcEPwiOCDoI4gcEPwiOCDkE5gcEPwhDCEYIOQTnCD8IQwhGCDkE5wg_CEMIRgg5BGMIfwg_CEMIRgg5BGMIfwYEPwhDCEYIOQRjCH8GBD8IQwhGCDoIXwh_BgQ_CEMIRgg6CF8IfwYEPwhDCEYIOghfCH8GBD8IQwhGCDoIXwh_BgQ_MhMeIxIXLjt2IyoEPzoXChNOEyZDIjdM_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PwM","entrance":[66.5,29.0,0.0,1.0],"doors":[[85.0,62.0,85.0,77.0,100.0,62.0],[60.0,30.0,60.0,36.0,54.0,30.0],[85.0,40.0,85.0,46.0,91.0,40.0],[60.0,52.0,60.0,58.0,54.0,52.0],[60.0,87.0,60.0,93.0,54.0,87.0],[85.0,84.0,85.0,90.0,91.0,84.0],[34.0,31.0,34.0,36.0,29.0,31.0],[34.0,54.0,34.0,59.0,29.0,54.0],[37.0,60.0,43.0,60.0,37.0,66.0],[25.0,82.0,25.0,88.0,19.0,82.0],[20.0,39.0,20.0,45.0,14.0,39.0],[63.0,29.0,70.0,29.0,63.0,36.0]],"labels":[["Bathroom 3",13.5,39.0],["Bathroom",27.5,39.0],["Master bath",20.5,55.5],["Household shelter",47.5,32.5],["Kitchen 2",47.5,49.0],["Bedroom 4",16.0,79.5],["Bedroom 5",35.0,79.5],["Bedroom 3",52.5,79.5],["Living and dining",73.0,63.0],["Master bedroom",102.5,44.0],["Kitchen",102.5,69.0],["Bedroom 2",102.5,88.0]]},{"name":"HDB terrace \u00b7 2 levels","group":"HDB","seed":1010,"pxm":0.1261,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8Vwr-iwhvCv6LCG4I_IoIbgj8ighuCPyKCG4I_IoIbgj8ighuCPyKCG4I_IoIbgj8ighuCPyKCG4I_IoIbgj8ighuCPyKCG4I_IoIbgj8ighuCPyKCG4I_IoIbwj8ighvCOIInghvCOIInghuCOIInghuCOIInghuCOIInghuCOIInghuCOIInghuCOKMGghuCOKNGghuCOIIZggyCG4I_FIIMghuCPxSCDIIbgj8UggyCG4I_FIIMghuCPxSCDIIbgj8UggyCG4I_FIIMghuCOIIZggyCG8I424IMghvCN9yCDIIbwjfcggyCG4I3wwFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDggyCG4I3wwFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDggyCG4I3wwFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDggyCG4I7QQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCO0EBQQFBAUEBQQFBAUEBQQFBAUEBQQOCDIIbgjtBAUEBQQFBAUEBQQFBAUEBQQFBAUEDggyCG4I7QQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCO0EBQQFBAUEBQQFBAUEBQQFBAUEBQQOCDIIbgjtBAUEBQQFBAUEBQQFBAUEBQQFBAUEDggyCG4I7QQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghuCN8MBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4IMghvCv6LCG8KUCL-Gwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_FA","entrance":[40.0,91.0,0.0,-1.0],"doors":[[72.0,53.0,72.0,36.0,89.0,53.0],[72.0,84.0,72.0,77.0,79.0,84.0],[72.0,70.0,72.0,63.0,79.0,70.0],[107.0,62.0,113.0,62.0,107.0,68.0],[36.0,91.0,44.0,91.0,36.0,83.0]],"labels":[["Living and dining",43.0,63.5],["Stairs",86.0,82.5],["Store",86.0,67.0],["Bathroom",107.0,77.0],["Kitchen",93.5,48.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8Vwr-iwhvCv6LCG4IKgiOCMIIbggqCI4IwghuCCoIjgjCCG4IKgiOCMIIbggqCPxaCG4IKgj8WghuCCoI_FoIbggqCPxaCG4IKgj8WghuCCoI_FoIbggqCI7QbggqCI7QbggqCI4IwghuCCoIjgjCCG4IKgiNBMYIbggqCI0ExghuCCoIjQTGCG4IKgiNBMYIbggqCI0ExghuCL0ExghuCL4IwghuCL4IwghuCL4IwghuCL4IwghuCL4IwghuCCoIjgjCCG8IKgiOCMMIbwgqCI4IwwhvCCoIjgjDCG4IKgiOCMIIbggqCI4IwghuCCoIjgjCCG4IKgiOCMIIbggqCI4IwghuCCoIjgjCCG4IKgiOCMIIbggqCI4IHnA2CG4IKgiOCB4EagQ2CG4IKgiOCB4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggeBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYIbggqCI4IHgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CG4IKgiOCB4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggeBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYIbggqCI4IKQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggpBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CG4IKgiOCCkEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYIbggqCI4IKQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggpBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CG4IKgiOCCkEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYIbggqCI4IKQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggpBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CG4IKgiOCB4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENghuCCoIjggeBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYIbggqCI4IHgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CG8K_osIbwr-iwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_FA","entrance":null,"doors":[[26.0,61.0,26.0,55.0,32.0,61.0],[63.0,56.0,63.0,50.0,69.0,56.0],[63.0,46.0,63.0,40.0,69.0,46.0]],"labels":[["Bathroom",20.0,63.5],["Bedroom 2",45.0,63.5],["Master bedroom",90.1,66.0],["Master bath",89.0,41.0],["Stairs",85.5,82.5]]}]},{"name":"Shoebox","group":"Condo and apartment","seed":1011,"pxm":0.0567,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Px3UlMSPy6rBD8eexYzEr8WBwg_CktWLz6nCgcIPxpfKjM-mxoHCD8OBJEMRQy7BgcIPw4EkQxFDLsGBwg_DgSRDEUMuwYLBD8OBJEMRQy7BgsEPw4EkQxFDLsGCwQ_BgcGBJEMRQy7BgsEPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDEUMug8EPwYHBgSRDPwODwQ_BgcGBJEM_A4PBD8GBwYEkQz8Dg8EPwYHBgSRDPwODwQ_BgcGBJEM_A4PBD8GBwYEkQz8Dg8EPwYHBgSRDPwODwQ_BgcGBJEM_A4PBD8GBwYEkQz8Dg8EPwYHBgSRDPwOED8GBwYEkQz8DhA_BgcGBJEM_A4QPwYHBgSRDPwOED8GBwYEkQz8DhA-CwYEkQz8DhA-CwYEkQz8DhA-CwYEkQz8DhA-Cwj8qhA-Cwj8qhA-Cwj8qhA-Cwj8qhA-CwjhDLoQPgsI4Qy6ED4LCOEMuhA-CwjhDLoQPgsI4Qy6ED4PBOEMvgRGDwThDL4ERg8E4Qy-BEYPBOEMvgRGDwThDL4ERg8E4Qy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy-BEYPBJEMRQy6BwYIPgcGBwSRDEUMugcGCD4HBgcEkQxFDLoHBgg-BwYHBJEMRQy6BwYIPgcGBwSRDEUMugcGCD4HBgcEkQxFDLoHBgg-BwYHBJEMRQy6BwYIPgcGBwSRDEUMugcGCD4HBgcFdiUGTQS6BwYIPgcGBwV2JQZNBLoHBgg_CgcFdni6BwYIPwoHBG4M_DIHBgg_CgcEbgz8MgcGCD8Qbgz8MgcGCD8Qbgz8MgcGCD4HDG4M_DIHBgg-BwxuDPwyBwYIPgcMbgz8MwoIPgcMbgz8MwoIPgcMbgz8MwoIPgcMbgz8MwoIPgcMbgz8MwoIPgcMbgz8MwoIPgcKBG4M_DMKCD4HCgRuDPwzCgg-BwoEbgz8MwoIPgcKBG4M_DMKCD4HCgRuDPwzCgg-BwoEbgz8MwoIPgcKBPyrCgg-BwoE_KsKCD8OBPyrCgg_DgT8qwoIPw4E_KsKCD8OBPyrCgg_DgT8qwoHBD8Q_KsKBwQ_EPyrCgcEPxD8qwoHBD8Q_KsQPxovMB5YHrsIP3J4HxqLID9ydwQeuwg_cnMOzwz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8e","entrance":[117.0,63.0,-1.0,0.0],"doors":[[68.0,49.0,68.0,28.0,47.0,49.0],[68.0,115.0,68.0,83.0,36.0,115.0],[48.0,60.0,48.0,45.0,33.0,60.0],[39.0,113.0,39.0,101.0,27.0,113.0],[117.0,72.0,117.0,54.0,99.0,72.0]],"labels":[["Living and dining",93.5,63.5],["Balcony",53.0,99.0],["Master bath",22.5,99.0],["Kitchen",57.5,46.0],["Master bedroom",27.0,46.0]]},{"name":"Studio","group":"Condo and apartment","seed":1012,"pxm":0.0656,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_LNS74g-Bwr-TxYnOD4HNv4beD4HOv4rZD4HDPxWDEsQPgcM_FYMSxA-Bwz8VgxLED4HDPxWDEsQPgcM_FYMSxA-Bwz8VgxLED4LCPxWDEsQPgsI_FYMSxA-Cwj8VgxLED4LCPxWDEsQPgsI_FYMSxA-Cwj8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLED4LBgT8VgxLBgcIPgsGBPxWDEsGBwg-CwYE_FYMSwYHCD4LBgT8VgxLBgcIPhD8VgxLBgcIPhD8VgxLBgcIPhD8VgxLBgcGBD4Q_FYMSwYHBgQ-EPxWDEsGBwYEPhD8VgxLBgcGBD4Q_FYMSwYHBgQ-EPxWDEsGBwYEPhD8VgxLBgcGBD4Q_FYMSwYHBgQ-EPxWDEsGBwYEPhD8VgxLBgcGBD4Q_FYMSwYHBgQ-EPxWDEoLBgQ-EPxWDEoLBgQ-EPxWDEoHCgQ-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgg-EPxWDEoHBgcEPhD8WQROBwYHBD4Q_FkETgcGBwQ-EPxZBE4HBgcEPhD8WQROBwYHBD4Q_FkETgcGBwQ-EPxZBE4HBgcEPhD8WQROBww-EPxZBE4HDD4Q_FkETgcMPhD8WQROBww-EPxZBE4HDD4Q_FYMSxA-EPxWDEsQPhD8VgxLED4Q_FYMSxA_Bgz8VgxLED8GDPxWDEsQPwYM_FYMSxA_Bgz8VgxLED8GDPxWDEsQPwYM_FYMSxA_Bgz8VgxLED8GDPxWDEsQPwYM_FYMSxA_Bgz8VgxLED8OBPxWDEsQPw4E_FYMSxA_Imw-q1Q_Os9uJzA_dhg-m2Q_Zig-q1T8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_LQ","entrance":[50.5,106.0,0.0,-1.0],"doors":[[97.0,88.0,97.0,77.0,108.0,88.0],[43.0,106.0,58.0,106.0,43.0,91.0]],"labels":[["Studio",52.5,63.0],["Bathroom",109.0,63.0]]},{"name":"Condo \u00b7 2-bed","group":"Condo and apartment","seed":1013,"pxm":0.0893,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8hgcGByZrMisSTyCWBwYHEmsqI0orJgcIlg8uXxo7PksElgyNCG0ITgyWDI0EcQhODJYMjQRxCE4MlgyNBHEITgyWDI0EcQhODJYMjQRxCE4MlgyNBHEITgyWDI0EcQhODJYMjQRxCE4MlwYIjQhtCE4MlwYIjQhtCE4MlwYIjQhtCE4LBJcGCI0IbQhPBgcElwYHBI0IbQhPBgiXBgcEjQhtCE4MlwYHBI0IbQhODJcGBwSNCG0GJCYUlwYHBI6cJhSXBgcEjnxODJcMjnxODJcMjQhuCE4MlwyNCG4ITgyXDI0IbghODJcMjQhuCE4MlgSVCG4ITgyWBJUIbghODJYERjMlBG4ITgyWBEYvKQRuCE4MlgRGQxUEbghODPwrDQRuCE4M_CsKBQRuCE4M_CoHBgUEbghODPwqBwYFBG4ITgz8MQRyCE4M_DEEcghODPwxBHIITgsE_DEEcghOCwT8MQRyCE4LBPwxBHIITgsE_DEEcghODPwxBHIIVgT8Kg0EbghWBPwqDXIMUgT8Kg12CFIE_CoQygT8KhDDCgT8KhDDCgT8KhDDCgT8KhDDCgT8-woE_PsKBPz6BwYE_PoHBgT8-gz8-gz8-gz8-gz8-gz8KhDCDPwqEMIM_CoQwgz8KhDCDPwqEMIM_CoQwgz8KhDCDPwqEMIM_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgsE_CoQwgcI_CoHBgjCBwj8KgcGCMMGBwT8KgcGCMMGBwSXCo8GywYHBJcq_j8GBwSXCnMaBwbLBgcElwyKDMMGBwSXDIoMwgsElwyKDMILBJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCDJcMigzCBwYElwz8WgcGBJcM_FoHBgSXDPxaBwYElwz8WgcGBJcM_FsKBJcM_FsKBJcM_FsKBJcM_FsKBJcM_FsKBJcMigzDCgSXDIoMwwoElwyKDMMKBJcMigzDDJabKm9AlxJnIoNYlw6balcM_Pz8_Pz8_Pz8_Pz8_Pz8_Ig","entrance":[20.0,60.5,1.0,0.0],"doors":[[20.0,37.0,37.0,37.0,20.0,20.0],[57.0,43.0,57.0,51.0,65.0,43.0],[57.0,59.0,57.0,68.0,66.0,59.0],[57.0,104.0,57.0,113.0,66.0,104.0],[57.0,11.0,57.0,19.0,65.0,11.0],[89.0,52.0,109.0,52.0,89.0,32.0],[96.0,26.0,105.0,26.0,96.0,17.0],[20.0,55.0,20.0,66.0,31.0,55.0]],"labels":[["Kitchen",38.0,22.0],["Living and dining",39.8,97.6],["Bathroom",72.0,17.5],["Master bath",72.0,40.5],["Utility",98.0,16.5],["Balcony",98.0,39.5],["Master bedroom",83.5,71.0],["Bedroom 2",83.5,104.5]]},{"name":"Condo \u00b7 4-bed","group":"Condo and apartment","seed":1014,"pxm":0.1339,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pyady6rBLc6RzKPFLcIkQinCLcIkQinBgS2BwSRBKsGBLYHBJEEqgi2BwSRBKoItgcEkQSqCLYHBJEEqgi2BwSRBKoItgcEkQSqCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLYIkQimCLcGBJEIpgi3BgSRCKYItwYEkQimCLcGBJEIpgi3BgSRCKYItwYEkQimCLcGBJEIpgi3BgSRCKYItwYEkQimCLcGBJEIpgi3BpUIpgi2oKYItgiSCKYItgiSCKYHBLYIkgimBwS2CJIIpgcEtgiSCKYHBLYI_EIHBLYI_EIHBLYI_EIHBLYI_EIHBLYHBPxDCLYHBPxDCLYHBPxBBLoHBPxBBLoHBPxBBLoHBPxBBLoHBPxBBLoHBJIIpQS7CJIIpQS7CJIIpQS7CZIFDBlkFQ8GBLcJoBkGBVwVDwYEtwi-CHsGBLcIvgh7BgS3CL4Iegi2BwS-CHoHBLYHBL4IegcEtgi-CHoHBLYIvgh6BwS2CL4IegcEtgi-CHsItgi-CHsItgi-CHsItgi-gwi2CL0GPQY_CLYI_Qg7CLYHBP0IOwi3CP0IOwi3CP0IOwi2BwT9CDsItgk4GQ4IGkEIOQg7BgS2CTgZDgkaQQg5CDsGBLYIWQhdCDkIOwYEtghZCF0IOQg7BgS2CFkIXQg5CDsGBLYIWQhdCDkIOwYEtghZCF0IOQg7BgS2CFkIXQg5CDsGBLYIWQhdCDkIOwYEtghZCF0IOQg7CLYIWQhdCDkIOgcEtghZCF0IOQg6BwS2CFkIXQg5CDoHBLYIWQhdCDkIOgcEtghZCF0uFQYEFisEtghZCF0qIBYrBLYIWQhdCHoHBLYIWQhdCHsGBLYIWQhdCHsGBLYIWQhdCHsGBLYHBFkIXQR-CLYHBFkIXQR-CLYHBFkIXQR-CLYHBFkIXQR-CLYHBFkIXQR-CLYHBFkIXQR-CLcIWQhdCHoItwhZCF0Iegi3CFkIXQh6CLcIWQhdCCNaCLcIWQhdCB9eCLcIWQhdCB9eCLcIWQhdCB8MUgcEtwhZCF0IHwxTCLcIWQhdCB8MUwi3CFkIXQgjBFcItwhZCF0IIwRXCLcIWQhdCCMEVwi3CFkIXQgjBFcItwhZCF0IIwRXCLcaTwYzMhgPBA9QtwZHOk8aF1T8_Pz8_Pz8_Pz8_Pz8_JQ","entrance":[103.0,54.0,-1.0,0.0],"doors":[[60.0,55.0,60.0,44.0,49.0,55.0],[60.0,18.0,60.0,11.0,53.0,18.0],[64.0,60.0,70.0,60.0,64.0,66.0],[95.0,60.0,100.0,60.0,95.0,65.0],[38.0,80.0,44.0,80.0,38.0,86.0],[49.0,80.0,55.0,80.0,49.0,86.0],[71.0,78.0,71.0,73.0,76.0,78.0],[71.0,104.0,71.0,98.0,77.0,104.0],[81.0,119.0,81.0,113.0,87.0,119.0],[81.0,107.0,81.0,94.0,94.0,107.0],[89.0,94.0,94.0,94.0,89.0,89.0],[103.0,58.0,103.0,50.0,95.0,58.0]],"labels":[["Bedroom 2",34.0,100.0],["Bedroom 3",59.0,100.0],["Bedroom 4",46.5,69.5],["Utility",76.5,107.0],["Household shelter",93.0,114.5],["Balcony",93.0,101.0],["Bathroom 3",79.5,83.0],["Bathroom",96.0,83.0],["Master bath",88.0,66.0],["Kitchen",41.0,49.0],["Master bedroom",41.0,23.0],["Living and dining",82.5,33.5]]},{"name":"Executive condo","group":"Condo and apartment","seed":1015,"pxm":0.0989,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8bz5bIlgqWwxqByJfIpdeBwRqBwiWCOcGBwRqBwSaCOoHBGoHBJoI6gcEagiaCOoHBGoImgjqBwRqCJoI6gcEagiaCOoIagiaCOoIagiaCOoIagiaCOoIagiaCOoIagiaCOoIagiaCOoIagj8jghrBgT8jghrBgT8jghrBgT8jghrBgT8jghrBgT8jghrBgT8jghrBgT8jghrBgT8jghrBgSaCOoIawYEmgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsImgjqCGsJngTqCGsJoOcGCGsImQjnBghrCJkI5wYIawiZCOcGCGsImQjnBghqBwSZCOoIagcEmQjqCGoHBPyOCGoHBPyOCGoHBPyOCGoHBPyOBwRqBwT8jgcEagcE_I4HBGoHBPyOBwRqBwT8jgcEagcE_I4HBGoI_I4HBGoI_I4HBGoI_I4HBGoI_I4HBGsGBPyOBwRrBgT8jgcEawYE_I8IawYE_I8IahAmMUQiBSglQB0fCGoQJjFCBCIJJCUWBSgdHwhqBwRZCGIIWghjCGoHBFkIYghaCGMIagcEWQhiCFoIYwhqBwRZCGIIWghjCGoHBFkIYghaCGMIagcEWQhiCFoIYwhqBwRZCGIIWghjCGoHBFkIYghaCGMIagcEWQhiCFoIYwhqBwRZCGIoIiBjCGoHBFkIYigiHQRjCGoHBFkIYghZCF8MagcEWQhiCFkIXwxqBwRZCGIIWQhfDGoIWQhiCFkIXwxqCFkIYghZCF8MaghZCGIIWQhiBwRqCFkIYghZCmcEaghZCGIIWm8EaghZCGIIwgcEaghZCGIIwgcEaghZCGIIwgcEaghZCGIIwgcEaghZCGIIwgcEaghZCGIIwghqCFkIYgjCCGsGBFkIYgjCCGsGBFkIYgjCCGsGBFkIYgjCCGsGBFkIYgjCCGsGBFkIYgjCCGsGBFkIYgjDBgRrBgRZCGIIwwYEawYEWQhiCFpwawYEWQhiCF0ECmBrBgRZCGILVAkEYghrBgRZCF8GC2ReBwRrBgRZCF9wXgcEawYEWQhfcF4HBGsGBFkIXxBTEF8IawYEWQhnBFcQXwhrBgRZCGcEVxBfCGsGBFkIZwRXEF8IawYEWQhnBFcQXwhrCFkIZwRXEF8IawhZCGcEVxBfCGsIWQhnBFcQXwhrCFkIZwRXEF8IawxVCF8QUxBbDGseRyZTXitAazYvCj-WLzT8_Pz8_Pz8_Pz8_Pz8_Pz8d","entrance":[84.0,8.0,0.0,1.0],"doors":[[54.0,66.0,54.0,49.0,37.0,66.0],[105.0,68.0,98.0,68.0,105.0,75.0],[82.0,68.0,73.0,68.0,82.0,77.0],[62.0,68.0,54.0,68.0,62.0,76.0],[54.0,30.0,54.0,21.0,45.0,30.0],[25.0,68.0,16.0,68.0,25.0,77.0],[80.0,79.0,72.0,79.0,80.0,87.0],[64.0,116.0,64.0,108.0,72.0,116.0],[88.0,104.0,88.0,102.0,90.0,104.0],[88.0,101.0,88.0,87.0,102.0,101.0],[89.0,8.0,79.0,8.0,89.0,18.0]],"labels":[["Bathroom",101.0,111.0],["Balcony",101.0,94.5],["Master bath",101.0,77.0],["Household shelter",75.5,112.5],["Study",75.5,92.0],["Utility",75.5,73.0],["Bedroom 2",50.5,93.5],["Bedroom 3",25.0,93.5],["Living and dining",84.0,37.0],["Kitchen",33.0,55.0],["Master bedroom",33.0,24.5]]},{"name":"Dual-key","group":"Condo and apartment","seed":1016,"pxm":0.1132,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Py_Mnsiq1Q_Pks68xg-Bwi1CBMUzww-CLkI9wg-CL0E9gcEPgi9BPYHBD4IvQT2CD4IvQT2CD4IvQT2CD4IvQT2CD4IvQT2CD4IuQj2CD4HBLkI9gg-BwS5CPYIPgcEuQj2CD4HBLkI9gg_CLkI9gg_CLkI9gg_BL0I9gg_BD4FhPYIPwQ-BYT2CD8EPghBCDEI9gg-BD4IQQgxCPYIPgg6CEEIMQj2CD4IOghBCDEI9gg-CDoIQQgxCPYIPgg6CEEIMQj2CD4IOghBCDEI9gg-CDoIQQgxCPYIPgg6CEEIMQj2CD4IOghBCDEI9gg-CDoIQQgxCPYIPgg6CEEINQT2BEIIOghBCDUE9gRCCDoIQQg1BPYEQgg6CEEINQT2BEIIOghBCDUE9gRCCDoIQQg1BPYEQgg6CEEIMQj2BEIIOghBCDEI9gRCCDoIKwgRCzEI9wYEPkkvBBELMQsE8wYEPgcGPTMEE0TzBgQ-BwRnDBMwDwT3BgQ-BwRnDE8E9wYEPgcEvwT3BgQ-BwS3DEmMIwYEPgcEtwxJjCMGBD4HBLcMVQibCD8GBLcMVQibBgQ_BgS3EFEImwYEPwYEZxBDEFEImwYEPwYEZxBDEFEImwYEPwYEZxBDEFEImwYEPwYEZ2BRCJsGBD8JZ2BRCJsGBD8JZ2BRCJsGBD8Ia1hVCJsGBD8IuQhVCJsGBD8IuQhVCJsGBD8IuQhVCJsGBD8I_BkImwYEPwj8GQibBgQ_CPwZCJsGBD8I_BkImwYEPwj8GQiaCD4I_BkImgg-CPwZCJoIPgj8GQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQiaBwQ-CLkIVQibCD4IuQhVCJsIPgi5CFUImwg-CLkIVQibCD8MtQgTFDEIlww_BndmSx5vGD8mX2qvMPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PzA","entrance":[118.0,55.0,-1.0,0.0],"doors":[[74.0,67.0,56.0,67.0,74.0,85.0],[117.0,67.0,109.0,67.0,117.0,75.0],[56.0,65.0,56.0,62.0,53.0,65.0],[56.0,57.0,56.0,51.0,50.0,57.0],[56.0,30.0,56.0,23.0,49.0,30.0],[56.0,88.0,56.0,80.0,48.0,88.0],[36.0,70.0,36.0,64.0,30.0,70.0],[40.0,62.0,36.0,62.0,40.0,58.0],[22.0,40.0,7.0,40.0,22.0,55.0],[118.0,59.0,118.0,51.0,110.0,59.0]],"labels":[["Master bedroom",99.0,87.0],["Kitchen",67.0,87.0],["Living and dining",87.5,43.0],["Studio unit",31.0,91.5],["Household shelter",45.5,68.5],["Studio bath",21.0,68.5],["Master bath",48.5,50.5],["Bathroom",32.5,50.5],["Balcony",15.0,50.5],["Bedroom 2",31.0,29.5]]},{"name":"Loft \u00b7 2 levels","group":"Condo and apartment","seed":1017,"pxm":0.0935,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_IcK_gwuBxynIt8WLyCnDPxLDKcI_FMIpwj8UwinCPxTCKYI_FMIpgj8UgcEpgj8UgcEpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxTBgSmCPxTBgSmCPxTBgSmCPxTBgSmCPxTBgSmCPxTBgSmBwT8UwYEpgcE_FMGBKYHBPxTBgSmBwj8TwYEpgcI_E8GBKYHCPxPBgSmBwj8TwYEpgcJPEkbCUAlQwYEpgcFQEkbCUAlQwYEpgcEowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsGBKcIowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpwijDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinCKMMBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQLCKcIowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpwijDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinCKMMBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQLCKcIowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpwijDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinCKMMBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQLCKcIowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpwijDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinCKMMBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQLCKcIowwFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpwijDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinBgSjDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinBgSjDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinBgSjDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwinBgSjDAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwimCKNMTxoEpgijTE8aBKYIp0hPFgimCKUINghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYI4ghmCKYHBKUINghmCKYHBKUINghmCKYHBKUINghmCKYHBKUINghmCKYHBWgdKDYIZgimBwVoHSg2CGYIpwilCDYIZginCKUINghmCKcIpQg2CGYIpwilCDYIZginCKUINghmCKcIpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwYEpQg2CGYIpwyhCDYIYwYHBKcaR2Y3Cl8Ep1o3LiMeTxz8_Pz8_Pz8_Pz8_PyA","entrance":[94.5,7.0,0.0,1.0],"doors":[[39.0,65.0,57.0,65.0,39.0,83.0],[81.0,65.0,90.0,65.0,81.0,74.0],[49.0,104.0,56.0,104.0,49.0,111.0],[64.0,90.0,64.0,100.0,74.0,90.0],[82.0,87.0,101.0,87.0,82.0,106.0],[89.0,7.0,100.0,7.0,89.0,18.0]],"labels":[["Living and dining",64.0,35.5],["Kitchen",42.5,85.0],["Bathroom",42.5,113.0],["Stairs",86.0,76.5],["Utility",72.0,104.5],["Balcony",93.5,104.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Ici02ynEs-Apwz8SwYIpwj8UginCPxSCKYHBPxSCKYHBPxSCKYHBPxSCKYHBPxSCKYHBPxSCKYHBPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSCKYI_FIIpgj8UgimCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSmCPxSBwSnBgT8UwinBgT8UwinBgT8TwynBgT8TwynBgT8TwynBgT8TwynBgT8TwynBgT8UwinBgT8UwinBgT8UwinBgT8UwinCf1TCKcJqClIHRsIpwjtCFsIpwjtCFsIpwjtCFsIpwjtCFsIpwjtCFsIpwjtCFsIpwjtCFsIpwjtCFoHBKcM6QhaCKcM6QhaCKcM6QhaCKcM6QhaCKcMorCnCKawpwimCAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECginCKYIBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQKCKcIpggFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpwixBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpwixBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpwixBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpwixBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpgcEsQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQKCKYHBLEECQQJBAkECQQJBAkECQQJBAkECQQJBAkECgimBwSxBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpgcEsQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQKCKYHBLEECQQJBAkECQQJBAkECQQJBAkECQQJBAkECgimBwSxBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAoIpgcEsQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQKBwSmBwSmCAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECgcEpgcEpggFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpgimCAUECQQJBAkECQQJBAkECQQJBAkECQQJBAkECwimCKYIBQQJBAkECQQJBAkECQQJBAkECQQJBAkECQQLCKYIpggFBAkECQQJBAkECQQJBAkECQQJBAkECQQJBAsIpgimqwimCKarCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYI7QhbCKYHBO0IWwimBwTtCFsIpwjtCFsIpwzpCFcMp4pnQisIp0K3aPz8_Pz8_Pz8_Pz8_IA","entrance":null,"doors":[[65.0,51.0,75.0,51.0,65.0,61.0],[93.0,51.0,100.0,51.0,93.0,58.0]],"labels":[["Void",64.0,28.5],["Loft bedroom",49.1,87.7],["Master bath",95.0,91.6],["Stairs",85.5,76.0]]}]},{"name":"Penthouse \u00b7 3 levels","group":"Condo and apartment","seed":1018,"pxm":0.161,"floors":[{"plan":"Pz8_Pz8_Pz8alMGK353BJMGWwovRncokghOCDkIzwiSCE4IOQjPCJIITgg5CM8GBJIITgg5CM8GBJIITgg5CM8GBJIITgg5CM8GBJIITgg5CM4IkghOCDkIzgiSCE4IOQjOCJIITgg5CM4IkghOCDkIzgiSCE4IOQjOCJIITgg5CM4IkghOCDkIzgiSCE4IOQjOCJIITgg5CM4IkghOCDkIzgiSCE4IOQjOCJIITgg5CM4IkghOCDkIzgiSCE4IOQjOBwSSCE4IOQjOBwSSCE4IO0CWBwSSCE4IN0WWBwSSCE4IN0UsFVcIkghOCHMMkwiSCE4IcwyTCJIYLhU7DDMMkgcEkgcGEC4HBg07DDMMkgcEkwhDCEMMMwySBwSTCTwHCEMMMwySBwSTCEMIQwwzDJIHBJMJPAcIQwwzDJIHBJMIQwhDDDMMkgcEkwk8BwhDDDMMkgcEkwhDCEMMMwySBwSTCTwHCEMMMwySBwSTCEMIQwwzDJIHBJMJPAcIQwwzDJIHBJMIQwhDDDMMkgiTCTwHCEMMMwySCJMIQwhDDDMMkgiTCTwHCEMMMwySCJMIQwhDDDMMkgiTCTwHCEMMMwyTBgSTCEMIQwwzDJMGBJMJPAcIQwwzDJMGBJMIQwhDDDMMkwYEkwk8BwhDDDMMkwYEkwhDCEMMMwyTBgSTCTwHCEMMMwyTBgSTCEMIQwwzDJMGBJMJPAcIQwwzDJMGBJMIQwhDDDMMkwYEkwk8BwhDDDMMkwYEkwYEQwhDDDMMkwiTBgRDCEMYFxxLUJMGBxAXISQRE0UQNQdUkwYHEBchJBEXFBcZEDUHVJMGBPwbDEMIkwYE_BsMQwiTBgT8GwxDCJMGBPwbDEMGBJMGBPwbDEMGBJMGBPwbDEMGBJMGBPwbDEMGBJMGBPwbDEMGBJMGBPwbDEMGBJII_BsMQwYEkgj8GwxDBgSSCPwbDEMGBJII_BsMQwYEkgj8GwxCCJII_BsMQgiSCPwbDEIIkgj8GwxCCJII_BsMQgiSCPwbDEIIkgj8GwxCCJII_BsMQgiSCPwbDEIIkgj8GwxCCJII_BsMQgiSCPwbDEIIkgj8GwxCCJII_BsMQgiSCPwbDEIIkgj8GwxCCJII_BsMQgiSCPwbDEIHBJII_BsMQgcEkgj8GwxCBwSSCPwbDEIHBJII_BsMQgcEkgj8GwxCBwSSCPwbDEIHBJII_GYHBJII_GYHBJII_GYHBJII_GYHBJII_GYElgj8GwxCBJYI_BsMQgSWCPwbDEIElgj8GwxCBJYI_BsMQgSWCPwbDEIHBJII_BsMQgcEkgj8GwxCBwSSCPwbDEIHBJII_BsMQgcEkgcE_BsMQwiSBwT8GwxDCJIHBPwbDEMIkgcE_BsMQwiSBwT8GwxDCJL-FxI_FJMG_hcmMwj8_Pz8_Pz8_Gg","entrance":[108.0,109.0,-1.0,0.0],"doors":[[75.0,63.0,88.0,63.0,75.0,50.0],[24.0,63.0,29.0,63.0,24.0,58.0],[46.0,63.0,50.0,63.0,46.0,59.0],[60.0,63.0,65.0,63.0,60.0,58.0],[90.0,102.0,90.0,107.0,95.0,102.0],[82.0,29.0,87.0,29.0,82.0,24.0],[24.0,33.0,35.0,33.0,24.0,22.0],[55.0,31.0,55.0,33.0,53.0,31.0],[108.0,106.0,108.0,112.0,102.0,106.0]],"labels":[["Balcony",28.5,18.5],["Utility",47.5,18.5],["Stairs",27.0,48.5],["Bathroom",46.0,48.5],["Guest room",82.5,16.5],["Household shelter",63.0,46.5],["Kitchen",90.0,46.5],["Living and dining",54.0,93.5],["Private lift lobby",100.0,93.5]]},{"plan":"Pz8_Pz8_Pz8a3JHGocgkxJPdp8EkwixCKsIkwixCKsIkwixCKsIkwixCKsIkwixCKoIkwixCKoIkgcEsQSuCJIIsQSuCJIIsQSuCJIIsQSuCJIIsQSuCJMGBLEIqgiTBgSxCKoIkwYEsQiqCJMGBLEIqgiTBgSxCKoIkwYFuKoIkwYFfBUoqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSCLEIqgiSTG0IqgiSCEIEbQiqCJIIQgRtCKoIkgk8BgRtCKoIkghCBG0IqwYEkgk8BgRtCKoIkghCBG0IqgiSCTwGBG2yCJIIQgRuBa4Ikgk8BgRuCKoIkghCBG4IqgcEkgcFPAYEbgiqBwSSBwRCBG4IqgcEkgcFPAYEbgiqBwSSBwRCBG4IqgiSBwU8BgRuCKoIkgcEQgRuCKoIkgcFPAYEbgiqCJIHBEIEbgiqCJIHBTwGBG4IqgiSBwRCBPwiCJIHBTwGBPwiCJIHBEIE_CIIkgcFPAYE_CIIkgcEQgT8IgiSBwU8BgRuCKoIkwhCBG4IqgiTCTwGBG4IqgiTCEIEbgirCJIHBEIEFVoFrwYEkhgaHBVaBa8GBJIIrQivBgSSCK0IrwYEkgitCK8GBJIIrQivBgSSCK0IrwYEkgitCK8GBJIIrQivBgSSCK0IrwYEkgitCK8GBJIIrQivBgSSCK0IrwYEkgitCK8GBJIIrQivBgSSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0EsgiSCK0EsgiSCK0EsgiSCK0EsgiSCK0EsgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrgiSCK0IrwYEkgitCK8GBJIIrQivCJMGBK0IrwiTBgStCK8IkwYErQivCJMIrQivCJMIrQivCJMIrQazCJMIrQazCJMIrQivCJMIrQiuBwSTCK0IrgcEkwj8ZgiTCPxmCJMI_GYIkwj8ZgiTCPxmCJMIrQiuCJMIrQivCJMIrQivCJMIrQivCJMIrQivCJMIrQivCJMakwpfZJMSb5JfCPz8_Pz8_Pz8a","entrance":null,"doors":[[51.0,22.0,56.0,22.0,51.0,27.0],[64.0,12.0,64.0,17.0,69.0,12.0],[64.0,53.0,64.0,58.0,69.0,53.0],[37.0,62.0,42.0,62.0,37.0,67.0],[63.0,87.0,63.0,92.0,68.0,87.0],[63.0,111.0,63.0,116.0,68.0,111.0]],"labels":[["Bathroom",41.0,13.0],["Bedroom 3",47.1,40.3],["Family area",87.0,22.0],["Study",87.0,51.5],["Master bedroom",40.6,93.2],["Bedroom 2",86.5,84.5],["Master bath",86.5,115.0],["Stairs",27.0,48.0]]},{"plan":"Pz8_Pz8_Pz8azL_RJNip2oEkwj8ZwYEkwj8ZgiTCPxmCJMI_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkwYE_GYIkgj8ZgiSCPxmCJII_GYIkgj8ZgiSCPxmCJII_GYIkgj8ZgiSCPxmCJII_GYIkgj8ZgiSCPxmCJJM_CIIkghCBPwiCJIIQgT8IgiSCTwGBPwiCJIIQgT8IgiSCTwGBPwiCJIIQgT8IgiSCTwGBPwiCJIIQgT8IgiSCTwGBPwiCJIIQgT8IgiSCTwGBPwiBwSSBwRCBPwiBwSSBwU8BgT8IgcEkgcEQgT8IgcEkgcFPAYE_CIHBJIHBEIE_CIHBJIHBTwGBPwiBwSSBwRCBPwiBwSSBwU8BgT8IgcEkgcEQgT8IgcEkgcFPAYE_CIHBJIHBEIE_CIHBJIHBTwGBPwiBwSSBwRCBPwiBwSSBwU8BgT8IgcEkgcEQgT8IgcEkgcFPAYE_CIHBJIHBEIE_CIHBJIHBEIE_CIHBJIHBhAaHPwiBwSSBwT8ZgcEkwj8ZgcEkwj8ZgcEkwj8ZgcEkwj8ZgcEkwj8ZgcEkwj8ZgcEkwj8ZwiTCPxnCJMI_GcIkwj8ZwiTCPxnCJMI_GcIkwooFrVzCJMKKBaxDBFbCJMI7QhvCJMI7QhvCJMI7QhvCJMI7QhvBgSTCO0IbwYEkwjtCG8GBJMI7QhvBgSTCO0IbwYEkwjtCG8GBJMI7QhuCJIHBO0IbgiSBwTtCG4IkgcE7QhuCJIHBO0IbgiSBwTtCG4IkgcE7QhuCJIHBO0IbgiSBwTtCG4IkgcE7QhuCJII7QhuCJII7QhuCJII7QhvBgSSCO0IbwYEkgjtCG8GBJII7QhvBgSSCO0IbwYEkgjtCG8IkgjtCG8IkgjtCG8IkgjtCG8IkgjtCG8IkwYE7QhvCJMGBO0IbwiTBgTtCG8IkwYE7QhvCJMGBO0IbwiTBgTtCG8IkwYE7QhvCJMGBO0IbwiTBgTtCG8IkwYE7QhvCJMGBO0IbwiTCO0IbwiTFq9yMxCTCrcyJ2D8_Pz8_Pz8_Gg","entrance":null,"doors":[[30.0,77.0,35.0,77.0,30.0,82.0],[82.0,77.0,86.0,77.0,82.0,81.0]],"labels":[["Roof terrace",67.0,39.8],["Family area",48.5,100.5],["Bathroom",94.5,100.5],["Stairs",27.0,48.0]]}]},{"name":"Walk-up","group":"Condo and apartment","seed":1019,"pxm":0.0772,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyrDv6zDD8O_rMMPw7-sww-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLJsZjg-DLJsZjg-DLJsZjg-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DLIM8gw-DPyyDD4M_LIMPgz8sgw-DPyyDD4M_LIMPgz8sgw-DPyyDD4M_LIMPgz8sgw-DPyyDD4M_LIMPgyyDPIMPgyyDPIMPhQuiPIMPhUuiPIMPhQuiPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMNQT2DD4Mdgw1BPYMPgx2DDUE9gw-DHYMNQT2DD4Mdgw1BPYMPgx2DDUE9gw-DHYMNQT2DD4Mdgw1BPYMPgx2DDUE9gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM8gw-DHYMMgzyDD4MdgwyDPIMPgx2DDIM9gRCDHYMMgz2BEIMdgwyDPYEQgx2DDIM9gRCDHYMMgz2BEIMdgwyDPYEQgx2DDIM9gRCDHYMMgz2BEIMdgwyDPYEQgx2DDIM9gRCDHYMMgz2BEMOhxaDFngOBEMOhxaDFoMMPw6HFoMWgwz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8p","entrance":[119.0,102.0,-1.0,0.0],"doors":[[106.0,40.0,81.0,40.0,106.0,15.0],[56.0,91.0,56.0,82.0,47.0,91.0],[56.0,58.0,56.0,47.0,45.0,58.0],[23.0,62.0,12.0,62.0,23.0,73.0],[119.0,108.0,119.0,96.0,107.0,108.0]],"labels":[["Living and dining",88.0,75.0],["Kitchen",88.0,28.0],["Master bath",48.0,86.0],["Bedroom 2",24.0,86.0],["Master bedroom",31.5,39.0]]},{"name":"Odd-shaped unit","group":"Condo and apartment","seed":1020,"pxm":0.1114,"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_JsGcCIvdM8qy0TPDNoIQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPCN4IQwjPBgTeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEMIzgjeCEIHBM4I3QRGBwTOCN0ERgcEzgjdBEYHBM4I3QRGCM4I3QRGCM4I3QRGCM4I3ghCCM4I3ghCCM4I3ghCCM4I3ghCCM4I3ghCCM4I3ghCCM4I3ghCCM4I3k8MIgsSTwQ-CN5LESIrOgcEPgjeCNIHBD4I3gjSBwQ-CN4I0gcEPgjeCNIHBD4I3gjSBwQ-CN4I0gcEPgjeCNIHBD4I3gjSBwQ-CN4I0gcEPgjeCNIHBD4I3gjSBwQ-CN4I0gcEPgjeCNIHBD4I3gjSCD4I3QTWCD8GBN0E1gg_BgTdBNYIPwYE3QTXBgQ_BgTdBNcGBD8I3QTXBgQ_CN0E1wYEPwjdBNcGBD8I3gjTBgQ_CN4I0wYEPwjeCNMGBD8I3gjTBgQ_CN4I0wYEPwjeCNMGBD8I3gjTBgQ_CN4I0wYEPwokMpDTBgQ_CiQyjQTTBgQ-BwTdCtMIPgcE3QbXCD4HBN0I0wg-BwTdCNMIPgcE3QjTCD4HBN0I0wg-BwTdCNMIPgcE3QjSBwQ-CN0I0gcEPgjdCNIHBD4I3QjSBwQ-CN0I0gcEPgjdCNIIPgjdCNIIPgj8ugg_BgT8ugg_BgT8ugg_BgT8ugg_BgT8ugg_CPy6CD8I_LoIPwj8uwYEPwyDFEUINxSHCgQ_bmt2VyYEP0pXoktA_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pyc","entrance":[41.0,16.0,0.0,1.0],"doors":[[19.0,86.0,31.0,86.0,19.0,98.0],[65.0,76.0,65.0,68.0,73.0,76.0],[65.0,45.0,65.0,39.0,71.0,45.0],[65.0,108.0,65.0,100.0,73.0,108.0],[87.0,54.0,95.0,54.0,87.0,62.0],[37.0,16.0,45.0,16.0,37.0,24.0]],"labels":[["Kitchen",36.5,98.5],["Living and dining",36.5,50.0],["Bedroom 2",93.0,99.5],["Master bedroom",93.0,70.5],["Master bath",74.5,34.0],["Bedroom 3",92.9,43.1]]},{"name":"Inter-terrace \u00b7 3 levels","group":"Landed","seed":1021,"pxm":0.1305,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8Vwr-twhDCv63CEIIZghBCP4IQghmCEEI_ghCCGYIQQj-CEIIZghBCP4IQghmCEEI_ghCCGYIQQj-CEIIZghBCP4IQghmCEEI_ghCCGYIQQj-CEILSBsGCPxKCEILSBsM_EoIQgtIGwz8SghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQLDPxKCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAsM_EoIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUECwxBCP4IQgsoHyZFCP4IQgsoHyZFCP4IQgsoHyT8TghCCPy2CEII_LYIQgj8tghCCPy2CEII_LYIQgj8tghCCPy2CEII_LYIQgj8tghCCPy2CEII_LYIQgj8tghCCPy2CEIIrQj-CEIIrQj-CEIIrQj-CEIIrQj-CEMK_rcIQwrMIscI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8T","entrance":[65.0,89.0,0.0,-1.0],"doors":[[53.0,84.0,53.0,70.0,39.0,84.0],[53.0,53.0,53.0,48.0,48.0,53.0],[20.0,70.0,27.0,70.0,20.0,63.0],[28.0,50.0,34.0,50.0,28.0,44.0],[61.0,89.0,69.0,89.0,61.0,81.0]],"labels":[["Kitchen",30.5,80.0],["Stairs",21.5,59.5],["Store",21.5,43.5],["Bathroom",44.5,53.5],["Living and dining",86.5,64.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8Vwr-twhDCv63CEIInQieCGoIQgidCJ4IaghCCJ0InghqCEIInQieCGoIQgidCJ4IaghCCJ0InghqCEIInQieCGoIQgidCJ4IaghCCJ0InghqCEIInQieCGoIQnA1CJ4IaghCCGYYFg0InghqCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ZFhSeCGoIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CJ4IaghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYInghqCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENgieCGsIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CJ4IawhCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYInghrCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENgieCGoIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CJ4IaghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYInghqCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4ENgj8EghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBDYI_BIIQwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQ2CPwSCEMIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4E_E4IQwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgT8TghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBPxOCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4E_E4IQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgTaCGoIQghmBNoIaghCJCIs2ghqCEIIngieCGoIQgieCJ4IawhCCJ4InghrCEIIngieCGsIQgierGoIQgidBqhqCEIInQieCGoIQgidCJ4IaghCCJ0InghqCEIInQSiCGoIQgidBKIIaghCCJ0EoghqCEIInQSiCGoIQgidBKIIaghCCJ0InghqCEIInQieCGoIQgidCJ4IaghCCJ0InghqCEMK_rcIQwr-twj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PxM","entrance":null,"doors":[[41.0,52.0,46.0,52.0,41.0,47.0],[49.0,84.0,49.0,79.0,54.0,84.0],[49.0,70.0,49.0,63.0,56.0,70.0],[90.0,67.0,90.0,60.0,97.0,67.0]],"labels":[["Master bedroom",31.9,75.8],["Master bath",29.2,43.9],["Bathroom",70.0,83.0],["Bedroom 3",70.0,56.5],["Bedroom 2",105.0,64.0],["Stairs",21.5,60.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8Vwr-twhDCv63CEIIkggyCOIIQgiSCDII4ghCCJIIMgjiCEIIkggyCOIIQgiSCDII4ghCCJIIMgjiCEIIkggyCOIIQgiSCDII4ghCCJIIMgjiCEIIkggyCOIIQnAqCDII4ghCCGYEKggyCOIIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQqCDEE5ghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBCoIMQTmCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EKggxBOYIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQqCDEE5ghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBCoIMQTmCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EYQTmCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EYgjiCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EYgjiCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EYgjiCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EYgjiCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EKggyCOIIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQqCDII4whCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBCoIMgjjCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EKggyCOMIQggFBAUEBQQFBAUEBQQFBAUEBQQFBAUEDgQqCDII4ghCCAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQOBCoIMgjiCEIIBQQFBAUEBQQFBAUEBQQFBAUEBQQFBA4EKggyCOIIQghmBCoIMgjiCEIkIiwqCDIF5ghCCJIIMeoIQgiSCDEI4ghCCJIIMQjiCEIIkggxCOIIQgiSCDEI4ghCCJIIMQjiCEIIkggxCOIIQgiSCDEI4ghCCJIIMQjiCEIIkggxCOIIQgiSCPweCEIIkgj8HghCCJII_B4IQgiSCPweCEIIkgj8HghCCJII_B4IQgiSCDEI4ghCCJIIMQjiCEMK_rcIQwr-twj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PxM","entrance":null,"doors":[[46.0,61.0,46.0,56.0,51.0,61.0],[60.0,86.0,60.0,80.0,66.0,86.0],[60.0,57.0,60.0,51.0,66.0,57.0]],"labels":[["Family area",29.2,65.6],["Bathroom",53.5,64.0],["Study",90.0,80.5],["Bedroom 4",90.0,54.0],["Stairs",21.5,60.0]]}]},{"name":"Corner terrace \u00b7 3 levels","group":"Landed","seed":1022,"pxm":0.1931,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_H8K_rcIQwr-twhCCL0IbwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCL0IbwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCL0IbwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCL0IbwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCL0IbQQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCL0IbQQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCPw1BAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQKCEII_DUECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgj8NwgFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCPw3CAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQKCEII_DcFYx4IQwj8NWceCEMI_DUIWQQeCEMI_DUIWQQeCEII_DUIWQQeCEII_JUEHghCCL0IzQQeCEIIvQjNCBoIQgi9CM0IGwhCCL0IzQgbCEIIvQhtCFkIGwhCCL0IbQhZCBoIQgi9CG0IWQgaCEIIvQhtCFkIGghCCL0IbQhZCBoIQwi9CG0IWQgaCEMIvXxZCBoIQwi9dghZCBoIQgi9CG4IWQgaCEIIvQhuCFkIGghCCL0IbghZCBoIQgi9CG4IWQgaCEIIvQhuCFkIGghCCL0EcghZCBoIQgi9BHIIWQgaCEIIvQRyCFkIGghCCL0EcghZCBoIQgi9CG4IWQgaCEMK_rcIQwpgFv5DCPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Hw","entrance":[36.5,83.0,0.0,-1.0],"doors":[[57.0,60.0,57.0,50.0,67.0,60.0],[57.0,81.0,57.0,77.0,61.0,81.0],[86.0,64.0,86.0,59.0,91.0,64.0],[86.0,52.0,86.0,48.0,90.0,52.0],[110.0,61.0,110.0,56.0,115.0,61.0],[34.0,83.0,39.0,83.0,34.0,78.0]],"labels":[["Living and dining",32.5,63.5],["Bathroom",72.0,78.0],["Kitchen",72.0,57.0],["Guest room",98.5,70.0],["Store",115.0,70.0],["Stairs",103.0,49.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_H8K_rcIQwr-twhCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IXgglBgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCJ4IiQYECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgieCIkGBH4IQgieCIkGOBY3CEIIngiJCH8IQgieCF4IJQh_CEIIngheCCUIfghCCJ4IXgglCH4IQgieCF4IJQh-CEIIngheCCUIfghCCJ4IXgglCH4IQgieCF4IJQh-CEIIngheCCUIfghCCJ4IXgglCH4IQgieCF4IJQh-CEIIngheCCUIfghCCJ4IXgglCH4IQiASfF4IJQh_CEIhEnUIXgglCH8IQgidCF4IJQh_CEIInQheCCUIfghCCJ0IXgglBIIIQgidCF4IJQSCCEIInQheCCUEgghCCJ0IXgglBIIIQgidBGIIJQh-CEIInQRiCCUIfghCCJ0EYgglCH4IQgidBGIIJQh-CEIInQheCCUIfghDCv63CEMK_rcI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8f","entrance":null,"doors":[[16.0,71.0,20.0,71.0,16.0,67.0],[49.0,81.0,49.0,77.0,53.0,81.0],[74.0,57.0,74.0,53.0,78.0,57.0],[85.0,77.0,85.0,73.0,89.0,77.0]],"labels":[["Bathroom",28.5,77.5],["Bedroom 3",28.5,56.5],["Bedroom 2",62.0,63.5],["Master bath",80.0,63.5],["Master bedroom",102.5,70.5],["Stairs",102.5,49.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_H8K_rcIQwr-twhCCIkIKQhdCA4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgiJCCkIXQgOBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQKCEIIiQgpCF0IDgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCIkIKQhdCA4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgiJCCkIXQgOBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQKCEIIiQgpCF0IDgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCIkIKQhdCA4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgiJCCkIXQgOBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQKCEIIiQgpCF0IDgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUECghCCIkIKQhdCA4ECQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAoIQgiJCCkIXQgOBH4IQgiJCCkIXQgOOBY8QgiJCCkIXQiOCEIIiQgpCF0IjghCCIkIKQhdCI4IQgiJCCkIXQiOCEIIiQgpCF0IjghCCIkIKQhdCI4IQgiJCCkIXQiPCEIIiQgpCF0IjwhCCIkIKQhdCI8IQgiJCCkIXQiOCEIIiQgpCF0IjghCCLkIXQiOCEIIuQhdCI4IQgi5CF0IjghCCLkIXQiOCEIIiQgpCF0IjghCCIkIKQhdCI4IQgiJCCkIXQiOCEIIiQgpCF0IjghCCIkIjQiOCEIIiQiNCI4IQgiJCPwmCEIIiQj8JghCCIkIKQjyCEIIiQgpCPIIQgiJCCkIXQiOCEMK_rcIQwr-twj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Px8","entrance":null,"doors":[[44.0,71.0,44.0,67.0,48.0,71.0],[56.0,79.0,56.0,75.0,60.0,79.0],[81.0,81.0,81.0,77.0,85.0,81.0]],"labels":[["Family area",26.0,63.5],["Bathroom",50.5,63.5],["Study",69.0,63.5],["Bedroom 4",99.7,69.5],["Stairs",102.5,49.5]]}]},{"name":"Cluster house \u00b7 3 levels","group":"Landed","seed":1023,"pxm":0.1551,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8awr-vwg7CuwWuwg6CPy-CDoI_L4IOgj8vgg6CPy-CDoI_L4IOgj8vgg6CPy-CDoI_L4IOgj8vgg6CPy-CDoI_L4IOgj8vgg7CPUIvgg7CPUIvgg7CPUIvgg6CPUIvgg6CPUIvgg6CPUIvgg6CPUGVBosFhw6CPcGVRosFhw6CPcIPggqCEsIOgj3CD4IKghLCDoI9wk4BggqCEsIPgT3CD4IKghKCD4E9wk4BggqCEoIPgT3CD4IKghKCD4E9wk4BggqCEoIPgT3CD4IKghKCD4E9wk4BggqCEoIOwj3CD4IKghKCDoI9wk4BggqCEoIOgj3CD4IKghKCDoI_TgGCCoISgg6CPw-CCoISgg6CP04BggqCEoIOgj8PggqCEoIOgj9OAYIKghKCDoI_D4IKghKCDoI9wk4BggqCEoIOgj3CD4IKghKCDoI9wk4BggqCEoIOgj3CD4IKghKCDsK_r8IOwr-vwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Gg","entrance":[8.0,68.0,1.0,0.0],"doors":[[70.0,54.0,70.0,41.0,83.0,54.0],[70.0,80.0,70.0,74.0,76.0,80.0],[92.0,62.0,98.0,62.0,92.0,68.0],[109.0,62.0,114.0,62.0,109.0,67.0],[8.0,71.0,8.0,65.0,14.0,71.0]],"labels":[["Living and dining",38.5,63.5],["Stairs",79.0,74.0],["Store",93.5,74.0],["Bathroom",110.0,74.0],["Kitchen",95.5,51.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8awr-vwg7Cv6_CDoIsghCCIUILgg6CLIIQgiFCC4IOgiyCEIIhQguCDoIsghCCIUILgg6CLIIQgiFCC4IOgiyCEIIhQguCDoIsghCCIUILgg6CLIIQgiFCC4IOgiyCEIIhQguCDoI-giFCC4IOgj6CIUILgg6CPkEiQguCDsI-QSJCC4IOwj5BIkILgg7CLIIQQSJCC4IOgiyCEEEiQguCDoIsghCCIUILgg6CLIIQgiFCC4IOgiyCEIIhQguCDoIsgg-FBocSQguCDoIsgg-BEIESQgvCDoIsgg-BEIESQgvCDoIsgg-BAU4BgRJCC8IOgiyCD4EQgR-CDoIsgg-BAU4BgR-CDoIsgg-BEIEfgg6CLIIPgQFOAYEfgg7CLIIPgRCBH4IOwiyCD4EBTgGBEkILgg7CLIIPgRCBEkILgg6CLIIPgQFOAYESQguCDoIsgg-BEIESQguCDoIsgg-BAU4BgRJCC4IOgiyCD4EQgRJCC4IOgiyCD4EBTgGBEkILgg6CLIIPgRCBEkILgg6CLIIPgQFOAYESQguCDoIsgg-BEIESQguCDoIsgg-BAU4BgRJCC4IOgiyCD4EQgRJCC4IOgiyCD4EBTgGBEkILgg6CLIIPgRCBEkILgg7Cv6_CDsK_r8I_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pxo","entrance":null,"doors":[[53.0,56.0,53.0,51.0,58.0,56.0],[71.0,58.0,71.0,53.0,76.0,58.0],[106.0,70.0,106.0,65.0,111.0,70.0]],"labels":[["Master bedroom",30.0,63.5],["Master bath",62.0,62.8],["Bedroom 2",92.1,60.0],["Bathroom",113.5,63.5],["Stairs",78.5,74.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8awr-vwg7Cv6_CDoISgi6CKoIOghKCLoIqgg6CEoIugiqCDoISgi6CKoIOghKCLoIqgg6CEoIugiqCDoISgi5BK4IOghKCLkErgg6CEoIuQSuCDoISgi5BK4IOghKCLkErgg6CEoIugiqCDoISgi6CKoIOghKCLoIqgg6CEoIugiqCDoISgi6CKoIOghKCLoIqgg6CEoIugiqCDoISgj8bgg6CEoIphQaHH4IOghKCKYEQgR-CDoISgimBEIEfgg6CEoIpgQFOAYEfgg6CEoIpgRCBH4IOghKCKYEBTgGBH4IOghKCKYEQgR-CDoISgimBAU4BgR-CDoISgimBEIEfgg6CEoIpgQFOAYEfgg6CEoIpgRCBH4IOghKCKYEBTgGBH4IOghKCKYEQgR-CDoISgimBAU4BgR-CDoISgimBEIEfgg6CEkEqgQFOAYEfgg6CEkEqgRCBH4IOghJBKoEBTgGBH4IOghJBKoEQgR-CDoISQSqBAU4BgR-CDoISgimBEIEfgg6CEoIpgQFOAYEfgg6CEoIpgRCBH4IOwr-vwg7Cv6_CPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8a","entrance":null,"doors":[[27.0,81.0,27.0,76.0,32.0,81.0],[75.0,53.0,75.0,48.0,80.0,53.0]],"labels":[["Bathroom",17.0,63.5],["Family area",50.0,62.7],["Bedroom 3",100.8,61.7],["Stairs",78.5,74.0]]}]},{"name":"Semi-D \u00b7 3 levels","group":"Landed","seed":1024,"pxm":0.1415,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz81wr-HwjbCv4fCNoIaQgJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCGkICQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2ghpCAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIaQgJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCGkICQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2ghpCAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIaQgJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCGkICQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2ghpCAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIaQiqCNoIaQeRGwYI2ghpC4ILBBsGCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCPIIIgjaCPIIIgjaCPIIIgjaCPIIIgjaCPIIIgjaCPIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2nUEgggiCNpxCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2ghpCIIIIgjaCGkIgggiCNoIaQiCCCII2kwWdRoRCBkGCNpMFnQaEQgZBgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gj8HgjeBPweCN4E_B4I3gT8HgjeBPweCN4E_B4I3gT8HgjeBPweCNoI_B4I2gj8HgjaCPweCNsK_h8I2wr-Hwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_NQ","entrance":[28.0,106.5,1.0,0.0],"doors":[[97.0,62.0,91.0,62.0,97.0,56.0],[85.0,62.0,79.0,62.0,85.0,56.0],[50.0,62.0,45.0,62.0,50.0,57.0],[97.0,25.0,91.0,25.0,97.0,19.0],[56.0,32.0,56.0,38.0,50.0,32.0],[28.0,103.0,28.0,110.0,35.0,103.0]],"labels":[["Stairs",78.0,19.0],["Store",95.0,44.0],["Guest room",72.5,44.0],["Kitchen",41.0,28.0],["Bathroom",41.0,53.0],["Living and dining",63.5,88.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz81wpbDlcOVwjbClsOVw5XCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2gh5BAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCHkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2gh5BAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCHkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2ghuBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIbgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCG4EqgjaCG602giaCHoI2qh6CNqoegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJ0EegjaCJ0EegjaCJ0EegjaCJ0EegjaCJ0EegjaCJ0EegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaCJoIegjaMBpVCj0WNNowGlkGPBY02giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSCIII2giSkNoIkQqI2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2giRCIII2wqLDocI2wqLDocI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PzU","entrance":null,"doors":[[68.0,17.0,68.0,22.0,63.0,17.0],[68.0,44.0,68.0,50.0,62.0,44.0],[87.0,56.0,82.0,56.0,87.0,61.0],[44.0,56.0,38.0,56.0,44.0,62.0],[66.0,85.0,66.0,91.0,72.0,85.0]],"labels":[["Family area",84.0,41.0],["Bathroom",42.1,20.3],["Bedroom 3",47.0,42.0],["Master bath",83.0,64.0],["Bedroom 2",83.0,93.0],["Master bedroom",46.0,85.5],["Stairs",78.0,19.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz81wr-HwjbCv4fCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2gh5BAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCHkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2gh5BAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCHkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIeQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAYI2ghuBAkEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQGCNoIbgQJBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBQQFBAUEBgjaCG4EqgjaCG602gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gj8HgjaCPweCNoI_B4I2gj8HgjaCPweCNoI_B4I2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2gi-CFYI2hwaMb4I2hwaLaQZBgjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjaCFkIugjbCosOhwjbCosOhwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_NQ","entrance":null,"doors":[[77.0,35.0,77.0,41.0,71.0,35.0],[97.0,66.0,91.0,66.0,97.0,72.0],[39.0,66.0,33.0,66.0,39.0,72.0]],"labels":[["Bathroom",88.5,46.0],["Family area",49.9,41.8],["Bedroom 4",76.0,90.5],["Study",39.0,90.5],["Stairs",78.0,19.0]]}]},{"name":"Bungalow \u00b7 2 levels","group":"Landed","seed":1025,"pxm":0.194,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyTCtj8JwrY_CYIxw4I_CYIxw4I_CYIxw4I_CYIywT8MgjLBPwyCMsE_DIIywT8MgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjHDgj8JgjLCgj8JgjKEPwmCMoQ_CYIyhD8JgjKEPwmCMoQ_CZ0HlD8JnQeQQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQoI_CYIyQQKBPwmCMkECgT8JgjJBAoE_CYIyQQKBPwmCMkKCPwmCMkKCPwmCMkKCPwmCMkKCPwmCMkKCPwmCMoFBrR2CMq8dgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdwjKCK8IdwjKCK8IdwjKCK8IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4Idgj8ggh2CPyCCHYI_IIIdgj8ggh2CPyCCHYI_IIIdgj8ggh2CPyCCHYI_IIIdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IdgjKCK4IegTKCK4IegTKCK4IegTKCK4IegTKBbIIegTJtgh2CMkIrgh2CMkIrgh2CMkIrgh2CMkIrgh2CMkIrgh2CPyCCHYI_IIIdgj8ggh2CPyCCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHYIyQiuCHcK_oMIdwr-gwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Iw","entrance":[15.0,89.5,1.0,0.0],"doors":[[43.0,36.0,50.0,36.0,43.0,29.0],[66.0,78.0,66.0,69.0,75.0,78.0],[66.0,101.0,66.0,97.0,70.0,101.0],[66.0,51.0,66.0,47.0,70.0,51.0],[66.0,19.0,66.0,15.0,70.0,19.0],[15.0,92.0,15.0,87.0,20.0,92.0]],"labels":[["Living and dining",40.0,76.5],["Kitchen",40.0,23.0],["Guest room",89.5,104.5],["Family area",89.5,74.0],["Bathroom",68.0,42.0],["Household shelter",68.0,19.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyTCtj8JwrY_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JlQSRQgqCPwmVBJFCCoI_CYIoQgqCPwmCNII_CYI0gj8JgjSCPwmCNII_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CcIoQgqCPwnCKEIKgj8JwihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCoI_CYIoQgqCPwmCKEIKgj8JgihCCp0Fix2CKEIKkAWIBYsdgihCNYIdgihCNYIdgihCNYIdgihCHIIXgh2CXARmgViCHYJcBEiBa4FKgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKII1gh2CKII1gh2CKII1gh2CKII1gh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh3CKIIqggnCHcIogiqCCcIdwiiCKoIJwh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHYIogiqCCYIdgiiCKoIJgh2CKIIqggmCHZwEjCqCCYIdnASKQiqCCYIdgihCKoIJgh2CKEIqggmCHYIoQiqCCYIdgihCKoIJgh2CKEIqggmCHYIoQiqCCYIdgihCKoIJgh2CPxWCCYIdgj8VggmCHYI_FYIJgh2CPxWCCYIdwr-gwh3Cv6DCPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8j","entrance":null,"doors":[[42.0,104.0,46.0,104.0,42.0,100.0],[44.0,64.0,48.0,64.0,44.0,60.0],[35.0,28.0,39.0,28.0,35.0,24.0],[56.0,115.0,56.0,111.0,60.0,115.0],[100.0,71.0,100.0,67.0,104.0,71.0],[56.0,33.0,56.0,29.0,60.0,33.0],[86.0,61.0,86.0,57.0,90.0,61.0]],"labels":[["Bathroom",35.0,110.5],["Bedroom 4",35.0,83.5],["Family area",35.0,45.5],["Study",35.0,19.0],["Master bedroom",78.5,90.5],["Master bath",106.5,90.5],["Bedroom 2",65.2,40.4],["Bedroom 3",99.4,60.5],["Stairs",100.0,57.0]]}]},{"name":"Good Class Bungalow \u00b7 2 levels","group":"Landed","seed":1026,"pxm":0.2337,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8jwr-swhHCv6zCEYIbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEoEbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEoEbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEoE6QhfCAkEBQQFBAUEBQQFBAUEBQQFBAUEBghKBOkIXwgJBAUEBQQFBAUEBQQFBAUEBQQFBAYIRgjpCF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh1CF8ICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh1RBEXBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCG0Idgk8ERMICQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIbQh2CG0EBQQFBAUEBQQFBAUEBQQFBAUEBghGCG0GgG0EBQQFBAUEBQQFBAUEBQQFBAUEBghGCG0KfL4IRghtCHYIXwVeCEYIbQh2CF4JWghGCG0IdgheCFoIRghtCHYIXghaCEYIbQh2CF4IWghGCG0Idgi-CEYIbQh2CL4IRghtCHYIvghGCG0IdgheCFoIRghtCHYIXghaCEYIbQh2CF4IWghGCG0IdgheCFoIRghtCHYIXghaCEYIbQh2CF4IWghGCG0IdgheCFoIRghtCHYIXghaCEYIbQh2CF4IWghGCG0IdgheB14IRghtCHYIX2IIRghtCHYIXwhaCEYIbQh2CF8IWghGCG0IdghfCFoIRghtCHYIXwhaCEYIbQh2CF8IWghGCG0IdghfCFoIRghtCHYIXwhaCEYIbQh2CF8IWghGCG0IdghfCFoIRghtCHYIXwhaCEYIbQh2CF8IWghGCG0IdghfCFoIRghtCHYIXwhaCEYJGBlCPBI0EglLXghGCRgZQjwSNBIFT0QPDghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_LIIRgj8sghGCPyyCEYI_LIIRgj8sghGCPyyCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AkIoghGCPwJCKIIRgj8CQiiCEYI_AmqCEYI_AoJoghGCPwKCKIIRgj8CgiiCEYI_AoIoghGCPwKCKIIRgj8CgiiCEYI_AoIoghGCPwKCKIIRgj8CgiiCEYI_AoIoghGCPwKCKIIRgj8DQSiCEYI_A0EoghGCPwNBKIIRgj8DQSiCEYI_AoIoghGCPwKCKIIRgj8CgiiCEYI_AoIoghGCPwKCKIIRwr-swhHCv6zCPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_IA","entrance":[10.0,19.0,1.0,0.0],"doors":[[22.0,62.0,16.0,62.0,22.0,56.0],[77.0,69.0,77.0,75.0,83.0,69.0],[74.0,62.0,70.0,62.0,74.0,58.0],[57.0,62.0,53.0,62.0,57.0,58.0],[77.0,105.0,77.0,109.0,81.0,105.0],[39.0,19.0,39.0,22.0,42.0,19.0],[114.0,62.0,111.0,62.0,114.0,59.0],[89.0,25.0,85.0,25.0,89.0,21.0],[95.0,27.0,95.0,30.0,98.0,27.0],[95.0,35.0,95.0,38.0,98.0,35.0],[10.0,17.0,10.0,21.0,14.0,17.0]],"labels":[["Stairs",107.0,21.5],["Helper's room",107.0,39.0],["Household shelter",107.0,55.0],["Store",82.0,19.0],["Gym",82.0,44.0],["Bathroom",54.0,20.5],["Guest room",54.0,45.5],["Family area",23.5,37.5],["Kitchen",98.0,78.0],["Dry kitchen",98.0,104.5],["Living and dining",42.5,89.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8jwqLDosOhwhHCosOiw6HCEYIeQh1CFYECQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIeQh1CFYECQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIeQh1CFYECQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIeQh1CFYECQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIeQh1CGEEBQQFBAUEBQQFBAUEBQQFBAUEBghGCH0EdQhhBAUEBQQFBAUEBQQFBAUEBQQFBAYIRgh9BHUIYQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIfQR1CGEEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkIdQhWBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkIdQhWBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkIeQRWBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkIeQRWBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkIeQRWBAkEBQQFBAUEBQQFBAUEBQQFBAUEBghGCHkGIA5RBFYECQQFBAUEBQQFBAUEBQQFBAUEBQQGCEYIeQocDk0IVgRaCEYIeQh1CFZkRgh5CHUIYghKCEYIeQh1CGIISghGCHkIdQhiCEoIRgh5CHUIYghKCEYIeQh1CGIISghGCHkIdQhiCEoIRgh5CHUIYghKCEYIeQh1oA0OCEYIeQh1oA0OCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdQiyCEYIeQh1CLIIRgh5CHUIsghGCHkIdboIRgh5CHYJJA2CCEYIeQh2CLIIRgh5CHYIsghGCXYJfgSyCEYJGA1ODQgNZgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-CLIIRghyCH4IsghGCHIIfgiyCEYIcgh-RA4ZUghGCHIIfkQOFTgNEghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRghyCH4IXQhOCEYIcgh-CF0ITghGCHIIfghdCE4IRwrTDtMIRwrTDtMI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8g","entrance":null,"doors":[[99.0,17.0,99.0,20.0,96.0,17.0],[114.0,38.0,111.0,38.0,114.0,41.0],[85.0,63.0,82.0,63.0,85.0,66.0],[113.0,90.0,110.0,90.0,113.0,93.0],[91.0,90.0,88.0,90.0,91.0,93.0],[73.0,25.0,73.0,28.0,70.0,25.0],[52.0,28.0,49.0,28.0,52.0,31.0],[42.0,20.0,42.0,23.0,39.0,20.0],[46.0,67.0,43.0,67.0,46.0,70.0],[19.0,67.0,16.0,67.0,19.0,70.0]],"labels":[["Bathroom 4",109.0,34.5],["Study",84.2,26.0],["Family area",96.0,51.0],["Bedroom 5",96.0,77.0],["Bathroom",108.5,103.0],["Bathroom 3",85.0,103.0],["Master bath",57.0,20.5],["Bedroom 2",57.0,48.0],["Master bedroom",25.0,40.0],["Bedroom 4",56.0,91.5],["Bedroom 3",24.0,91.5],["Stairs",107.0,21.5]]}]},{"name":"Black-and-white \u00b7 2 levels","group":"Landed","slab":6,"seed":1027,"pxm":0.1687,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_HsKwBq7CGMK_pcIYgjiCEIIYghiCOIIQghiCGII4ghCCGIIYgjiCEIIYghiCOIIQghiCGII4ghCCGIIYgjiCEIIYghiCOIIQghiCGII4ghCCGIIYgjiCEIIYghiCOIIQghiCGII4ghCCGIIYgjiCEIHJBcuCGII4ghDKBcuCGII4ghDCGIIYgjiCEMJYghiCOIIQwhiCGII4ghDCWIIYgjiCEMIYghiCOIIQwliCGII4ghDCGIIYgjiCEMJYghiCOIIQwhiCGII4ghDCWIIYgjiCEMIYghiCPwvCWIIYgj8LwhiCGII_C8JYghiCPwvCGIIYgjiCEMJYghiCOIIQwhiCGII4ghDCWIIYgjiCEMIYghjCOIIQwljCGMI4ghDCGMIYwjiCEMJYwhiCOIIQwhiCGII4ghDCWIIYgjiCEMIYghiCOIIQwhiCGII4ghDCGIIYgjiSwYcFjxiCOJoFjxiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOIIqghiCOEErghiCOEErghiCOEErghiCOEErghiCOEErghiCOIIqghiCOK4YgjiuGII_JYI_P8I_P8IaogWTKsIaogWTKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoIZwTiCKoIYwjiCKoIYwTmCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCPxOCKoI_E4Iqgj8TgiqCKcIiwgeowijCIsIIqMI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyA","entrance":[65.0,10.0,0.0,1.0],"doors":[[70.0,79.0,70.0,82.0,73.0,79.0],[48.0,82.0,53.0,82.0,48.0,87.0],[70.0,36.0,70.0,40.0,74.0,36.0],[70.0,71.0,70.0,76.0,75.0,71.0],[96.0,52.0,101.0,52.0,96.0,47.0],[98.0,23.0,103.0,23.0,98.0,18.0],[62.0,10.0,68.0,10.0,62.0,16.0]],"labels":[["Living and dining",41.0,45.5],["Verandah",41.0,100.0],["Bathroom",79.5,30.5],["Store",102.0,16.0],["Stairs",102.0,38.0],["Study",93.0,65.0],["Kitchen",93.0,97.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_HsK_pcIYwr-lwhiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN4IrghiCN0EsghiCN0EsghiCN0ESnBiCN0ESgRmCGII3QRKBGYIYgjeCEYEBWIIYgjeCEYEZghiCN4IRgQFYghiCN4IRgRmCGII3ghGBAViCGII3ghGBGYIYgjeCEYEBWIIYgjeCEYEZghiCN4IRgQFYghiCN4IRgRmCGII3ghGBAViCGII3ghGBGYIYiwWrEYEBWIIYiwWrEYEZghiCN4IRgQFYghiCN4IRgRmCGII3ghGBAViCGII3ghGBGYIYwjeCEYEBWMIYwjeCEYEZwhjCN4IRgQFYwhiCN4IRgRmCGII3ghGBAViCGII3ghGBGYIYgjeCEYEZghiCN4IRgRmCGII3nQaMGII3nQaMGII_JYIYgj8lghiCPyWCGII_JYIYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK4IYgjeCK8EZgjeCPwaCN60agjetGoI_P4MFrEM_CoMFrASDPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BsIngg6CPwbCJ4IOgj8GwieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgizBGIIngg6CK8IYgieCDoIrwRmCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BoIngg6CPwaCJ4IOgj8GgieCDoI_BsK1IsIlwrUhwj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Lg","entrance":null,"doors":[[23.0,38.0,28.0,38.0,23.0,43.0],[69.0,21.0,69.0,26.0,74.0,21.0],[15.0,73.0,20.0,73.0,15.0,78.0],[64.0,73.0,68.0,73.0,64.0,77.0],[69.0,54.0,69.0,58.0,73.0,54.0],[69.0,72.0,69.0,74.0,71.0,72.0]],"labels":[["Bedroom 2",40.5,23.5],["Bedroom 3",40.5,56.0],["Family area",32.5,95.5],["Bathroom",61.5,95.5],["Master bedroom",86.1,25.5],["Master bath",92.5,61.5],["Verandah",92.5,94.0],["Stairs",101.5,37.5]]}]},{"name":"Conservation shophouse \u00b7 3 levels","group":"Landed","slab":6,"seed":1028,"pxm":0.1837,"floors":[{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Px_Cv7XCCMK_tcIIghGCD8ITQjuCCIIRggFOwhNCO4IIgiLCE0I7ggiCFE4BQRNCO4IIgiNBE0I7ggiCFE4BQRNCO4IIghGCEEETQjuCCIIRggFOwhNCO4IIghGCD8ITQjuBCcIRggFOwhNCO4EJwhGCD8ITQjuBCcIRggFOwhNCO4EJghGCD8ITQjuBCYIRggFOwhNCO4IIghGCD8ITQjuCCIIRggFOwhNCO8IIghGCD8ITQjvCCIIRggFOwhNCO8IIghGCD8ITQjuCCIIRgg_CE0I7ggiCEYIPwhNCO4IIwqPBE0I7ggjCpBNCO4IIwjdCO4IIgjdCO4IIgjdCO4IIgj81ggiCPzWCCII_NYIIgj81ggiCN0I7ggiCIoITQjuCCIIighNCO4IIwr-1wgjCv7XCPz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_IQ","entrance":[122.0,57.5,-1.0,0.0],"doors":[[62.0,73.0,62.0,77.0,58.0,73.0],[41.0,50.0,41.0,54.0,37.0,50.0],[41.0,70.0,41.0,78.0,33.0,70.0],[24.0,49.0,24.0,53.0,20.0,49.0],[122.0,55.0,122.0,60.0,117.0,55.0]],"labels":[["Shop front",92.5,63.0],["Kitchen",51.0,63.0],["Stairs",32.0,56.5],["Bathroom",13.5,56.5],["Airwell",22.0,75.0]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Px_Cv7XCCMK_tcIIghKBEIEVQjmCCIISgQFOAYEVQjmCCIISgRCBFUI5ggiCEoEBTgGBFUI5ggiCEoEQgRVCOYIIghKBAU4BgRVCOYIIghKBEIEVQjmCCIISgQFOAYE_EYIIghKBEIE_EYIIghKBAU4BgT8RwgiCEoEQgT8RwgiCEoEBTgGBPxHCCIISgRCBFUI5ggiCEoEBTgGBFUI5ggiCEoEQgRVCOYIIwhKBAU4BgRVCOYIIwhKBEIEVQjmCCMKTAU4BgRVCOYIIlRCBFUI5ggiCEoEQgRVCOYIIghKBEIEVQjmCCIIShwWGFUI5wgiCEoIlQjnCCII5QjnCCII5QjmCCII5QjmCCII5QjmCCIISgiVCOYIIghKCJUI5ggiCEoIlQjmCCIISgiVCOYIIghKCJUI5ggiCEoIlQjmCCMK_tcIIwr-1wj8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_PyE","entrance":null,"doors":[[64.0,54.0,64.0,59.0,59.0,54.0],[25.0,51.0,25.0,55.0,21.0,51.0],[25.0,70.0,25.0,74.0,21.0,70.0]],"labels":[["Living and dining",93.5,63.0],["Master bedroom",48.3,65.6],["Master bath",13.5,54.5],["Bathroom",13.9,73.1],["Stairs",32.5,56.5]]},{"plan":"Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Px_Cv7XCCMK_tcIIghKBEIELQhBCMYIIghKBAU4BgQtCEEIxggiCEoEQgQtCEEIxggiCEoEBTgGBC0IQQjGCCIISgRCBC0IQQjGCCIISgQFOAYELQhBCMYIIghKBEIELQj8EggiCEoEBTgGBC0I_BIIIghKBEIELQj8EggiCEoEBTgGBC0I_BIIIghKBEIELQhBCMYIIghKBAU4BgQtCEEIxggiCEoEQgQtCEEIxggiCEoEBTgGBC0IQQjGCCIISgRCBC0IQQjGCCMISgQFOAYELQhBCMcIIwhKBEIELQhBCMcIIwhKBAU4BgQtCEEIxwgiCEoEQgQtCEEIxggiCEoEQgQtCEEIxggiCEoEQgQtCEEIxggiCEocFhgtCEEIxggiCL0IQQjGCCIIvQhBCMYIIgi9CEEIxggiCPwJCMYIIgj8CQjGCCII_AkIxggiCPwJCMYIIgi9CEEIxggiCL0IQQjGCCIIvQhBCMYIIgi9CEEIxggjCv7XCCMK_tcI_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8_Pz8h","entrance":null,"doors":[[72.0,53.0,72.0,57.0,68.0,53.0],[54.0,72.0,54.0,76.0,50.0,72.0]],"labels":[["Bedroom 2",97.5,63.0],["Bathroom",62.5,63.0],["Bedroom 3",27.3,65.0],["Stairs",32.5,56.5]]}]}];
 const $ = id => document.getElementById(id);
 const dbm = v => String(Math.round(v)).replace("-", "−");
 const band = v => BANDS.find(b => v >= b[0]);
@@ -519,9 +568,17 @@ function imageToMaterial(img) {
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
   const px = g.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H), hist = new Float64Array(256);
-  for (let i = 0; i < W * H; i++) { const v = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8; gray[i] = v; hist[v]++; }
-  let sum = 0, sumB = 0, wB = 0, best = 0, th = 128; for (let i = 0; i < 256; i++) sum += i * hist[i];
-  for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = W * H - wB; if (!wF) break; sumB += i * hist[i]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; th = i; } }
+  for (let i = 0; i < W * H; i++) gray[i] = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8;
+  // dark-background drawings (blueprints, night mode): flip so walls are the dark ink
+  const ring = []; for (let x = 0; x < W; x += 2) ring.push(gray[x], gray[(H - 1) * W + x]); for (let y = 0; y < H; y += 2) ring.push(gray[y * W], gray[y * W + W - 1]);
+  ring.sort((p, q) => p - q);
+  if (ring[ring.length >> 1] < 110) for (let i = 0; i < W * H; i++) gray[i] = 255 - gray[i];
+  for (let i = 0; i < W * H; i++) hist[gray[i]]++;
+  const otsu = hi => { let n = 0, sum = 0, sumB = 0, wB = 0, best = -1, t = hi >> 1; for (let i = 0; i <= hi; i++) { n += hist[i]; sum += i * hist[i]; }
+    for (let i = 0; i < hi; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sumB += i * hist[i]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; t = i; } } return t; };
+  let th = otsu(255);
+  // coloured or textured floors: if too much of the page reads as ink, split again inside the dark part (walls are the darkest)
+  for (let it = 0; it < 2; it++) { let n = 0; for (let i = 0; i <= th; i++) n += hist[i]; if (n / (W * H) < 0.22) break; th = otsu(th); }
   const dark = new Uint8Array(W * H), white = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) { dark[i] = gray[i] <= th ? 1 : 0; white[i] = 1 - dark[i]; }
   // 2. fill hollow walls: enclosed white regions that are never wider than ~1.8% of the plan
@@ -530,7 +587,7 @@ function imageToMaterial(img) {
   for (let x = 0; x < W; x++) { onEdge[wc.lab[x]] = 1; onEdge[wc.lab[(H - 1) * W + x]] = 1; }
   for (let y = 0; y < H; y++) { onEdge[wc.lab[y * W]] = 1; onEdge[wc.lab[y * W + W - 1]] = 1; }
   const solid = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) { const l = wc.lab[i]; solid[i] = dark[i] || (l && !onEdge[l] && maxd[l] <= 0.009 * N) ? 1 : 0; }
+  for (let i = 0; i < W * H; i++) { const l = wc.lab[i]; solid[i] = dark[i] || (l && !onEdge[l] && maxd[l] <= 0.013 * N) ? 1 : 0; }
   // 3. drop thin strokes  4. keep the wall network
   let walls = opening(solid, W, H, Math.max(3, Math.round(0.0055 * N)));
   const cc = components(walls, W, H, true); let big = 0; for (let k = 1; k <= cc.n; k++) big = Math.max(big, cc.size[k]);
@@ -548,22 +605,36 @@ function imageToMaterial(img) {
   let x0 = W, x1 = 0, y0 = H, y1 = 0;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (walls[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const cell = Math.max(x1 - x0 + 1, y1 - y0 + 1) / 120, ox = (S - (x1 - x0 + 1) / cell) / 2, oy = (S - (y1 - y0 + 1) / cell) / 2;
-  const cnt = new Float32Array(S * S * 4);
+  const cnt = new Float32Array(S * S * 4), ink = new Float32Array(S * S);   // ink: share of non-wall drawing (glazing lines, door swings, text)
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-    const cx = Math.min(S - 1, Math.max(0, Math.floor((x - x0) / cell + ox))), cy = Math.min(S - 1, Math.max(0, Math.floor((y - y0) / cell + oy)));
-    cnt[(cy * S + cx) * 4 + cls[y * W + x]]++;
+    const cx = Math.min(S - 1, Math.max(0, Math.floor((x - x0) / cell + ox))), cy = Math.min(S - 1, Math.max(0, Math.floor((y - y0) / cell + oy))), k = cls[y * W + x];
+    cnt[(cy * S + cx) * 4 + k]++; if (!k && dark[y * W + x]) ink[cy * S + cx]++;
   }
+  for (let i = 0; i < S * S; i++) { const t = cnt[i * 4] + cnt[i * 4 + 1] + cnt[i * 4 + 2] + cnt[i * 4 + 3]; ink[i] = t ? ink[i] / t : 0; }
   const mat = new Uint8Array(S * S);
   for (let i = 0; i < S * S; i++) { const a = cnt[i * 4], w1 = cnt[i * 4 + 1], w2 = cnt[i * 4 + 2], w3 = cnt[i * 4 + 3], tw = w1 + w2 + w3;
     if (tw / Math.max(1, a + tw) > 0.3) mat[i] = w3 >= w2 && w3 >= w1 ? 3 : w2 >= w1 ? 2 : 1; }
+  // windows: thin glazing lines bridging two wall ends read as glass (brick class), not as holes
+  const glass = [];
+  for (const [n1, n2, st1, st2] of [[S, S, S, 1], [S, S, 1, S]]) for (let a = 0; a < n1; a++) {
+    let b = 0;
+    while (b < n2) {
+      if (!mat[a * st1 + b * st2]) { b++; continue; }
+      let e = b + 1; while (e < n2 && mat[a * st1 + e * st2]) e++;      // end of this wall run
+      let f = e; while (f < n2 && !mat[a * st1 + f * st2] && ink[a * st1 + f * st2] >= 0.03) f++;
+      if (f < n2 && f > e && f - e <= 30 && mat[a * st1 + f * st2]) for (let g = e; g < f; g++) glass.push(a * st1 + g * st2);
+      b = e;
+    }
+  }
+  for (const i of glass) mat[i] = 2;
   // full-resolution drawing for display: walls in material colours, other ink (labels, furniture) faint
   const aw = x1 - x0 + 1, ah = y1 - y0 + 1, ac = document.createElement("canvas"); ac.width = aw; ac.height = ah;
-  const actx = ac.getContext("2d"), ai2 = actx.createImageData(aw, ah), ad = ai2.data, COL = [null, [143, 122, 168], [203, 191, 212], [251, 247, 252]];
+  const actx = ac.getContext("2d"), ai2 = actx.createImageData(aw, ah), ad = ai2.data, COL = [null, [180, 156, 200], [108, 88, 120], [42, 23, 51]];
   for (let y = 0; y < ah; y++) for (let x = 0; x < aw; x++) { const i = (y + y0) * W + x + x0, o = (y * aw + x) * 4, k = cls[i];
     if (k) { ad[o] = COL[k][0]; ad[o + 1] = COL[k][1]; ad[o + 2] = COL[k][2]; ad[o + 3] = 255; }
-    else if (dark[i]) { ad[o] = 255; ad[o + 1] = 255; ad[o + 2] = 255; ad[o + 3] = 70; } }
+    else if (dark[i]) { ad[o] = 42; ad[o + 1] = 23; ad[o + 2] = 51; ad[o + 3] = 60; } }
   actx.putImageData(ai2, 0, 0);
-  return { mat, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell } };
+  return { mat, ink, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell } };
 }
 
 
@@ -571,13 +642,16 @@ function imageToMaterial(img) {
 const cv = $("cv"), ctx = cv.getContext("2d"), img = ctx.createImageData(S, S), off = document.createElement("canvas");
 off.width = off.height = S; const octx = off.getContext("2d");
 let art = null, artOn = false, mat, inside, main, orig, ai = null, tool = 0, brush = 3, undo = [];
-let routers = [{ x: 64, y: 64, map: null }], sel = 0, goal = -67, tx = 0;
+let routers = [{ x: 64, y: 64, z: 0, raw: {}, map: null }], sel = 0, goal = -67, tx = 0;
+let floors = [null], lvl = 0, slab = 15;      // other levels' plans; the current level lives in the globals below
 let rooms = { lab: new Int16Array(S * S), list: [] }, roomMeta = {};   // roomMeta[index] = {name, star}
 let busy = false, pending = false, ready = false, noNet = false, searching = false;
+let plan = { entrance: null, doors: [], labels: [], k: null, pxm: 0.1 };
+const F = () => 0.1 / (plan.pxm || 0.1), cs = (v, lo = 2, hi = 40) => Math.min(hi, Math.max(lo, Math.round(v * F())));   // cells at this plan's scale   // entrance [x, y, dx, dy], door swings and room names
 
 // ---------- plan geometry ----------
 function computeInside() {           // inside the flat = air not reachable from the map edge, with door gaps closed
-  const R = 4, blocked = new Uint8Array(S * S);
+  const R = cs(6, 3, 10), blocked = new Uint8Array(S * S);
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x])
     for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < S && xx < S) blocked[yy * S + xx] = 1; }
   const out = new Int16Array(S * S).fill(-1), q = [];
@@ -586,7 +660,16 @@ function computeInside() {           // inside the flat = air not reachable from
   for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S; if (out[j] > R) continue; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (!mat[k] && out[k] < 0) { out[k] = out[j] + 1; q.push(k); } } }
   inside = new Uint8Array(S * S); let n = 0;
   for (let i = 0; i < S * S; i++) if (!mat[i] && out[i] < 0) { inside[i] = 1; n++; }
-  if (n < 400) { n = 0; for (let i = 0; i < S * S; i++) { inside[i] = mat[i] ? 0 : 1; n += inside[i]; } }
+  if (n < 400 * Math.min(1, F() * F())) { n = 0; for (let i = 0; i < S * S; i++) { inside[i] = mat[i] ? 0 : 1; n += inside[i]; } }
+  else {                               // drop small slivers trapped between the flat and the map edge
+    const seen = new Uint8Array(S * S);
+    for (let i = 0; i < S * S; i++) if (inside[i] && !seen[i]) {
+      const st = [i], cells = []; seen[i] = 1; let edge = false;
+      while (st.length) { const j = st.pop(), y = (j / S) | 0, x = j % S; cells.push(j); if (x < 2 || y < 2 || x > S - 3 || y > S - 3) edge = true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !seen[k]) { seen[k] = 1; st.push(k); } } }
+      if (edge && cells.length < n * 0.3) for (const j of cells) inside[j] = 0;
+    }
+  }
   findMain(false);
   computeRooms();
 }
@@ -604,25 +687,30 @@ function findMain(move) {             // largest open area = main living space (
   cx /= Math.max(n, 1); cy /= Math.max(n, 1);
   let best = [64, 64], bd = 1e9;
   for (let i = 0; i < S * S; i++) if (main[i]) { const d = (i % S - cx) ** 2 + (((i / S) | 0) - cy) ** 2; if (d < bd) { bd = d; best = [i % S, (i / S) | 0]; } }
-  routers = [{ x: best[0], y: best[1], map: null }]; sel = 0;
+  routers = [{ x: best[0], y: best[1], z: lvl, raw: {}, map: null }]; sel = 0;
 }
+const lp = n => (/^(Living|Studio)/.test(n) ? 0 : n === "Corridor" ? 2 : 1);   // when one open space holds several labels, the living area wins
 function computeRooms() {             // rooms = open areas separated by walls once door gaps are closed
-  const R = 3, near = new Uint8Array(S * S);
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x])
-    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < S && xx < S) near[yy * S + xx] = 1; }
-  const lab = new Int16Array(S * S), q = []; let id = 0; const sizes = [0];
-  for (let i = 0; i < S * S; i++) if (inside[i] && !near[i] && !lab[i]) {
-    id++; let n = 0; const st = [i]; lab[i] = id; const cells = [];
-    while (st.length) { const j = st.pop(), y = (j / S) | 0, x = j % S; n++; cells.push(j);
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !near[k] && !lab[k]) { lab[k] = id; st.push(k); } } }
-    if (n < 12) { for (const j of cells) lab[j] = 0; id--; } else { sizes.push(n); for (const j of cells) q.push(j); }
+  // multi-scale seeds: big closing radius first (shuts wide doorways), smaller radii pick up small rooms it erased
+  const lab = new Int16Array(S * S), q = []; let id = 0;
+  for (const R of [...new Set([6, 5, 4, 3].map(r => cs(r, 2, 10)))]) {
+    const near = new Uint8Array(S * S);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x])
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { if (dx * dx + dy * dy > R * R) continue; const yy = y + dy, xx = x + dx; if (yy >= 0 && xx >= 0 && yy < S && xx < S) near[yy * S + xx] = 1; }
+    const seen = new Uint8Array(S * S);
+    for (let i = 0; i < S * S; i++) if (inside[i] && !near[i] && !seen[i]) {
+      const st = [i], cells = []; seen[i] = 1; let has = false;
+      while (st.length) { const j = st.pop(), y = (j / S) | 0, x = j % S; cells.push(j); if (lab[j]) has = true;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !near[k] && !seen[k]) { seen[k] = 1; st.push(k); } } }
+      if (!has && cells.length >= Math.max(4, 12 * F() * F())) { id++; for (const j of cells) { lab[j] = id; q.push(j); } }
+    }
   }
   for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S;   // grow seeds to fill each room up to its walls
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (inside[k] && !lab[k]) { lab[k] = lab[j]; q.push(k); } } }
   const area = new Int32Array(id + 1), sx = new Float64Array(id + 1), sy = new Float64Array(id + 1);
   for (let i = 0; i < S * S; i++) if (lab[i]) { area[lab[i]]++; sx[lab[i]] += i % S; sy[lab[i]] += (i / S) | 0; }
   let list = [];
-  for (let k = 1; k <= id; k++) if (area[k] >= 70) {
+  for (let k = 1; k <= id; k++) if (area[k] >= Math.max(15, 70 * F() * F())) {
     // label point: the room cell furthest from its edge
     let best = -1, bp = 0; const dist = new Int16Array(S * S).fill(-1), qq = [];
     for (let i = 0; i < S * S; i++) if (lab[i] === k) { const y = (i / S) | 0, x = i % S; if (x === 0 || y === 0 || x === S - 1 || y === S - 1 || lab[i - 1] !== k || lab[i + 1] !== k || lab[i - S] !== k || lab[i + S] !== k) { dist[i] = 0; qq.push(i); } }
@@ -630,7 +718,7 @@ function computeRooms() {             // rooms = open areas separated by walls o
     // shelter: small room whose walls are mostly concrete
     let wc = 0, w3 = 0;
     for (let i = 0; i < S * S; i++) if (lab[i] === k) { for (const d of [1, -1, S, -S]) { const t = i + d; if (t >= 0 && t < S * S && mat[t]) { wc++; if (mat[t] === 3) w3++; } } }
-    list.push({ id: k, area: area[k], lx: bp % S, ly: (bp / S) | 0, cy: sy[k] / area[k], cx: sx[k] / area[k], shelter: area[k] < 700 && wc > 0 && w3 / wc > 0.75, conc: wc ? w3 / wc : 0 });
+    list.push({ id: k, area: area[k], lx: bp % S, ly: (bp / S) | 0, cy: sy[k] / area[k], cx: sx[k] / area[k], shelter: area[k] < 700 * F() * F() && wc > 0 && w3 / wc > 0.75, conc: wc ? w3 / wc : 0 });
   }
   const sh = list.filter(r => r.shelter).sort((a, b) => b.conc - a.conc);
   sh.slice(1).forEach(r => { r.shelter = false; });
@@ -640,13 +728,81 @@ function computeRooms() {             // rooms = open areas separated by walls o
   for (let i = 0; i < S * S; i++) lab[i] = remap[lab[i]];
   const biggest = list.reduce((m, r) => (r.area > (m ? m.area : 0) ? r : m), null);
   list.forEach(r => { r.auto = r.shelter ? "Household shelter" : r === biggest ? "Living and dining" : `Room ${r.no}`; });
+  if (plan.labels.length) {
+    const named = new Set();
+    for (const [name, x, y] of [...plan.labels].sort((p, q) => lp(p[0]) - lp(q[0]))) { const id = lab[Math.round(y) * S + Math.round(x)]; const r = id && list[id - 1]; if (r && !named.has(id)) { r.auto = name; named.add(id); } }
+  }
   rooms = { lab, list };
 }
 
+function detectEntrance() {          // openings in the outer wall that lead straight into the flat; the door-sized one wins
+  const out = new Uint8Array(S * S), q = [];
+  for (let i = 0; i < S; i++) for (const j of [i, (S - 1) * S + i, i * S, i * S + S - 1]) if (!mat[j] && !out[j]) { out[j] = 1; q.push(j); }
+  for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (!mat[k] && !out[k]) { out[k] = 1; q.push(k); } } }
+  const cand = new Uint8Array(S * S);
+  const L = cs(12, 6, 30), g0 = cs(5, 3, 12), g1 = cs(16, 8, 34), w0 = cs(5, 3, 12), w1 = cs(18, 9, 38), D9 = 9 * F(), NR = cs(8, 5, 16), DC = 30 * F(), IN = cs(6, 3, 12);
+  const span = (x, y, ax, ay) => { let a = 1, b = 1;            // distance to the wall ends on both sides of a gap
+    const at = (yy, xx) => (yy < 0 || xx < 0 || yy >= S || xx >= S ? 0 : mat[yy * S + xx]);
+    while (a <= L && at(y - a * ay, x - a * ax) === 0) a++; while (b <= L && at(y + b * ay, x + b * ax) === 0) b++;
+    return a <= L && b <= L ? a + b - 1 : 99; };
+  for (let y = 4; y < S - 4; y++) for (let x = 4; x < S - 4; x++) { const i = y * S + x; if (!out[i] || inside[i]) continue;
+    const g = Math.min(span(x, y, 1, 0), span(x, y, 0, 1)); if (g < g0 || g > g1) continue;
+    let near = false; for (let dy = -3; dy <= 3 && !near; dy++) for (let dx = -3; dx <= 3; dx++) if (inside[i + dy * S + dx]) { near = true; break; }
+    if (near) cand[i] = 1; }
+  let best = null, bs = -1e9; const seen = new Uint8Array(S * S); window.__ent = [];
+  let conc = []; for (let i = 0; i < S * S; i++) if (mat[i] === 3) conc.push(i);
+  for (let i = 0; i < S * S; i++) if (cand[i] && !seen[i]) {
+    const st = [i], cells = []; seen[i] = 1;
+    while (st.length) { const j = st.pop(); cells.push(j); const y = (j / S) | 0, x = j % S;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const k = (y + dy) * S + x + dx; if (cand[k] && !seen[k]) { seen[k] = 1; st.push(k); } } }
+    if (cells.length < 3) continue;
+    let ax = 1e9, bx = -1, ay = 1e9, by = -1, sx = 0, sy = 0;
+    for (const j of cells) { const y = (j / S) | 0, x = j % S; ax = Math.min(ax, x); bx = Math.max(bx, x); ay = Math.min(ay, y); by = Math.max(by, y); sx += x; sy += y; }
+    const w = Math.max(bx - ax, by - ay) + 1, cx = sx / cells.length, cy = sy / cells.length;
+    if (w < w0 || w > w1) continue;
+    let ix = 0, iy = 0, n = 0;                       // which way is in: the flat interior around the gap
+    for (let dy = -NR; dy <= NR; dy++) for (let dx = -NR; dx <= NR; dx++) { const y = Math.round(cy) + dy, x = Math.round(cx) + dx; if (x >= 0 && y >= 0 && x < S && y < S && inside[y * S + x]) { ix += dx; iy += dy; n++; } }
+    if (!n) continue;
+    const [dx, dy] = Math.abs(ix) > Math.abs(iy) ? [Math.sign(ix), 0] : [0, Math.sign(iy)];
+    let arc = 0;                                     // door swing: ink drawn in a quarter circle on the room side
+    if (plan.ink) { let t = 0, k = 0; const rr = Math.max(IN, w) + 2;
+      for (let yy = Math.round(cy) - rr; yy <= Math.round(cy) + rr; yy++) for (let xx = Math.round(cx) - rr; xx <= Math.round(cx) + rr; xx++) {
+        if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const ox = xx - cx, oy = yy - cy, along = ox * dx + oy * dy;
+        if (along < 1.5 || Math.hypot(ox, oy) > rr || mat[yy * S + xx]) continue; t += plan.ink[yy * S + xx]; k++; }
+      arc = k ? t / k : 0; }
+    let gink = 0; if (plan.ink) { for (const j of cells) gink += plan.ink[j]; gink /= cells.length; }
+    let sc = -0.5 * Math.abs(w - D9) / F();   // a front door is about 0.9 m wide
+    if (plan.ink) { sc += Math.min(6, arc * 120); if (gink > 0.06) sc -= 6; }   // swing arc = door; glass lines in the gap = window
+    let dc = 1e9; for (const j of conc) { const d = Math.hypot(j % S - cx, ((j / S) | 0) - cy); if (d < dc) dc = d; }
+    if (dc < DC) sc += 2;                            // HDB front doors sit by the shelter and kitchen
+    const into = (Math.round(cy + dy * IN)) * S + Math.round(cx + dx * IN);
+    if (main[into]) sc += 3;                         // and open into the main living area
+    (window.__ent = window.__ent || []).push({ cx: Math.round(cx), cy: Math.round(cy), w, sc: +sc.toFixed(1), arc: +arc.toFixed(3), ink: plan.ink ? +(cells.reduce((a, j) => a + plan.ink[j], 0) / cells.length).toFixed(3) : null });
+    if (sc > bs) { bs = sc; best = [cx, cy, dx, dy]; }
+  }
+  return best;
+}
+
 // ---------- signal ----------
+const levelOf = k => (k === lvl ? { mat, plan } : floors[k]);
+const FS = d => 20 - (20 * Math.log10(2400) - 27.55 + 30 * Math.log10(d));     // free-space part of the training physics, d in metres
+async function predictOn(k, x, y) { const m = levelOf(k).mat; return noNet ? simulate(m, x, y) : predict(m, x, y); }
+// router r's signal on level k in dBm (before router strength). The AI gives the in-floor walls at 10 cm per cell;
+// we rescale to the home's real size, and for other levels use the 3D distance plus the floor slabs in between.
+function realMap(r, k) {
+  const raw = r.raw[k], pxm = levelOf(k).plan.pxm || 0.1, off = -30 * Math.log10(pxm / 0.1), n = Math.abs(r.z - k), out = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) {
+    const v = raw[i] + off; if (!n) { out[i] = v; continue; }
+    const d2 = Math.max(Math.hypot(i % S - r.x, ((i / S) | 0) - r.y) * pxm, 0.3), walls = raw[i] >= DMAX - 0.5 ? 0 : Math.max(0, FS(d2) - v);
+    out[i] = Math.min(DMAX, Math.max(DMIN, FS(Math.hypot(d2, n * STOREY)) - walls - n * slab));
+  }
+  return out;
+}
+const realAt = (r, k, x, y) => realMap(r, k)[y * S + x];
 function combined() {
-  const out = new Float32Array(S * S).fill(DMIN);
-  for (const r of routers) if (r.map) for (let i = 0; i < S * S; i++) { const v = r.map[i] + tx; if (v > out[i]) out[i] = v; }
+  const out = new Float32Array(S * S).fill(DMIN), off = tx;
+  for (const r of routers) if (r.map) for (let i = 0; i < S * S; i++) { const v = r.map[i] + off; if (v > out[i]) out[i] = v; }
   for (let i = 0; i < S * S; i++) out[i] = Math.min(DMAX, Math.max(DMIN, out[i]));
   return out;
 }
@@ -657,16 +813,26 @@ async function update() {
   if (!ready) return;
   if (busy) { pending = true; return; }
   busy = true;
-  do {
+  try { do {
     pending = false;
     const t0 = performance.now(); let ran = 0;
-    for (const r of routers) if (!r.map) { r.map = noNet ? simulate(mat, r.x, r.y) : await predict(mat, r.x, r.y); ran++; }
+    for (const r of routers) if (!r.map) { if (!r.raw[lvl]) { r.raw[lvl] = await predictOn(lvl, r.x, r.y); ran++; } r.map = realMap(r, lvl); }
+    // mesh backhaul: each node links to the strongest earlier router (main router or another node), on the node's own level
+    for (let k = 1; k < routers.length; k++) { const r = routers[k]; r.link = -999; r.from = 0;
+      for (let j = 0; j < k; j++) { const q = routers[j]; if (!q.raw[r.z]) q.raw[r.z] = await predictOn(r.z, q.x, q.y);
+        const v = r.z === lvl && q.map ? q.map[r.y * S + r.x] : realAt(q, r.z, r.x, r.y); if (v > r.link) { r.link = v; r.from = j; } } }
     if (ran && !noNet) $("ms").textContent = `${Math.max(1, Math.round((performance.now() - t0) / ran))} ms`;
+    if (routers.some(r => !r.map)) { pending = true; continue; }     // plan changed mid-way: finish the new routers first
     ai = combined(); draw(); stats(); renderRouters(); renderRooms();
-  } while (pending);
-  busy = false;
+  } while (pending); }
+  catch (err) {                      // never leave the map frozen: fall back to the physics estimate
+    console.warn("Huelumi: update failed", err);
+    if (!noNet) { noNet = true; for (const r of routers) { r.raw = {}; r.map = null; } setTimeout(update, 0); }
+    else { ai = null; draw(); }
+  } finally { busy = false; }
 }
-const invalidate = () => { for (const r of routers) r.map = null; };
+const invalidate = () => { for (const r of routers) { delete r.raw[lvl]; r.map = null; } };
+const remap = () => { for (const r of routers) r.map = null; update(); };
 
 // ---------- drawing ----------
 const wallCv = document.createElement("canvas"); wallCv.width = wallCv.height = S;
@@ -687,11 +853,12 @@ function draw() {
     }
   }
   for (let i = 0; i < S * S; i++) {
-    let c = [13, 7, 16];
+    let c = [251, 247, 244];
     if (ai) { const t = Math.min(255, Math.max(0, (heat[i] - DMIN) / (DMAX - DMIN) * 255)) | 0; c = [TURBO[t * 3], TURBO[t * 3 + 1], TURBO[t * 3 + 2]]; }
-    d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = 255;
+    d[i * 4] = c[0]; d[i * 4 + 1] = c[1]; d[i * 4 + 2] = c[2]; d[i * 4 + 3] = inside[i] || mat[i] ? 255 : 0;
   }
   octx.putImageData(img, 0, 0);
+  ctx.clearRect(0, 0, R, R);
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(off, 0, 0, R, R);
   if (art && artOn) ctx.drawImage(art.canvas, art.gx * SC, art.gy * SC, art.gw * SC, art.gh * SC);
   else {
@@ -699,24 +866,56 @@ function draw() {
     for (let i = 0; i < S * S; i++) { const c = mat[i] ? WALLC[mat[i]] : null; w[i * 4] = c ? c[0] : 0; w[i * 4 + 1] = c ? c[1] : 0; w[i * 4 + 2] = c ? c[2] : 0; w[i * 4 + 3] = c ? 255 : 0; }
     wctx.putImageData(wimg, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(wallCv, 0, 0, R, R);
   }
+  // door swings (sample flats)
+  ctx.save(); ctx.lineCap = "round";
+  for (const [hx, hy, tx_, ty, ox, oy] of plan.doors) {
+    const X = v => (v + .5) * SC, r = Math.hypot(tx_ - hx, ty - hy) * SC;
+    let a0 = Math.atan2(ty - hy, tx_ - hx), a1 = Math.atan2(oy - hy, ox - hx), da = a1 - a0;
+    while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    ctx.beginPath(); ctx.moveTo(X(hx), X(hy)); ctx.lineTo(X(ox), X(oy)); ctx.strokeStyle = "rgba(42,23,51,.85)"; ctx.lineWidth = 2 * u; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(hx), X(hy), r, a0, a1, da < 0); ctx.strokeStyle = "rgba(42,23,51,.45)"; ctx.lineWidth = 1.2 * u; ctx.stroke();
+  }
+  ctx.restore();
+  // main entrance
+  if (plan.entrance) {
+    const [ex, ey, dx, dy] = plan.entrance, X = (ex + .5) * SC, Y = (ey + .5) * SC;
+    ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const L = 34 * u, sx0 = X - dx * L, sy0 = Y - dy * L;
+    ctx.strokeStyle = "#2a1733"; ctx.lineWidth = 4 * u;
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(X - dx * 4 * u, Y - dy * 4 * u); ctx.stroke();
+    const hx = X - dx * 4 * u, hy = Y - dy * 4 * u, px = -dy, py = dx;
+    ctx.beginPath(); ctx.moveTo(hx - dx * 10 * u + px * 8 * u, hy - dy * 10 * u + py * 8 * u); ctx.lineTo(hx, hy); ctx.lineTo(hx - dx * 10 * u - px * 8 * u, hy - dy * 10 * u - py * 8 * u); ctx.stroke();
+    ctx.font = `700 ${12 * u}px "Plus Jakarta Sans", system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const tw = ctx.measureText("Entrance").width + 18 * u, th = 22 * u;
+    let lx = sx0 - dx * (dx ? tw / 2 + 2 * u : 0), ly = sy0 - dy * (dy ? th / 2 + 2 * u : 0);
+    lx = Math.min(R - tw / 2 - 4 * u, Math.max(tw / 2 + 4 * u, lx)); ly = Math.min(R - th / 2 - 4 * u, Math.max(th / 2 + 4 * u, ly));
+    const g = ctx.createLinearGradient(lx - tw / 2, 0, lx + tw / 2, 0); g.addColorStop(0, "#2a1733"); g.addColorStop(1, "#2a1733");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(lx - tw / 2, ly - th / 2, tw, th, th / 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText("Entrance", lx, ly + .5 * u);
+    ctx.restore();
+  }
   // room numbers
-  ctx.font = `600 ${11 * u}px Inter, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `600 ${11 * u}px "Plus Jakarta Sans", system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const r of rooms.list) {
     const x = (r.lx + .5) * SC, y = (r.ly + .5) * SC, star = roomMeta[r.no] && roomMeta[r.no].star;
-    ctx.beginPath(); ctx.arc(x, y, 10 * u, 0, 7); ctx.fillStyle = star ? "#ffb23e" : "rgba(251,247,252,.92)"; ctx.fill();
-    ctx.fillStyle = "#1a0f1f"; ctx.fillText(String(r.no), x, y + .5 * u);
+    ctx.beginPath(); ctx.arc(x, y, 10 * u, 0, 7); ctx.fillStyle = star ? "#e8961a" : "rgba(42,23,51,.82)"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.fillText(String(r.no), x, y + .5 * u);
   }
   // backhaul links, then routers
-  const m0 = routers[0];
-  routers.forEach((r, k) => { if (!k || !m0.map) return;
-    const v = m0.map[r.y * S + r.x] + tx; ctx.save(); ctx.setLineDash([6 * u, 6 * u]); ctx.lineWidth = 2.5 * u;
-    ctx.strokeStyle = v >= BACKHAUL ? "rgba(198,232,75,.95)" : "rgba(255,110,90,.95)";
+  routers.forEach((r, k) => { const m0 = routers[r.from || 0]; if (!k || r.link == null || (r.z !== lvl && m0.z !== lvl)) return;
+    const v = r.link + tx; ctx.save(); ctx.setLineDash([6 * u, 6 * u]); ctx.lineWidth = 2.5 * u;
+    ctx.strokeStyle = v >= BACKHAUL ? "rgba(70,160,20,.95)" : "rgba(229,72,77,.95)";
     ctx.beginPath(); ctx.moveTo((m0.x + .5) * SC, (m0.y + .5) * SC); ctx.lineTo((r.x + .5) * SC, (r.y + .5) * SC); ctx.stroke(); ctx.restore(); });
   routers.forEach((r, k) => {
     const cx = (r.x + .5) * SC, cy = (r.y + .5) * SC;
-    if (k === sel && routers.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, 13 * u, 0, 7); ctx.strokeStyle = "rgba(251,247,252,.9)"; ctx.lineWidth = 2 * u; ctx.stroke(); }
-    for (const rr of [18, 12]) { ctx.beginPath(); ctx.arc(cx, cy - 3 * u, rr * u, Math.PI * 1.2, Math.PI * 1.8); ctx.strokeStyle = "#fbf7fc"; ctx.lineWidth = 3 * u; ctx.lineCap = "round"; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(cx, cy, 7 * u, 0, 7); ctx.fillStyle = RCOL[k]; ctx.fill(); ctx.lineWidth = 2.5 * u; ctx.strokeStyle = "#1a0f1f"; ctx.stroke();
+    if (r.z !== lvl) {                 // on another level: ghost marker with its level number
+      ctx.save(); ctx.globalAlpha = .55; ctx.setLineDash([4 * u, 3 * u]); ctx.beginPath(); ctx.arc(cx, cy, 11 * u, 0, 7); ctx.fillStyle = RCOL[k]; ctx.fill(); ctx.lineWidth = 2 * u; ctx.strokeStyle = "#2a1733"; ctx.stroke(); ctx.restore();
+      ctx.fillStyle = "#2a1733"; ctx.font = `700 ${10 * u}px 'Plus Jakarta Sans', sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(`L${r.z + 1}`, cx, cy + .5 * u);
+      return;
+    }
+    if (k === sel && routers.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, 13 * u, 0, 7); ctx.strokeStyle = "rgba(42,23,51,.9)"; ctx.lineWidth = 2 * u; ctx.stroke(); }
+    for (const rr of [18, 12]) { ctx.beginPath(); ctx.arc(cx, cy - 3 * u, rr * u, Math.PI * 1.2, Math.PI * 1.8); ctx.strokeStyle = "#2a1733"; ctx.lineWidth = 3 * u; ctx.lineCap = "round"; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(cx, cy, 7 * u, 0, 7); ctx.fillStyle = RCOL[k]; ctx.fill(); ctx.lineWidth = 2.5 * u; ctx.strokeStyle = "#2a1733"; ctx.stroke();
   });
 }
 
@@ -735,8 +934,9 @@ const rName = k => k ? `Mesh node ${k}` : "Main router";
 function renderRouters() {
   const m0 = routers[0];
   $("routerList").innerHTML = routers.map((r, k) => {
-    let sub = "Drag on the map to move";
-    if (k && m0.map) { const v = m0.map[r.y * S + r.x] + tx; sub = v >= BACKHAUL ? `Link to main router ${dbm(v)} dBm · strong` : `Link to main router ${dbm(v)} dBm · too weak, move closer`; }
+    const where = floors.length > 1 ? `Level ${r.z + 1} · ` : "";
+    let sub = where + (r.z === lvl ? "Drag on the map to move" : "Tap, then tap the map to bring it to this level");
+    if (k && r.link != null) { const v = r.link + tx; const to = rName(r.from || 0).replace("Main", "main").replace("Mesh", "mesh"); sub = where + (v >= BACKHAUL ? `Link to ${to} ${dbm(v)} dBm · strong` : `Link to ${to} ${dbm(v)} dBm · too weak, ${r.z !== routers[r.from || 0].z ? "add a node in between or use Ethernet" : "move closer"}`); }
     const bad = sub.includes("too weak");
     return `<div class="rt" role="button" tabindex="0" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${RCOL[k]}"></i><span>${rName(k)}<small class="${bad ? "bad" : ""}">${sub}</small></span>${k ? `<button class="x" data-del="${k}" aria-label="Remove ${rName(k)}">×</button>` : "<span></span>"}</div>`;
   }).join("");
@@ -768,10 +968,13 @@ function renderRooms() {
 async function bestSpot(k) {           // optimise router k with the others fixed; weighted by starred rooms
   const w = weights(), others = new Float32Array(S * S).fill(-999);
   routers.forEach((r, j) => { if (j !== k && r.map) for (let i = 0; i < S * S; i++) others[i] = Math.max(others[i], r.map[i] + tx); });
-  const m0 = k ? routers[0].map : null;
-  const ok = (x, y) => main[y * S + x] && (!m0 || m0[y * S + x] + tx >= BACKHAUL);
-  const scoreMap = v => { let s = 0; for (let i = 0; i < S * S; i++) if (w[i] && Math.max(others[i], Math.min(DMAX, v(i)) + tx) >= goal) s += w[i]; return s; };
-  let best = [routers[k].x, routers[k].y], bestScore = routers[k].map ? scoreMap(i => routers[k].map[i]) : -1, tested = 0;
+  let m0 = null; for (let j = 0; j < k; j++) if (routers[j].map) { if (!m0) m0 = routers[j].map.slice(); else for (let i = 0; i < S * S; i++) m0[i] = Math.max(m0[i], routers[j].map[i]); }
+  let linkOk = !m0 || m0.some((v, i) => main[i] && v + tx >= BACKHAUL);   // no spot here reaches the main router: place for coverage and say so
+  bestSpot.weak = !linkOk;
+  const ok = (x, y) => main[y * S + x] && (!linkOk || !m0 || m0[y * S + x] + tx >= BACKHAUL);
+  const off = -30 * Math.log10((plan.pxm || 0.1) / 0.1);
+  const scoreMap = (v, o = off) => { let s = 0; for (let i = 0; i < S * S; i++) if (w[i] && Math.max(others[i], Math.min(DMAX, v(i) + o) + tx) >= goal) s += w[i]; return s; };
+  let best = [routers[k].x, routers[k].y], bestScore = routers[k].map && routers[k].z === lvl ? scoreMap(i => routers[k].map[i], 0) : -1, tested = 0;
   const btn = $("bBest");
   const grid = (x0, x1, y0, y1, st) => { const c = []; for (let y = y0; y <= y1; y += st) for (let x = x0; x <= x1; x += st) if (x >= 0 && y >= 0 && x < S && y < S && ok(x, y)) c.push([x, y]); return c; };
   async function run(cands, label) {
@@ -801,12 +1004,13 @@ async function place(k, verb) {
   let x, y;
   try { [x, y] = await bestSpot(k); }
   catch (e) { searching = false; $("bBest").disabled = false; renderRouters(); $("bestMsg").textContent = "Couldn't finish the search. Try again or drag the router yourself."; return; }
-  routers[k] = { x, y, map: null }; sel = k;
+  routers[k] = { x, y, z: lvl, raw: {}, map: null }; sel = k;
   await update();
   const after = coverage(ai), what = GOALS[goal].replace("Good for ", "").toLowerCase();
   $("bestMsg").textContent = after > before + 0.005
-    ? `${verb}: ${what} coverage is now ${Math.round(after * 100)}% of the flat, up from ${Math.round(before * 100)}%.`
-    : `That's already the best spot we found: ${Math.round(after * 100)}% of the flat is good for ${what}.`;
+    ? `${verb}: ${what} coverage is now ${Math.round(after * 100)}% of ${floors.length > 1 ? "this level" : "the home"}, up from ${Math.round(before * 100)}%.`
+    : `That's already the best spot we found: ${Math.round(after * 100)}% of ${floors.length > 1 ? "this level" : "the home"} is good for ${what}.`;
+  if (k && bestSpot.weak) $("bestMsg").textContent += ` No spot on this level gets a strong wireless link to the main router, so add a node on the level in between or connect this one by Ethernet cable.`;
   searching = false; $("bBest").disabled = false; renderRouters();
 }
 
@@ -819,22 +1023,29 @@ function paint([x, y]) {
     if (yy >= 0 && xx >= 0 && yy < S && xx < S && (xx - x) ** 2 + (yy - y) ** 2 <= r * r + .5) mat[yy * S + xx] = tool - 1;
   for (const rt of routers) mat[rt.y * S + rt.x] = 0;
 }
-function moveSel([x, y]) { const r = routers[sel]; if (r.x === x && r.y === y) return; r.x = x; r.y = y; r.map = null; update(); }
+function setEntrance([x, y]) {       // point the arrow from outside towards the middle of the flat
+  let cx = 0, cy = 0, n = 0; for (let i = 0; i < S * S; i++) if (main[i]) { cx += i % S; cy += (i / S) | 0; n++; }
+  const vx = cx / Math.max(n, 1) - x, vy = cy / Math.max(n, 1) - y;
+  plan.entrance = Math.abs(vx) > Math.abs(vy) ? [x, y, Math.sign(vx) || 1, 0] : [x, y, 0, Math.sign(vy) || 1];
+  draw();
+}
+function moveSel([x, y]) { const r = routers[sel]; if (r.x === x && r.y === y && r.z === lvl) return; r.x = x; r.y = y; r.z = lvl; r.raw = {}; r.map = null; if (!sel) for (const q of routers) q.link = null; update(); }
 cv.addEventListener("pointerdown", ev => {
   if (!ready || searching) return; cv.setPointerCapture(ev.pointerId); dragging = true;
   const c = cellAt(ev);
+  if (tool === 5) { setEntrance(c); return; }
   if (tool === 0) {
-    let pick = -1, pd = 64; routers.forEach((r, k) => { const d = (r.x - c[0]) ** 2 + (r.y - c[1]) ** 2; if (d < pd) { pd = d; pick = k; } });
+    let pick = -1, pd = 64; routers.forEach((r, k) => { if (r.z !== lvl) return; const d = (r.x - c[0]) ** 2 + (r.y - c[1]) ** 2; if (d < pd) { pd = d; pick = k; } });
     if (pick >= 0) sel = pick;
     moveSel(c); renderRouters();
   } else { undo.push(mat.slice()); if (undo.length > 30) undo.shift(); $("bUndo").disabled = false; artOn = false; paint(c); invalidate(); update(); }
 });
 cv.addEventListener("pointermove", ev => {
   const c = cellAt(ev);
-  if (dragging && !searching) { if (tool === 0) moveSel(c); else { paint(c); invalidate(); update(); } }
+  if (dragging && !searching) { if (tool === 5) setEntrance(c); else if (tool === 0) moveSel(c); else { paint(c); invalidate(); update(); } }
   showTip(ev, c);
 });
-const end = () => { if (dragging && tool > 0) { computeInside(); renderRooms(); draw(); } dragging = false; };
+const end = () => { if (dragging && tool > 0 && tool < 5) { computeInside(); renderRooms(); draw(); } dragging = false; };
 cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
 cv.addEventListener("pointerleave", () => { $("tip").hidden = true; });
 function showTip(ev, [x, y]) {
@@ -843,20 +1054,21 @@ function showTip(ev, [x, y]) {
   const roomName = rm ? ((roomMeta[rm] || {}).name || rooms.list[rm - 1].auto) + " · " : "";
   tip.textContent = mat[i] ? MATS[mat[i] + 1][0] + " wall" : `${roomName}${dbm(v)} dBm · ${b[1]}`;
   tip.hidden = false; tip.style.left = (ev.clientX - r.left) + "px"; tip.style.top = (ev.clientY - r.top) + "px";
-  if (!mat[i]) { $("fHere").textContent = dbm(v); $("fHereL").textContent = `dBm here · ${b[1]}`; $("fSpeed").textContent = fmtSpeed(v); }
+  if (!mat[i]) { $("fHere").textContent = dbm(v); $("fHereL").textContent = `dBm here · ${b[1]}`; { const sp = fmtSpeed(v).split(" "); $("fSpeed").innerHTML = sp.length > 1 ? `${sp[0]}<small>${sp[1]}</small>` : sp[0]; } }
 }
 
 // routers panel
 $("routerList").addEventListener("click", ev => {
   const del = ev.target.closest("[data-del]");
   if (del) { if (searching) return; routers.splice(+del.dataset.del, 1); sel = 0; update(); return; }
+  const it0 = ev.target.closest(".rt"); if (it0 && routers[+it0.dataset.k].z !== lvl) { sel = +it0.dataset.k; switchLevel(routers[sel].z); return; }
   const it = ev.target.closest(".rt"); if (it) { sel = +it.dataset.k; renderRouters(); draw(); }
 });
 $("routerList").addEventListener("keydown", ev => { const it = ev.target.closest(".rt"); if (it && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); sel = +it.dataset.k; renderRouters(); draw(); } });
 $("bBest").onclick = () => place(sel, "Moved");
 $("bMesh").onclick = async () => {
   if (routers.length >= MAXR || searching || !routers[0].map) return;
-  routers.push({ x: routers[0].x, y: routers[0].y, map: routers[0].map.slice() });
+  routers.push({ x: routers[0].x, y: routers[0].y, z: lvl, raw: {}, map: null });
   await place(routers.length - 1, `Added mesh node ${routers.length - 1}`);
 };
 // rooms panel
@@ -867,36 +1079,121 @@ $("rooms").addEventListener("focusout", () => setTimeout(renderRooms, 0));
 // setup
 function segPick(id, fn) { $(id).addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; for (const x of $(id).querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); fn(+b.dataset.v); }); }
 segPick("goalSeg", v => { goal = v; if (ai) { stats(); renderRooms(); } });
+segPick("slabSeg", v => { slab = v; for (const r of routers) r.link = null; remap(); });
 segPick("txSeg", v => { tx = v; if (routers[0].map) { ai = combined(); draw(); stats(); renderRouters(); renderRooms(); } });
 // plan
-function setPlan(m, a = null, rts = null) {
+function estimatePxm(m) {            // home scale from its doorways: a door is about 0.85 m wide
+  const g = [];
+  for (const T of [0, 1]) for (let y = 3; y < S - 3; y++) {
+    const at = (r, c) => (T ? m[c * S + r] : m[r * S + c]);
+    let x = 1;
+    while (x < S - 1) {
+      if (at(y, x) === 0 && at(y, x - 1) > 0) {
+        const a = x; while (x < S - 1 && at(y, x) === 0) x++;
+        const b = x - 1, L = b - a + 1; if (x >= S - 6 || a < 5 || L < 3 || L > 30) continue;
+        let ok = true; for (let k = 1; k <= 5 && ok; k++) if (!at(y, a - k) || !at(y, b + k)) ok = false;
+        if (!ok) continue;
+        const mid = (a + b) >> 1; let up = 0, dn = 0;
+        while (y - up - 1 >= 0 && at(y - up - 1, mid) === 0 && up < 8) up++;
+        while (y + dn + 1 < S && at(y + dn + 1, mid) === 0 && dn < 8) dn++;
+        if (up >= 3 && dn >= 3) g.push(L);
+      } else x++;
+    }
+  }
+  if (g.length < 3) return 0.1;
+  g.sort((p, q) => p - q);
+  return Math.min(0.32, Math.max(0.05, 0.81 / g[Math.floor(g.length * 0.35)]));
+}
+function extent() { let ax = S, bx = -1, ay = S, by = -1; for (let i = 0; i < S * S; i++) if (inside[i] || mat[i]) { const x = i % S, y = (i / S) | 0; if (x < ax) ax = x; if (x > bx) bx = x; if (y < ay) ay = y; if (y > by) by = y; } return Math.max(8, bx - ax + 1, by - ay + 1); }
+function showSize() { const w = extent() * plan.pxm; $("sz").value = Math.min(45, Math.max(4, Math.round(w * 2) / 2)); $("szV").textContent = `≈ ${w < 10 ? w.toFixed(1) : Math.round(w)} m`; }
+$("sz").oninput = e => { const w = +e.target.value; plan.pxm = w / extent(); $("szV").textContent = `≈ ${w < 10 ? w.toFixed(1) : Math.round(w)} m`; clearTimeout(window.__szT); window.__szT = setTimeout(() => { computeInside(); for (const r of routers) r.link = null; remap(); }, 120); };
+function decodePlan(b64s) {
+  const b64 = b64s.replace(/-/g, "+").replace(/_/g, "/"), bin = atob(b64 + "===".slice((b64.length + 3) % 4)), m = new Uint8Array(S * S); let i = 0;
+  for (let k = 0; k < bin.length && i < S * S; k++) { const c = bin.charCodeAt(k), v = c >> 6, n = c & 63; m.fill(Math.min(3, v), i, Math.min(S * S, i + n)); i += n; }
+  if (i !== S * S) throw new Error("bad plan");
+  return m;
+}
+const sampleFloors = k => { const s = SAMPLES[k]; return (s.floors || [s]).map(f => ({ m: decodePlan(f.plan), entrance: f.entrance, doors: f.doors, labels: f.labels, k, pxm: s.pxm || 0.1 })); };
+const sampleInfo = k => sampleFloors(k)[0];
+const snap = () => ({ mat, orig, art, artOn, plan, roomMeta, undo });
+function restore(f) { ({ mat, orig, art, artOn, plan, roomMeta, undo } = f); $("bUndo").disabled = !undo.length; }
+const floorOf = (m, info) => ({ mat: m, orig: m.slice(), art: null, artOn: false, plan: { entrance: null, doors: [], labels: [], k: null, pxm: 0.1, ...info, m: undefined }, roomMeta: {}, undo: [] });
+// keep: replace only the current level's plan and keep the routers (uploading one storey of a multi-storey home)
+function setPlan(m, a = null, rts = null, info = null, ink = null, keep = false) {
   art = a; artOn = !!a; mat = m; orig = m.slice(); undo = []; roomMeta = {}; $("bUndo").disabled = true;
-  computeInside(); findMain(true);
-  if (rts) { routers = rts.map(([x, y]) => ({ x, y, map: null })); sel = 0; }
+  plan = { entrance: null, doors: [], labels: [], k: null, ink, pxm: 0.1, ...(info || {}) };
+  if (!info || !info.pxm) plan.pxm = estimatePxm(m);
+  computeInside(); showSize(); ai = null; draw();     // show the new walls straight away, heat follows
+  if (keep) { invalidate(); for (const r of routers) r.link = null; }
+  else { floors = [null]; lvl = 0; findMain(true); }
+  if (!info) plan.entrance = detectEntrance();
+  if (rts) { routers = rts.map(([x, y, z]) => ({ x, y, z: z | 0, raw: {}, map: null })); sel = 0; }
+  renderLevels();
   $("bestMsg").textContent = "Drag a router on the map, or let Huelumi place it."; update();
 }
+function loadHome(fl, rts = null) {    // fl: [{m, ...plan info}] ground floor first
+  setPlan(fl[0].m, null, null, fl[0]);
+  floors = fl.map((f, i) => (i ? floorOf(f.m, f) : null));
+  if (rts) { routers = rts.filter(r => (r[2] | 0) < fl.length).map(([x, y, z]) => ({ x, y, z: z | 0, raw: {}, map: null })); if (!routers.length) findMain(true); sel = 0; }
+  renderLevels(); update();
+}
+function switchLevel(k) {
+  if (k === lvl || !floors[k] && k !== lvl) return;
+  floors[lvl] = snap(); lvl = k; restore(floors[k]); floors[k] = null;
+  computeInside(); showSize(); for (const r of routers) r.map = null; renderLevels(); update();
+}
+function renderLevels() {
+  const n = floors.length; MAXR = Math.min(5, 2 + n);
+  $("levels").innerHTML = n > 1 ? floors.map((_, k) => `<button data-l="${k}" aria-pressed="${k === lvl}">Level ${k + 1}</button>`).join("") : "";
+  $("levels").hidden = n < 2; $("slabBox").hidden = n < 2; $("bDelLvl").hidden = n < 2; $("bAddLvl").disabled = n >= MAXL;
+  $("bAddLvl").textContent = n > 1 ? "Add another level" : "Add a level";
+}
+$("levels").onclick = ev => { const b = ev.target.closest("[data-l]"); if (b && !searching) switchLevel(+b.dataset.l); };
+$("bAddLvl").onclick = () => {
+  if (floors.length >= MAXL || searching) return;
+  floors[lvl] = snap(); const cur = floors[lvl];
+  floors.push(floorOf(cur.mat.slice(), { pxm: cur.plan.pxm })); floors[lvl] = null;
+  const from = lvl + 1; switchLevel(floors.length - 1);
+  for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
+  $("upMsg").textContent = `Level ${floors.length} starts as a copy of Level ${from}. Upload this level's plan, or edit its walls.`;
+};
+$("bDelLvl").onclick = () => {
+  if (floors.length < 2 || searching) return;
+  const gone = lvl; floors.splice(gone, 1);
+  routers = routers.filter((r, k) => !k || r.z !== gone); routers.forEach(r => { if (r.z > gone) r.z--; if (r.z === gone) r.z = 0; r.raw = {}; r.map = null; r.link = null; });
+  lvl = Math.max(0, gone - 1); restore(floors[lvl]); floors[lvl] = null; sel = 0;
+  computeInside(); showSize(); renderLevels(); update();
+  $("upMsg").textContent = `Removed Level ${gone + 1}.`;
+};
 function loadSample(k) {
-  seed = SAMPLES[k]; setPlan(genPlan().m);
+  slab = SAMPLES[k].slab || 15; for (const b of $("slabSeg").querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === slab);
+  loadHome(sampleFloors(k));
   for (const c of document.querySelectorAll(".chip")) c.setAttribute("aria-pressed", +c.dataset.k === k);
 }
-$("samples").innerHTML = SAMPLES.map((_, k) => `<button class="chip" data-k="${k}" aria-pressed="${k === 0}">Sample ${k + 1}</button>`).join("");
+{ const groups = [...new Set(SAMPLES.map(s => s.group || "Homes"))], first = SAMPLES.findIndex(s => s.name === "4-room");
+  $("samples").innerHTML = groups.map(g => `<div class="grp"><p class="grp-h">${g}</p><div class="row">${SAMPLES.map((s, k) => ((s.group || "Homes") === g ? `<button class="chip" data-k="${k}" aria-pressed="${k === first}">${s.name}</button>` : "")).join("")}</div></div>`).join(""); }
 $("samples").onclick = ev => { const b = ev.target.closest(".chip"); if (b && !searching) loadSample(+b.dataset.k); };
-$("fUp").onchange = e => {
-  const file = e.target.files[0]; if (!file) return;
+$("fUp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) readPlanFile(f); };
+for (const el of [$("drop"), $("stage")]) {
+  el.addEventListener("dragover", ev => { ev.preventDefault(); el.classList.add("over"); });
+  el.addEventListener("dragleave", () => el.classList.remove("over"));
+  el.addEventListener("drop", ev => { ev.preventDefault(); el.classList.remove("over"); const f = ev.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) readPlanFile(f); else if (f) $("upMsg").textContent = "That file isn't an image. Try a PNG or JPG of your floor plan."; });
+}
+function readPlanFile(file) {
   const im = new Image(); $("upMsg").textContent = "Reading your floor plan…";
   im.onload = () => { setTimeout(() => {
     const r = imageToMaterial(im), m = r && r.mat, c = [0, 0, 0, 0]; if (m) for (const v of m) c[v]++;
     URL.revokeObjectURL(im.src);
     if (!m || c[1] + c[2] + c[3] < 50) { $("upMsg").textContent = "We couldn't find walls in that image. Try a plan with dark wall lines on a light background."; return; }
-    setPlan(m, r.art);
+    setPlan(m, r.art, null, null, r.ink, floors.length > 1);
     for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
-    $("upMsg").textContent = `Loaded ${file.name}. If a wall looks wrong, fix it in Edit walls.`;
+    $("upMsg").textContent = plan.entrance ? `Loaded ${file.name}. We've marked the entrance. If it or a wall looks wrong, fix it in Edit walls.` : `Loaded ${file.name}. We couldn't spot the entrance, so mark it in Edit walls › Entrance.`;
   }, 20); };
   im.onerror = () => { $("upMsg").textContent = "That file couldn't be opened as an image."; };
-  im.src = URL.createObjectURL(file); e.target.value = "";
-};
+  im.src = URL.createObjectURL(file);
+}
 // walls
-$("swatches").innerHTML = MATS.map((m, i) => `<button class="sw" data-i="${i}" aria-pressed="${i === 0}">${m[1] ? `<i style="background:${m[1]}"></i>` : `<i style="background:var(--rose);border-radius:50%"></i>`} ${m[0]}</button>`).join("");
+$("swatches").innerHTML = MATS.map((m, i) => `<button class="sw" data-i="${i}" aria-pressed="${i === 0}">${m[1] === "ENT" ? `<i style="background:var(--grad);border-radius:4px"></i>` : m[1] ? `<i style="background:${m[1]}"></i>` : `<i style="background:var(--rose);border-radius:50%"></i>`} ${m[0]}</button>`).join("");
 $("swatches").onclick = ev => { const b = ev.target.closest(".sw"); if (!b) return; tool = +b.dataset.i; for (const s of document.querySelectorAll(".sw")) s.setAttribute("aria-pressed", s === b); cv.classList.toggle("edit", tool > 0); };
 $("editBox").addEventListener("toggle", e => { if (!e.target.open) { tool = 0; cv.classList.remove("edit"); for (const s of document.querySelectorAll(".sw")) s.setAttribute("aria-pressed", s.dataset.i === "0"); } });
 $("brush").oninput = e => { brush = +e.target.value; };
@@ -906,28 +1203,36 @@ $("bReset").onclick = () => { undo.push(mat.slice()); $("bUndo").disabled = fals
 $("bClear").onclick = () => { undo.push(mat.slice()); $("bUndo").disabled = false; mat = new Uint8Array(S * S); artOn = false; wallsChanged(); };
 
 // ---------- save, share, download ----------
-function encodeSetup() {
+function rle(m) {
   const runs = []; let i = 0;
-  while (i < S * S) { const v = mat[i]; let n = 1; while (i + n < S * S && mat[i + n] === v && n < 63) n++; runs.push((v << 6) | n); i += n; }
+  while (i < S * S) { const v = m[i]; let n = 1; while (i + n < S * S && m[i + n] === v && n < 63) n++; runs.push((v << 6) | n); i += n; }
   let bin = ""; for (const b of runs) bin += String.fromCharCode(b);
-  const meta = { r: routers.map(r => [r.x, r.y]), g: goal, t: tx, m: roomMeta };
-  return "plan=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "&s=" + encodeURIComponent(JSON.stringify(meta));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function encodeSetup() {
+  const all = floors.map((f, k) => (k === lvl ? snap() : f));
+  const meta = { r: routers.map(r => [r.x, r.y, r.z]), g: goal, t: tx, m: all[0].roomMeta, e: all[0].plan.entrance, k: plan.k, p: all[0].plan.pxm, sl: slab,
+    f: all.slice(1).map(f => ({ e: f.plan.entrance, p: f.plan.pxm, m: f.roomMeta })) };
+  return all.map((f, k) => `${k ? "plan" + k : "plan"}=${rle(f.mat)}`).join("&") + "&s=" + encodeURIComponent(JSON.stringify(meta));
 }
 function decodeSetup(str) {
-  const p = new URLSearchParams(str), b64 = (p.get("plan") || "").replace(/-/g, "+").replace(/_/g, "/");
-  const bin = atob(b64 + "===".slice((b64.length + 3) % 4)), m = new Uint8Array(S * S); let i = 0;
-  for (let k = 0; k < bin.length && i < S * S; k++) { const c = bin.charCodeAt(k), v = c >> 6, n = c & 63; m.fill(Math.min(3, v), i, Math.min(S * S, i + n)); i += n; }
-  if (i !== S * S) throw new Error("bad plan");
-  return { m, meta: JSON.parse(p.get("s") || "{}") };
+  const p = new URLSearchParams(str), ms = [decodePlan(p.get("plan") || "")];
+  for (let k = 1; k < MAXL && p.get("plan" + k); k++) ms.push(decodePlan(p.get("plan" + k)));
+  return { m: ms[0], ms, meta: JSON.parse(p.get("s") || "{}") };
 }
 function applySetup(str) {
-  const { m, meta } = decodeSetup(str);
-  const rts = (meta.r || []).filter(r => Array.isArray(r) && r.length === 2).slice(0, MAXR).map(([x, y]) => [Math.min(S - 1, Math.max(0, x | 0)), Math.min(S - 1, Math.max(0, y | 0))]);
+  const { ms, meta } = decodeSetup(str);
+  const rts = (meta.r || []).filter(r => Array.isArray(r) && (r.length === 2 || r.length === 3)).slice(0, 5).map(([x, y, z]) => [Math.min(S - 1, Math.max(0, x | 0)), Math.min(S - 1, Math.max(0, y | 0)), Math.min(ms.length - 1, Math.max(0, z | 0))]);
+  slab = [15, 6].includes(meta.sl) ? meta.sl : 15; for (const b of $("slabSeg").querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === slab);
   goal = [-75, -67, -60].includes(meta.g) ? meta.g : -67; tx = [-3, 0, 3].includes(meta.t) ? meta.t : 0;
   for (const [id, v] of [["goalSeg", goal], ["txSeg", tx]]) for (const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === v);
-  setPlan(m, null, rts.length ? rts : null);
-  const rm = {}; if (meta.m && typeof meta.m === "object") for (const [k, v] of Object.entries(meta.m)) if (v && typeof v === "object") rm[+k] = { name: typeof v.name === "string" ? v.name.slice(0, 40) : undefined, star: !!v.star };
-  roomMeta = rm;
+  const pxm = v => (Number.isFinite(v) ? Math.min(0.32, Math.max(0.05, v)) : 0.1), ent = e => (Array.isArray(e) && e.length === 4 && e.every(Number.isFinite) ? e.map(Number) : null);
+  const rmOf = o => { const rm = {}; if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (v && typeof v === "object") rm[+k] = { name: typeof v.name === "string" ? v.name.slice(0, 40) : undefined, star: !!v.star }; return rm; };
+  const sf = Number.isInteger(meta.k) && SAMPLES[meta.k] ? (SAMPLES[meta.k].floors || [SAMPLES[meta.k]]) : null, extra = Array.isArray(meta.f) ? meta.f : [];
+  const fl = ms.map((m, i) => { const x = i ? extra[i - 1] || {} : meta, info = { m, entrance: ent(x.e), doors: [], labels: [], k: null, pxm: pxm(x.p) };
+    if (sf && sf[i] && sf.length === ms.length) Object.assign(info, { doors: sf[i].doors, labels: sf[i].labels, k: meta.k }); return info; });
+  loadHome(fl, rts.length ? rts : null);
+  roomMeta = rmOf(meta.m); floors.forEach((f, i) => { if (f) f.roomMeta = rmOf((extra[i - 1] || {}).m); });
   for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
 }
 const SKEY = "huelumi.saved";
@@ -952,19 +1257,19 @@ $("savedList").onclick = ev => {
 $("bShare").onclick = async () => {
   const url = location.origin + location.pathname + "#" + encodeSetup(), out = $("shareOut");
   out.value = url; out.hidden = false; out.select();
-  try { await navigator.clipboard.writeText(url); $("saveMsg").textContent = "Link copied. Anyone with it sees this exact flat and router setup."; }
+  try { await navigator.clipboard.writeText(url); $("saveMsg").textContent = "Link copied. Anyone with it sees this exact home and router setup."; }
   catch (e) { $("saveMsg").textContent = "Copy the link above to share this exact setup."; }
 };
 $("bPng").onclick = () => {
   const W = 1200, H = 1400, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
-  g.fillStyle = "#1a0f1f"; g.fillRect(0, 0, W, H);
-  g.fillStyle = "#fbf7fc"; g.font = "600 44px Inter, system-ui, sans-serif"; g.fillText("Huelumi Wi-Fi map", 60, 90);
-  g.fillStyle = "#c9bcd2"; g.font = "26px Inter, system-ui, sans-serif";
+  g.fillStyle = "#fdf6f3"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#2a1733"; g.font = "600 44px 'Plus Jakarta Sans', system-ui, sans-serif"; g.fillText("Huelumi Wi-Fi map", 60, 90);
+  g.fillStyle = "#6c5878"; g.font = "26px 'Plus Jakarta Sans', system-ui, sans-serif";
   g.fillText(`${$("fGood").textContent} ${GOALS[goal].toLowerCase()} · ${$("fDead").textContent} dead zones · ${routers.length} router${routers.length > 1 ? "s" : ""}`, 60, 136);
   g.drawImage(cv, 60, 170, 1080, 1080);
   const grad = g.createLinearGradient(160, 0, 1040, 0); for (let k = 0; k <= 10; k++) { const t = Math.round(k * 25.5); grad.addColorStop(k / 10, `rgb(${TURBO[t * 3]},${TURBO[t * 3 + 1]},${TURBO[t * 3 + 2]})`); }
   g.fillStyle = grad; g.fillRect(160, 1290, 880, 18);
-  g.fillStyle = "#c9bcd2"; g.font = "24px Inter, system-ui, sans-serif"; g.fillText("Weak", 60, 1308); g.fillText("Strong", 1060, 1308);
+  g.fillStyle = "#6c5878"; g.font = "24px 'Plus Jakarta Sans', system-ui, sans-serif"; g.fillText("Weak", 60, 1308); g.fillText("Strong", 1060, 1308);
   c.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "huelumi-wifi-map.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
 };
 if (inFrame) { $("bShare").hidden = true; $("bPng").hidden = true; }
@@ -975,9 +1280,10 @@ $("scale").innerHTML = BANDS.map((b, k) => `<div class="lvl" style="--c:${b[2]}"
 renderSaved();
 
 // ---------- start ----------
-seed = SAMPLES[0]; mat = genPlan().m; orig = mat.slice(); computeInside(); findMain(true); draw();
+{ const s0 = sampleInfo(Math.max(0, SAMPLES.findIndex(s => s.name === "4-room"))); plan = { ...s0, m: undefined }; mat = s0.m; orig = mat.slice(); computeInside(); findMain(true); renderLevels(); showSize(); draw(); }
 (async () => {
-  let shared = null; window.__encode = encodeSetup;
+  let shared = null; window.__encode = encodeSetup; window.__plan = () => plan;
+  window.__dbg = () => ({ pxm: plan.pxm, lvl, levels: floors.length, routers: routers.map(r => [r.x, r.y, r.z, !!r.map, r.map && r.map[r.y * S + r.x], r.link]), ai: ai && [Math.min(...ai), Math.max(...ai)], busy, pending, ins: inside.reduce((a, b) => a + b, 0) });
   if (location.hash.startsWith("#plan=")) shared = location.hash.slice(1);
   try {
     if (!window.tf) throw new Error("no tf");
@@ -986,6 +1292,8 @@ seed = SAMPLES[0]; mat = genPlan().m; orig = mat.slice(); computeInside(); findM
     if (shared) { try { applySetup(shared); $("upMsg").textContent = "Opened a shared setup."; } catch (e) { await update(); } } else await update();
     $("ov").hidden = true; $("pill").hidden = false;
     window.__selftest = async ref => { const v = await predictRaw(Uint8Array.from(ref.material), ref.router[0], ref.router[1]); let mx = 0; for (let i = 0; i < v.length; i++) mx = Math.max(mx, Math.abs(v[i] - ref.out[i])); return { maxAbs: mx * 60, backend: tf.getBackend() }; };
+    window.__plan = () => plan;
+    window.__estPxm = m => estimatePxm(Uint8Array.from(m));
     window.__readPlan = async url => { const im = new Image(); im.src = url; await im.decode(); const r = imageToMaterial(im); return r ? Array.from(r.mat) : null; };
 
   } catch (err) {
