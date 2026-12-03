@@ -26,7 +26,7 @@ print("web/index.html", len(s) // 1024, "KB")
 os.makedirs("site", exist_ok=True)
 i = s.index("<nav ")
 full = ('<!doctype html>\n<html lang="en">\n<head>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-        '<meta name="description" content="Huelumi shows the Wi-Fi signal in every room of any home, from HDB flats and condos to landed houses, and finds the best spot for your router.">\n'
+        '<meta name="description" content="Huelumi is a pre-renovation home network planner: place ceiling access points, mesh nodes, LAN points and smart devices on your floor plan, check the Wi-Fi in every room, and export a contractor handover sheet.">\n'
         + s[:i] + '</head>\n<body>\n' + s[i:] + '\n</body>\n</html>\n')
 open("site/index.html", "w").write(full)
 for f in ["manifest.json", "weights.txt"]:

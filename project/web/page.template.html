@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Huelumi</title>
+<title>Huelumi · Home network planner</title>
 <link rel="icon" href="__FAVICON__">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,8 +36,14 @@ h2{font:600 clamp(24px,3vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.025e
 h3{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
 .sub{color:var(--soft);margin:0 0 28px;max-width:62ch}
 .app{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}.app>.left,.app>.panel{display:contents}.app>*>*{min-width:0}
-.left>.stage{order:1}.left>.legend{order:2}.s-home{order:3}.s-route{order:4}.left>.card{order:5}.s-tune{order:6}.s-save{order:7}}   /* phones: your home right under the map */
+.below{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.bcol{display:grid;gap:24px;align-content:start}
+.sec.s-dev{--acc:#b9a2ff;--tint:#f4f0ff}
+.allsamples{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.allsamples summary{cursor:pointer;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--ink);padding:6px 0;list-style-position:inside}
+.allsamples[open] summary{margin-bottom:8px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:14px}.app>.left,.app>.panel,.app>.below,.below>.bcol{display:contents}.app>*>*{min-width:0}
+.left>.stage{order:1}.left>.legend{order:2}.s-home{order:3}.s-route{order:4}.left>.cov{order:5}.s-dev{order:6}.c-rooms{order:7}.s-tune{order:8}.s-save{order:9}}   /* phones: your home right under the map */
 .left{display:grid;gap:14px}
 .stage{position:relative;background:#fbf7f4;box-shadow:var(--shadow);border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1;user-select:none;-webkit-user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -110,6 +116,40 @@ h3{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
 .rt small.bad{color:#c43a5c}
 .rt .x{border:0;background:transparent;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:6px}
 .rt .x:hover{background:var(--panel2);color:var(--ink)}
+.kicker{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font:600 12px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.rt i.ap{background:#fff!important;border:4px solid var(--c);box-shadow:0 0 0 1.5px var(--ink)}
+.rt i.node{border-radius:5px}
+.hw{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.hw i{width:14px;height:14px;display:inline-block;border:2px solid var(--ink)}
+.ic-ap{border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 9px #ffb23e}
+.ic-node{border-radius:4px;background:#c6e84b}
+.hwkey{font-size:13px}
+.hwkey b{color:var(--ink);font-weight:600}
+.devs{display:grid;gap:6px;margin-bottom:8px}
+.devs:empty{display:none}
+.dev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:14px "Plus Jakarta Sans",sans-serif}
+.dev .tag{font:700 11px "Plus Jakarta Sans",sans-serif;color:#fff;background:var(--c);border-radius:6px;padding:3px 6px;min-width:34px;text-align:center}
+.dev small{display:block;color:var(--soft);font-size:13px}
+.dev small.bad{color:#c43a5c}
+.dev .x{border:0;background:transparent;color:var(--soft);font-size:20px;line-height:1;cursor:pointer;width:32px;height:32px;border-radius:6px}
+.dev .x:hover{background:var(--panel2);color:var(--ink)}
+.devadd{width:100%;text-align:left;appearance:auto}
+.pdfpick{display:flex;align-items:center;gap:10px;margin:10px 0 0;font:600 14px "Plus Jakarta Sans",sans-serif}
+.pdfpick[hidden]{display:none}.pdfpick select{appearance:auto;min-height:38px}
+.sheetbtn{width:100%;background:var(--grad);border:0;color:var(--ink)}
+.sheetbtn:hover{background:var(--grad);filter:brightness(1.04)}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#samples .quick .chip,.quick .chip{border-radius:12px;text-align:left;padding:10px 12px;min-height:56px;font:600 14px "Plus Jakarta Sans",sans-serif}
+.quick .chip small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.quick .chip[aria-pressed=true] small{color:#e8d9ee}
+dialog.sheet{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}
+dialog.sheet::backdrop{background:rgba(42,23,51,.45)}
+.sheet-h{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+.sheet-h h3{margin:0 auto 0 0;font:600 17px "Plus Jakarta Sans",sans-serif}
+.sheet-b{padding:16px;display:grid;gap:16px;background:var(--panel2)}
+.sheet-b img{width:100%;height:auto;border-radius:6px;box-shadow:var(--shadow);background:#fff}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{width:100%;display:block;break-after:page}@page{size:A4;margin:0}}
 .sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 10px;font:14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:44px}
 .sw i{width:16px;height:16px;border-radius:3px;border:1px solid rgba(42,23,51,.25)}
 .sw[aria-pressed=true]{border-color:#ff8fa3;background:#fff3f5}
@@ -184,8 +224,9 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
 </div></nav>
 
 <section class="band hero" id="top"><div class="wrap" id="try">
-  <h1>Plan your home Wi-Fi <em>before you drill</em> a single hole.</h1>
-  <p class="lede">Load any floor plan, from an HDB flat, condo or penthouse to a terrace, bungalow or shophouse, and see the signal in every room instantly. Find the best router spot, plan mesh nodes around concrete walls and stairwells, and check every room before you move in.</p>
+  <p class="kicker">Pre-renovation and smart home network planner</p>
+  <h1>Plan your LAN points and access points <em>before the hacking starts</em>.</h1>
+  <p class="lede">Test your network layout on your own floor plan, then hand your contractor the sheet.</p>
 
   <div class="app">
     <div class="left">
@@ -197,39 +238,8 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
         <div class="overlay" id="ov"><div><h3 id="ovT">Getting Huelumi ready…</h3><p id="ovP">Loading</p><div class="bar"><i id="ovBar"></i></div></div></div>
       </div>
       <div class="legend"><span>Weak</span><div class="ramp" id="ramp"></div><span>Strong</span></div>
-
-      <div class="card">
-        <div class="card-head"><h3>Room by room</h3><span>Star the rooms that matter most</span></div>
-        <div class="rooms" id="rooms"></div>
-        <p class="muted" id="roomTip"></p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="card sec s-home">
-        <div class="sec-h"><i>1</i><h3>Your home</h3></div>
-        <label class="drop" id="drop">
-          <svg viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="40" height="40" rx="12" fill="#ffe3e9"/><path d="M22 29V14m-6 6 6-6 6 6" stroke="#e8557a" stroke-width="3"/><path d="M13 31h18" stroke="#2a1733" stroke-width="3"/></svg>
-          <span><b>Upload your floor plan</b><span>Drop an image here or tap to choose. A photo, screenshot or brochure page works.</span></span>
-          <input type="file" id="fUp" accept="image/*" aria-label="Upload your floor plan">
-        </label>
-        <p class="muted" id="upMsg">Any home type and any number of levels. Clear plans with dark walls read best.</p>
-        <p class="sub-h">Or try a sample home</p>
-        <div id="samples" role="group" aria-label="Sample floor plans"></div>
-        <p class="sub-h">Levels and size</p>
-        <div class="row" id="lvlRow"><button class="btn" id="bAddLvl">Add a level</button><button class="btn" id="bDelLvl" hidden>Remove this level</button></div>
-        <div class="sz"><div class="sz-h"><span>Home width</span><b id="szV">–</b></div><input type="range" id="sz" min="4" max="45" step="0.5" aria-label="Home width in metres"><p class="muted" style="margin:4px 0 0">We size the plan from its doors. Slide to match the real width if it looks off.</p></div>
-      </div>
-
-      <div class="card sec s-route">
-        <div class="sec-h"><i>2</i><h3>Place your routers</h3><small id="rtCount">1 of 3</small></div>
-        <div class="routers" id="routerList"></div>
-        <div class="row">
-          <button class="btn primary grow" id="bBest">Find the best spot</button>
-          <button class="btn grow" id="bMesh">Add mesh node</button>
-        </div>
-        <p class="muted" id="bestMsg">Drag a router on the map, or let Huelumi place it.</p>
-        <p class="sub-h">Coverage</p>
+      <div class="card cov">
+        <div class="card-head"><h3>Coverage</h3><span>Hover the map for the signal at any spot</span></div>
         <div class="figs">
           <div class="fig"><b id="fGood">–</b><span id="fGoodL">Good for video calls</span></div>
           <div class="fig"><b id="fDead">–</b><span>Dead zones</span></div>
@@ -240,8 +250,78 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
         <div class="qkey" id="qkey"></div>
       </div>
 
+    </div>
+
+    <div class="panel">
+      <div class="card sec s-home">
+        <div class="sec-h"><i>1</i><h3>Your home</h3></div>
+        <label class="drop" id="drop">
+          <svg viewBox="0 0 44 44" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="40" height="40" rx="12" fill="#ffe3e9"/><path d="M22 29V14m-6 6 6-6 6 6" stroke="#e8557a" stroke-width="3"/><path d="M13 31h18" stroke="#2a1733" stroke-width="3"/></svg>
+          <span><b>Upload your floor plan</b><span>Drop a file here or tap to choose. A screenshot, photo, image or PDF brochure works.</span></span>
+          <input type="file" id="fUp" accept="image/*,application/pdf,.pdf,.heic" aria-label="Upload your floor plan">
+        </label>
+        <label class="pdfpick" id="pdfPick" hidden>PDF page <select class="btn" id="pdfPage" aria-label="PDF page with the floor plan"></select></label>
+        <p class="muted" id="upMsg">Any home type and any number of levels. Clear plans with dark walls read best.</p>
+        <p class="sub-h">Or start from a template</p>
+        <div class="quick" id="quick"></div>
+        <details class="allsamples"><summary>More homes: HDB, condo and landed</summary>
+        <div id="samples" role="group" aria-label="Sample floor plans"></div></details>
+        <p class="sub-h">Levels and size</p>
+        <div class="row" id="lvlRow"><button class="btn" id="bAddLvl">Add a level</button><button class="btn" id="bDelLvl" hidden>Remove this level</button></div>
+        <div class="sz"><div class="sz-h"><span>Home width</span><b id="szV">–</b></div><input type="range" id="sz" min="4" max="45" step="0.5" aria-label="Home width in metres"><p class="muted" style="margin:4px 0 0">We size the plan from its doors. Slide to match the real width if it looks off.</p></div>
+      </div>
+
+      <div class="card sec s-route">
+        <div class="sec-h"><i>2</i><h3>Place your hardware</h3><small id="rtCount">1 of 3</small></div>
+        <div class="routers" id="routerList"></div>
+        <div class="row">
+          <button class="btn primary grow" id="bBest">Find the best spot</button>
+        </div>
+        <div class="row">
+          <button class="btn grow hw" id="bAP"><i class="ic-ap"></i>Add ceiling AP</button>
+          <button class="btn grow hw" id="bMesh"><i class="ic-node"></i>Add mesh node</button>
+        </div>
+        <p class="muted" id="bestMsg">Drag the main router to your fibre point, or let Huelumi place it.</p>
+        <p class="muted hwkey"><b>Ceiling AP</b> wired by Cat6 with PoE, widest coverage. <b>Mesh node</b> plugs into a socket and links back by Wi-Fi.</p>
+      </div>
+
+    </div>
+
+    <div class="below">
+      <div class="bcol">
+      <div class="card c-rooms">
+        <div class="card-head"><h3>Room by room</h3><span>Star the rooms that matter most</span></div>
+        <div class="rooms" id="rooms"></div>
+        <p class="muted" id="roomTip"></p>
+      </div>
+      <div class="card sec s-save">
+        <div class="sec-h"><i>5</i><h3>Hand over and share</h3></div>
+        <button class="btn primary sheetbtn" id="bSheet">Contractor handover sheet</button>
+        <p class="muted" style="margin:6px 0 12px">Floor plan with every data point, AP and device pinned in metres, cable runs, and a bill of materials for your ID or electrician.</p>
+        <div class="row">
+          <button class="btn" id="bSave">Save this setup</button>
+          <button class="btn" id="bShare">Copy share link</button>
+          <button class="btn" id="bPng">Download image</button>
+        </div>
+        <input class="share-out" id="shareOut" readonly hidden aria-label="Share link">
+        <p class="muted" id="saveMsg">Setups are saved in this browser only.</p>
+        <div class="saved" id="savedList"></div>
+      </div>
+      </div>
+      <div class="bcol">
+      <div class="card sec s-dev">
+        <div class="sec-h"><i>3</i><h3>Smart devices and data points</h3></div>
+        <div class="devs" id="devList"></div>
+        <select class="btn devadd" id="devAdd" aria-label="Add a device or data point">
+          <option value="">+ Add a device or data point</option>
+          <option value="bell">Video doorbell</option><option value="cam">Outdoor camera</option><option value="lock">Smart lock</option>
+          <option value="tv">Smart TV</option><option value="hub">Smart speaker or hub</option><option value="lan">LAN data point (wired)</option>
+        </select>
+        <p class="muted">Drag each pin to where the device will go. It turns green when the Wi-Fi there is strong enough for it.</p>
+      </div>
+
       <div class="card sec s-tune">
-        <div class="sec-h"><i>3</i><h3>Fine-tune</h3></div>
+        <div class="sec-h"><i>4</i><h3>Fine-tune</h3></div>
         <p class="lbl">What do you need Wi-Fi for?</p>
         <div class="seg" id="goalSeg" role="group" aria-label="Wi-Fi needs">
           <button data-v="-75">Browsing</button><button data-v="-67" aria-pressed="true">Video calls</button><button data-v="-60">4K & gaming</button>
@@ -258,7 +338,7 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
           <p class="muted" style="margin:6px 0 0">Signal to another level travels up through the floor slab and the storey height, about 3.2 m each.</p>
         </div>
         <details class="more" id="editBox" style="margin-top:16px">
-          <summary>Edit walls</summary>
+          <summary>Edit walls and mark structural walls</summary>
           <div class="row" id="swatches" style="margin-top:12px"></div>
           <div class="row" style="margin-top:10px">
             <label for="brush" style="font-size:14px;color:var(--soft);white-space:nowrap">Brush size</label>
@@ -269,20 +349,10 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
             <button class="btn" id="bReset">Restore plan</button>
             <button class="btn" id="bClear">Start from empty</button>
           </div>
-          <p class="muted">Add a wall you plan to build or remove one you plan to hack, and watch the coverage change.</p>
+          <p class="muted">Trace reinforced-concrete walls, like the household shelter and load-bearing walls, with <b>Structural RC / shelter</b>. Each one cuts about 18 dB, six times a partition wall, and the handover sheet flags them as no-drill walls. Add a wall you plan to build or remove one you plan to hack to see the change.</p>
         </details>
       </div>
 
-      <div class="card sec s-save">
-        <div class="sec-h"><i>4</i><h3>Save and share</h3></div>
-        <div class="row">
-          <button class="btn" id="bSave">Save this setup</button>
-          <button class="btn" id="bShare">Copy share link</button>
-          <button class="btn" id="bPng">Download image</button>
-        </div>
-        <input class="share-out" id="shareOut" readonly hidden aria-label="Share link">
-        <p class="muted" id="saveMsg">Setups are saved in this browser only.</p>
-        <div class="saved" id="savedList"></div>
       </div>
     </div>
   </div>
@@ -290,24 +360,24 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
 
 <section class="band" id="why"><div class="wrap">
   <h2>Why Huelumi</h2>
-  <p class="sub">Generic Wi-Fi advice assumes one kind of wall. Real homes mix reinforced concrete, brick, drywall and glass, and a three-storey terrace or a 20 m bungalow loses signal to distance as much as to walls.</p>
+  <p class="sub">Once the walls are plastered and the false ceiling is up, moving a data point means hacking again. Generic Wi-Fi advice assumes one kind of wall, but Singapore homes mix reinforced concrete, brick, drywall and glass. Huelumi lets you test the layout first.</p>
   <div class="features">
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#2a1733" stroke-linejoin="round"/><path d="M8 20h10M24 20h8M20 8v8M20 24v8" stroke="#2a1733"/><rect x="24" y="24" width="8" height="8" fill="#2a1733" stroke="none"/></svg><h3>Built for every kind of home</h3><p>Every Singapore home: HDB from Community Care Apartments and 2-room Flexis to 3Gen, Executive, jumbo flats and maisonettes; shoeboxes, condos, ECs, dual-keys, lofts and penthouses; terraces, cluster houses, semi-Ds, bungalows, GCBs, black-and-whites and shophouses. Drywall, brick, glass and concrete each weaken the signal differently, and Huelumi sizes each home so bigger ones lose signal over distance.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="28" r="5" stroke="#ff8fa3"/><circle cx="29" cy="12" r="5" stroke="#ffb23e"/><path d="M15 25l10-10" stroke="#8db82a" stroke-dasharray="3 4"/></svg><h3>Mesh planning</h3><p>Add mesh nodes and Huelumi places each one where it fills the most gaps while still holding a strong link back to your main router.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 10h24M8 20h24M8 30h24" stroke="#8db82a"/><circle cx="8" cy="10" r="1" stroke="#8db82a"/></svg><h3>Room-by-room report</h3><p>Every room gets a grade and an expected speed. Star your home office or bedroom and placement favours those rooms.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M22 4 10 22h10l-2 14 12-18H20z" stroke="#ffb23e" stroke-linejoin="round"/></svg><h3>Instant, as you drag</h3><p>The map redraws in milliseconds while you move a router, so you can try a dozen spots in seconds.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l8 8v24H10z" stroke="#ff8fa3"/><path d="M24 4v8h8M16 22h10M16 28h10" stroke="#ff8fa3"/></svg><h3>Your plan, not a template</h3><p>Upload the floor plan from your BTO brochure or resale listing. Huelumi reads the walls and ignores the furniture.</p></div>
-    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3" stroke="#2a1733"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" stroke="#2a1733"/></svg><h3>Private, and easy to share</h3><p>Everything runs in your browser, with no account. Share a link with your family or contractor when you want a second opinion.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="11" stroke="#ff8fa3"/><circle cx="20" cy="20" r="3" fill="#ff8fa3" stroke="none"/><path d="M6 6h28" stroke="#2a1733"/></svg><h3>Hardware, not just a router</h3><p>Place ceiling access points wired by Cat6, plug-in mesh nodes and the main router at your fibre point. Each has its own coverage, and Huelumi checks every wireless link back to the router.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#2a1733" stroke-linejoin="round"/><rect x="22" y="22" width="10" height="10" fill="#2a1733" stroke="none"/><path d="M8 20h10" stroke="#2a1733"/></svg><h3>Structural and shelter walls</h3><p>Trace reinforced-concrete and household shelter walls separately from partitions. Wi-Fi drops hard behind them, and they are walls you can't hack or drill, so cables have to go around.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="6" width="14" height="28" rx="4" stroke="#8db82a"/><circle cx="20" cy="15" r="3" stroke="#8db82a"/><path d="M17 26h6" stroke="#8db82a"/></svg><h3>Smart-device check</h3><p>Pin the video doorbell, outdoor camera, smart lock and TV where they will go. Each pin turns green or red, so you know before mounting whether the signal there is enough.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l8 8v24H10z" stroke="#ffb23e"/><path d="M24 4v8h8M15 20h12M15 26h12" stroke="#ffb23e"/></svg><h3>Contractor handover sheet</h3><p>One tap gives a PDF with your plan, every data point and AP in metres, the cable runs, and a shopping list: how many APs, Cat6 drops and metres of cable.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round"><path d="M8 32V8h24v24z" stroke="#2a1733" stroke-linejoin="round"/><path d="M8 20h10M24 20h8M20 8v8M20 24v8" stroke="#2a1733"/></svg><h3>Your plan, any home</h3><p>Upload the plan from your BTO brochure, resale listing or ID drawings, or start from a template. HDB flats, condos, penthouses and landed homes with several storeys all work.</p></div>
+    <div class="feat"><svg viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="18" width="22" height="16" rx="3" stroke="#2a1733"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" stroke="#2a1733"/></svg><h3>Private, and easy to share</h3><p>Everything runs in your browser, with no account. Send a link to your family, ID or contractor so they see the exact same plan.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="sub">Three steps, about a minute.</p>
+  <p class="sub">Three steps, a few minutes, before your renovation starts.</p>
   <div class="steps">
-    <div class="step"><h3>Load your floor plan</h3><p>Pick a sample home or upload an image of your own plan. Huelumi reads the walls, how thick they are, where the rooms are, how big the home is and where your front door is.</p></div>
-    <div class="step"><h3>Place your router</h3><p>Drag it to where your fibre point is, or let Huelumi find the spot that covers your starred rooms best.</p></div>
-    <div class="step"><h3>Fix the weak rooms</h3><p>Check the room report. If a room is still weak, add a mesh node and Huelumi will place it for you.</p></div>
+    <div class="step"><h3>Load your floor plan</h3><p>Pick a template or upload your own plan. Huelumi reads the walls, the rooms, the size of the home and the front door. Mark any structural or shelter walls it missed.</p></div>
+    <div class="step"><h3>Place your hardware</h3><p>Put the router at your fibre point, then add ceiling APs or mesh nodes until every room is green. Pin your doorbell, cameras and LAN points to check them too.</p></div>
+    <div class="step"><h3>Hand it over</h3><p>Download the handover sheet and send it to your ID or electrician. It shows where each Cat6 point goes and what to buy.</p></div>
   </div>
 </div></section>
 
@@ -322,7 +392,10 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
 <section class="band" id="faq"><div class="wrap">
   <h2>Questions</h2>
   <div class="faq">
-    <details open><summary>Why is the signal so weak behind the bomb shelter?</summary><p>The household shelter has thick reinforced-concrete walls and a steel door. A single concrete wall can cut Wi-Fi strength by 90% or more, so rooms behind it often need their own mesh node.</p></details>
+    <details open><summary>Ceiling AP or mesh node: which should I plan for?</summary><p>If you are renovating, ceiling access points are usually the better choice. Each one gets a Cat6 cable that carries both data and power (PoE), so the link back to the router never weakens and there is no box on a shelf. Mesh nodes need no cabling, which suits homes you are not renovating, but each must sit where it still gets a strong signal from the router.</p></details>
+    <details><summary>What goes on the handover sheet?</summary><p>One page per level with your plan, a metre ruler, and every router, AP, mesh node, data point and smart device pinned with its X and Y position in metres. Cable runs are drawn from the main router, and each Cat6 drop has an estimated length. A last page lists what to buy, the coverage on each level and notes for the contractor.</p></details>
+    <details><summary>Can my contractor run cables through the shelter wall?</summary><p>No. HDB does not allow hacking or drilling the household shelter, and structural walls can't be hacked either. Mark these walls with Structural RC / shelter in Edit walls, and the handover sheet tells your contractor to route cables through the false ceiling or trunking instead.</p></details>
+    <details><summary>Why is the signal so weak behind the bomb shelter?</summary><p>The household shelter has thick reinforced-concrete walls and a steel door. A single concrete wall can cut Wi-Fi strength by 90% or more, so rooms behind it often need their own mesh node.</p></details>
     <details><summary>Where should a mesh node go?</summary><p>Between the main router and the weak rooms, not inside them. The node needs a good signal from the main router to pass on. Huelumi shows that link as a line on the map and warns you when it is too weak.</p></details>
     <details><summary>How does Huelumi find my front door?</summary><p>It looks for a door-sized opening in the outer wall that leads into the living area. If the arrow points to the wrong spot or none appears, open Edit walls, pick Entrance and tap where your door is.</p></details>
     <details><summary>Can I use my own floor plan?</summary><p>Yes. Upload a picture or screenshot of your plan. Black-and-white drawings, coloured or wood-textured floors, grey walls and white-on-blue blueprints all work. Walls are read from the drawing, and furniture, labels and door swings are ignored. If something is read wrongly, open Edit walls to fix it.</p></details>
@@ -335,7 +408,7 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
 </div></section>
 
 <section class="band"><div class="wrap cta">
-  <h2>Find your home's best router spot.</h2>
+  <h2>Get your network right before the walls close up.</h2>
   <a class="btn primary" href="#try">Open the planner</a>
 </div></section>
 
@@ -344,6 +417,12 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
   <span>© 2026 Huelumi</span>
 </div></footer>
 
+<dialog class="sheet" id="sheetDlg" aria-label="Contractor handover sheet">
+  <div class="sheet-h"><h3>Contractor handover sheet</h3><button class="btn primary" id="bPdf">Download PDF</button><button class="btn" id="bSheetPng">Download image</button><button class="btn" id="bPrint">Print</button><button class="btn" id="bSheetX" aria-label="Close">Close</button></div>
+  <p class="muted" id="sheetMsg" style="margin:0;padding:8px 16px 0;background:var(--panel2)"></p>
+  <div class="sheet-b" id="sheetPages"></div>
+</dialog>
+<div id="printArea"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.22.0/tf.min.js"></script>
 <script>
 {
@@ -352,14 +431,24 @@ const LOSS = [0, 3, 6, 18];
 const hexLut = h => { const a = new Uint8Array(h.length / 2); for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; };
 const TURBO = hexLut("__TURBO__");
 const WALLC = [null, [180, 156, 200], [108, 88, 120], [42, 23, 51]];
-const MATS = [["Router", null], ["Eraser", "#ffffff"], ["Drywall / door", "rgb(180,156,200)"], ["Brick / glass", "rgb(108,88,120)"], ["Concrete", "rgb(42,23,51)"], ["Entrance", "ENT"]];
+const MATS = [["Move hardware", null], ["Eraser", "#ffffff"], ["Partition / door", "rgb(180,156,200)"], ["Brick / glass", "rgb(108,88,120)"], ["Structural RC / shelter", "rgb(42,23,51)"], ["Entrance", "ENT"]];
 const BANDS = [[-50, "Excellent", "#ff5a36", "4K streaming and big downloads"], [-60, "Very good", "#ffb23e", "Smooth streaming and gaming"], [-67, "Good", "#c6e84b", "Reliable video calls"], [-75, "Fair", "#3fd0c9", "Browsing and messaging, video may stutter"], [-85, "Weak", "#3d6fe0", "Slow and drops out"], [-999, "Dead zone", "#8a5cc0", "No usable connection"]];
 const lutHex = v => { const t = Math.min(255, Math.max(0, Math.round((v - DMIN) / (DMAX - DMIN) * 255))); return "#" + [0, 1, 2].map(j => TURBO[t * 3 + j].toString(16).padStart(2, "0")).join(""); };
 [-42, -55, -63.5, -71, -80, -88].forEach((v, k) => { BANDS[k][2] = lutHex(v); });
 const SPEED = [[-50, 350], [-55, 290], [-60, 230], [-65, 160], [-67, 140], [-70, 100], [-75, 55], [-80, 20], [-85, 5], [-90, 0]];
 const GOALS = { "-75": "Good for browsing", "-67": "Good for video calls", "-60": "Good for 4K & gaming" };
-const RCOL = ["#ff8fa3", "#ffb23e", "#c6e84b", "#7fd8be", "#b9a2ff"], BACKHAUL = -70, STOREY = 3.2, MAXL = 4;
+const RCOL = ["#ff8fa3", "#ffb23e", "#c6e84b", "#7fd8be", "#b9a2ff", "#ff9f6b"], BACKHAUL = -70, STOREY = 3.2, MAXL = 4;
 let MAXR = 3;
+// hardware: the main router sits at the fibre point; ceiling APs are wired by Cat6 (PoE) and mounted high; mesh nodes plug in and relay by Wi-Fi
+const HW = { router: { name: "Main router", tag: "R", gain: 0 }, ap: { name: "Ceiling AP", tag: "AP", gain: 3 }, node: { name: "Mesh node", tag: "M", gain: -2 } };
+const HWT = ["router", "ap", "node"];
+const G = r => HW[r.t || "router"].gain;
+const mkR = (x, y, z, t = "router") => ({ x, y, z, t, raw: {}, map: null });
+// smart devices and data points: the signal each needs at its pin (null = wired)
+const DEV = { bell: { name: "Video doorbell", tag: "BELL", need: -67, mount: "Outside main door, about 1.4 m high" }, cam: { name: "Outdoor camera", tag: "CAM", need: -67, mount: "Outdoor wall, about 2.4 m high" },
+  lock: { name: "Smart lock", tag: "LOCK", need: -75, mount: "Main door" }, tv: { name: "Smart TV", tag: "TV", need: -60, mount: "TV wall; a data point here is better" },
+  hub: { name: "Smart speaker or hub", tag: "HUB", need: -75, mount: "Shelf or wall, central" }, lan: { name: "LAN data point", tag: "LAN", need: null, mount: "Wall socket, about 0.3 m high" } };
+const DEVT = Object.keys(DEV);
 const SAMPLES = __SAMPLES__;
 const $ = id => document.getElementById(id);
 const dbm = v => String(Math.round(v)).replace("-", "−");
@@ -374,8 +463,9 @@ __CORE__
 // ---------- state ----------
 const cv = $("cv"), ctx = cv.getContext("2d"), img = ctx.createImageData(S, S), off = document.createElement("canvas");
 off.width = off.height = S; const octx = off.getContext("2d");
-let art = null, artOn = false, mat, inside, main, orig, ai = null, tool = 0, brush = 3, undo = [];
-let routers = [{ x: 64, y: 64, z: 0, raw: {}, map: null }], sel = 0, goal = -67, tx = 0;
+let art = null, artOn = false, mat, inside, insideStrict, main, orig, ai = null, tool = 0, brush = 3, undo = [];
+let devices = [], dragDev = -1;      // {t, x, y, z}
+let routers = [mkR(64, 64, 0)], sel = 0, goal = -67, tx = 0;
 let floors = [null], lvl = 0, slab = 15;      // other levels' plans; the current level lives in the globals below
 let rooms = { lab: new Int16Array(S * S), list: [] }, roomMeta = {};   // roomMeta[index] = {name, star}
 let busy = false, pending = false, ready = false, noNet = false, searching = false;
@@ -403,6 +493,21 @@ function computeInside() {           // inside the flat = air not reachable from
       if (edge && cells.length < n * 0.3) for (const j of cells) inside[j] = 0;
     }
   }
+  insideStrict = inside.slice();
+  // footprint: brochure plans often draw glass, railings and windows as fine lines the reader drops, so rooms leak to the outside.
+  // Close outer-wall gaps up to ~4 m (walls grown by RB, flood from the edge, shrink back by RB) and count enclosed air as inside.
+  if (!window.__noFoot) { const RB = cs(20, 8, 40), grown = new Uint8Array(S * S);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (mat[y * S + x]) { const y0 = Math.max(0, y - RB), y1 = Math.min(S - 1, y + RB), x0 = Math.max(0, x - RB), x1 = Math.min(S - 1, x + RB);
+      for (let yy = y0; yy <= y1; yy++) grown.fill(1, yy * S + x0, yy * S + x1 + 1); }
+    const far = new Int16Array(S * S).fill(-1), fq = [];
+    for (let i = 0; i < S; i++) for (const j of [i, (S - 1) * S + i, i * S, i * S + S - 1]) if (far[j] < 0) { far[j] = 0; fq.push(j); }   // beyond the image is outside
+    for (let h = 0; h < fq.length; h++) { const j = fq[h], y = (j / S) | 0, x = j % S; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (!grown[k] && far[k] < 0) { far[k] = 0; fq.push(k); } } }
+    if (fq.length) {                     // shrink back: anything within RB (chessboard) of the true outside stays outside
+      for (let h = 0; h < fq.length; h++) { const j = fq[h], y = (j / S) | 0, x = j % S; if (far[j] >= RB) continue;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S) continue; const k = yy * S + xx; if (far[k] < 0) { far[k] = far[j] + 1; fq.push(k); } } }
+      let extra = 0; for (let i = 0; i < S * S; i++) if (!mat[i] && far[i] < 0 && !inside[i]) extra++;
+      if (extra) for (let i = 0; i < S * S; i++) if (!mat[i] && far[i] < 0 && !inside[i]) { inside[i] = 1; }
+    } }
   findMain(false);
   computeRooms();
 }
@@ -420,7 +525,7 @@ function findMain(move) {             // largest open area = main living space (
   cx /= Math.max(n, 1); cy /= Math.max(n, 1);
   let best = [64, 64], bd = 1e9;
   for (let i = 0; i < S * S; i++) if (main[i]) { const d = (i % S - cx) ** 2 + (((i / S) | 0) - cy) ** 2; if (d < bd) { bd = d; best = [i % S, (i / S) | 0]; } }
-  routers = [{ x: best[0], y: best[1], z: lvl, raw: {}, map: null }]; sel = 0;
+  routers = [mkR(best[0], best[1], lvl)]; sel = 0;
 }
 const lp = n => (/^(Living|Studio)/.test(n) ? 0 : n === "Corridor" ? 2 : 1);   // when one open space holds several labels, the living area wins
 function computeRooms() {             // rooms = open areas separated by walls once door gaps are closed
@@ -468,7 +573,8 @@ function computeRooms() {             // rooms = open areas separated by walls o
   rooms = { lab, list };
 }
 
-function detectEntrance() {          // openings in the outer wall that lead straight into the flat; the door-sized one wins
+function detectEntrance() {
+  const inside = insideStrict || window.inside;          // openings in the outer wall that lead straight into the flat; the door-sized one wins
   const out = new Uint8Array(S * S), q = [];
   for (let i = 0; i < S; i++) for (const j of [i, (S - 1) * S + i, i * S, i * S + S - 1]) if (!mat[j] && !out[j]) { out[j] = 1; q.push(j); }
   for (let h = 0; h < q.length; h++) { const j = q[h], y = (j / S) | 0, x = j % S;
@@ -535,7 +641,7 @@ function realMap(r, k) {
 const realAt = (r, k, x, y) => realMap(r, k)[y * S + x];
 function combined() {
   const out = new Float32Array(S * S).fill(DMIN), off = tx;
-  for (const r of routers) if (r.map) for (let i = 0; i < S * S; i++) { const v = r.map[i] + off; if (v > out[i]) out[i] = v; }
+  for (const r of routers) if (r.map) { const o = off + G(r); for (let i = 0; i < S * S; i++) { const v = r.map[i] + o; if (v > out[i]) out[i] = v; } }
   for (let i = 0; i < S * S; i++) out[i] = Math.min(DMAX, Math.max(DMIN, out[i]));
   return out;
 }
@@ -552,11 +658,13 @@ async function update() {
     for (const r of routers) if (!r.map) { if (!r.raw[lvl]) { r.raw[lvl] = await predictOn(lvl, r.x, r.y); ran++; } r.map = realMap(r, lvl); }
     // mesh backhaul: each node links to the strongest earlier router (main router or another node), on the node's own level
     for (let k = 1; k < routers.length; k++) { const r = routers[k]; r.link = -999; r.from = 0;
+      if (r.t === "ap") { r.link = null; continue; }               // wired back to the main router
       for (let j = 0; j < k; j++) { const q = routers[j]; if (!q.raw[r.z]) q.raw[r.z] = await predictOn(r.z, q.x, q.y);
-        const v = r.z === lvl && q.map ? q.map[r.y * S + r.x] : realAt(q, r.z, r.x, r.y); if (v > r.link) { r.link = v; r.from = j; } } }
+        const v = (r.z === lvl && q.map ? q.map[r.y * S + r.x] : realAt(q, r.z, r.x, r.y)) + G(q); if (v > r.link) { r.link = v; r.from = j; } } }
+    for (const d of devices) if (d.z !== lvl && d.z < floors.length) for (const r of routers) if (!r.raw[d.z]) r.raw[d.z] = await predictOn(d.z, r.x, r.y);
     if (ran && !noNet) $("ms").textContent = `${Math.max(1, Math.round((performance.now() - t0) / ran))} ms`;
     if (routers.some(r => !r.map)) { pending = true; continue; }     // plan changed mid-way: finish the new routers first
-    ai = combined(); draw(); stats(); renderRouters(); renderRooms();
+    ai = combined(); draw(); stats(); renderRouters(); renderRooms(); renderDevices();
   } while (pending); }
   catch (err) {                      // never leave the map frozen: fall back to the physics estimate
     console.warn("Huelumi: update failed", err);
@@ -635,6 +743,8 @@ function draw() {
     ctx.fillStyle = "#fff"; ctx.fillText(String(r.no), x, y + .5 * u);
   }
   // backhaul links, then routers
+  routers.forEach((r, k) => { if (k && r.t === "ap") cableLine(ctx, routers[0], r, SC, 0, 0, u); });
+  devices.forEach(d => { if (d.t === "lan") cableLine(ctx, routers[0], d, SC, 0, 0, u); });
   routers.forEach((r, k) => { const m0 = routers[r.from || 0]; if (!k || r.link == null || (r.z !== lvl && m0.z !== lvl)) return;
     const v = r.link + tx; ctx.save(); ctx.setLineDash([6 * u, 6 * u]); ctx.lineWidth = 2.5 * u;
     ctx.strokeStyle = v >= BACKHAUL ? "rgba(70,160,20,.95)" : "rgba(229,72,77,.95)";
@@ -646,10 +756,48 @@ function draw() {
       ctx.fillStyle = "#2a1733"; ctx.font = `700 ${10 * u}px 'Plus Jakarta Sans', sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(`L${r.z + 1}`, cx, cy + .5 * u);
       return;
     }
-    if (k === sel && routers.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, 13 * u, 0, 7); ctx.strokeStyle = "rgba(42,23,51,.9)"; ctx.lineWidth = 2 * u; ctx.stroke(); }
-    for (const rr of [18, 12]) { ctx.beginPath(); ctx.arc(cx, cy - 3 * u, rr * u, Math.PI * 1.2, Math.PI * 1.8); ctx.strokeStyle = "#2a1733"; ctx.lineWidth = 3 * u; ctx.lineCap = "round"; ctx.stroke(); }
-    ctx.beginPath(); ctx.arc(cx, cy, 7 * u, 0, 7); ctx.fillStyle = RCOL[k]; ctx.fill(); ctx.lineWidth = 2.5 * u; ctx.strokeStyle = "#2a1733"; ctx.stroke();
+    if (k === sel && routers.length > 1) { ctx.beginPath(); ctx.arc(cx, cy, 17 * u, 0, 7); ctx.strokeStyle = "rgba(42,23,51,.9)"; ctx.lineWidth = 2 * u; ctx.setLineDash([3 * u, 3 * u]); ctx.stroke(); ctx.setLineDash([]); }
+    drawHw(ctx, r.t, cx, cy, u, RCOL[k]);
+    if (k) pillTag(ctx, rTag(k), cx, cy + 22 * u, u, "#2a1733");
   });
+  devices.forEach((d, j) => { if (d.z === lvl) devPin(ctx, d, j, (d.x + .5) * SC, (d.y + .5) * SC, u); });
+}
+function drawHw(g, t, cx, cy, u, col) {   // map symbols: router = waves, ceiling AP = round puck, mesh node = plug-in box
+  g.save(); g.lineCap = "round"; g.setLineDash([]);
+  if (t === "ap") {
+    g.beginPath(); g.arc(cx, cy, 12 * u, 0, 7); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 2 * u; g.strokeStyle = "#2a1733"; g.stroke();
+    g.beginPath(); g.arc(cx, cy, 8 * u, 0, 7); g.lineWidth = 4.5 * u; g.strokeStyle = col; g.stroke();
+    g.beginPath(); g.arc(cx, cy, 2.5 * u, 0, 7); g.fillStyle = "#2a1733"; g.fill();
+  } else if (t === "node") {
+    g.beginPath(); g.roundRect(cx - 9 * u, cy - 9 * u, 18 * u, 18 * u, 4 * u); g.fillStyle = col; g.fill(); g.lineWidth = 2.5 * u; g.strokeStyle = "#2a1733"; g.stroke();
+    for (const rr of [5, 9]) { g.beginPath(); g.arc(cx, cy + 4 * u, rr * u, Math.PI * 1.25, Math.PI * 1.75); g.lineWidth = 2 * u; g.stroke(); }
+  } else {
+    for (const rr of [18, 12]) { g.beginPath(); g.arc(cx, cy - 3 * u, rr * u, Math.PI * 1.2, Math.PI * 1.8); g.strokeStyle = "#2a1733"; g.lineWidth = 3 * u; g.stroke(); }
+    g.beginPath(); g.arc(cx, cy, 7 * u, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 2.5 * u; g.strokeStyle = "#2a1733"; g.stroke();
+  }
+  g.restore();
+}
+function pillTag(g, text, cx, cy, u, bg, fg = "#fff") {
+  g.save(); g.font = `700 ${10 * u}px "Plus Jakarta Sans", system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+  const w = g.measureText(text).width + 10 * u, h = 17 * u;
+  g.fillStyle = bg; g.beginPath(); g.roundRect(cx - w / 2, cy - h / 2, w, h, 5 * u); g.fill();
+  g.fillStyle = fg; g.fillText(text, cx, cy + .5 * u); g.restore();
+}
+// Cat6 run from the main router: along one axis, then the other, like a cable in the ceiling
+function cableLine(g, a, b, sc, ox, oy, u) {
+  if (a.z !== b.z || (g === ctx && a.z !== lvl)) return;
+  const X = v => ox + (v + .5) * sc, Y = v => oy + (v + .5) * sc;
+  g.save(); g.strokeStyle = "rgba(61,36,72,.8)"; g.lineWidth = 2.5 * u; g.lineCap = "round"; g.setLineDash([1 * u, 5 * u]);
+  g.beginPath(); g.moveTo(X(a.x), Y(a.y)); g.lineTo(X(b.x), Y(a.y)); g.lineTo(X(b.x), Y(b.y)); g.stroke(); g.restore();
+}
+const DEVOK = "#3f9e3a", DEVBAD = "#e5484d", DEVLAN = "#6b4a7a";
+const devState = d => { const D = DEV[d.t], v = devVal(d); return D.need == null ? { c: DEVLAN, ok: true, v } : v == null ? { c: "#9c8aa5", ok: true, v } : { c: v >= D.need ? DEVOK : DEVBAD, ok: v >= D.need, v }; };
+function devPin(g, d, j, cx, cy, u) {
+  const st = devState(d);
+  g.save(); g.fillStyle = st.c; g.strokeStyle = "#fff"; g.lineWidth = 1.5 * u;
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - 5 * u, cy - 9 * u); g.lineTo(cx + 5 * u, cy - 9 * u); g.closePath(); g.fill();
+  g.beginPath(); g.arc(cx, cy, 3 * u, 0, 7); g.fill(); g.stroke(); g.restore();
+  pillTag(g, dTag(j), cx, cy - 16 * u, u, st.c);
 }
 
 // ---------- panels ----------
@@ -663,19 +811,22 @@ function stats() {
   $("qbar").innerHTML = BANDS.map((b, k) => `<i style="width:${cnt[k] / n * 100}%;background:${b[2]}" title="${b[1]}"></i>`).join("");
   $("qkey").innerHTML = BANDS.map((b, k) => `<span style="--c:${b[2]}">${b[1]} ${pct(k)}%</span>`).join("");
 }
-const rName = k => k ? `Mesh node ${k}` : "Main router";
+const rName = k => { if (!k) return "Main router"; const t = routers[k].t || "node"; let n = 0; for (let j = 1; j <= k; j++) if ((routers[j].t || "node") === t) n++; return `${HW[t].name} ${n}`; };
+const rTag = k => { if (!k) return "R"; const t = routers[k].t || "node"; let n = 0; for (let j = 1; j <= k; j++) if ((routers[j].t || "node") === t) n++; return HW[t].tag + n; };
 function renderRouters() {
   const m0 = routers[0];
   $("routerList").innerHTML = routers.map((r, k) => {
     const where = floors.length > 1 ? `Level ${r.z + 1} · ` : "";
     let sub = where + (r.z === lvl ? "Drag on the map to move" : "Tap, then tap the map to bring it to this level");
-    if (k && r.link != null) { const v = r.link + tx; const to = rName(r.from || 0).replace("Main", "main").replace("Mesh", "mesh"); sub = where + (v >= BACKHAUL ? `Link to ${to} ${dbm(v)} dBm · strong` : `Link to ${to} ${dbm(v)} dBm · too weak, ${r.z !== routers[r.from || 0].z ? "add a node in between or use Ethernet" : "move closer"}`); }
+    if (k && r.t === "ap") sub = where + `Wired · Cat6 with PoE, about ${cableM(r)} m from the main router`;
+    else if (k && r.link != null) { const v = r.link + tx; const to = rName(r.from || 0).replace(/^\w/, c => c.toLowerCase()); sub = where + (v >= BACKHAUL ? `Link to ${to} ${dbm(v)} dBm · strong` : `Link to ${to} ${dbm(v)} dBm · too weak, ${r.z !== routers[r.from || 0].z ? "add a node in between or use a ceiling AP" : "move closer or use a ceiling AP"}`); }
+    else if (!k) sub = where + (r.z === lvl ? "At your fibre point · drag to move" : sub);
     const bad = sub.includes("too weak");
-    return `<div class="rt" role="button" tabindex="0" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${RCOL[k]}"></i><span>${rName(k)}<small class="${bad ? "bad" : ""}">${sub}</small></span>${k ? `<button class="x" data-del="${k}" aria-label="Remove ${rName(k)}">×</button>` : "<span></span>"}</div>`;
+    return `<div class="rt" role="button" tabindex="0" data-k="${k}" aria-pressed="${k === sel}"><i class="${r.t || "router"}" style="background:${RCOL[k]};--c:${RCOL[k]}"></i><span>${rName(k)}<small class="${bad ? "bad" : ""}">${sub}</small></span>${k ? `<button class="x" data-del="${k}" aria-label="Remove ${rName(k)}">×</button>` : "<span></span>"}</div>`;
   }).join("");
   $("rtCount").textContent = `${routers.length} of ${MAXR}`;
-  $("bMesh").disabled = routers.length >= MAXR || searching;
-  $("bBest").textContent = routers.length > 1 ? `Find the best spot for ${rName(sel).toLowerCase()}` : "Find the best spot";
+  $("bMesh").disabled = $("bAP").disabled = routers.length >= MAXR || searching;
+  $("bBest").textContent = routers.length > 1 ? `Find the best spot for ${rName(sel).replace(/^\w/, c => c.toLowerCase())}` : "Find the best spot";
 }
 function roomStats() {
   const acc = rooms.list.map(() => ({ s: 0, n: 0, g: 0 }));
@@ -693,20 +844,66 @@ function renderRooms() {
   }).join("");
   const weak = rooms.list.map((r, k) => [r, st[k]]).filter(([r, s]) => s.avg < goal && !r.shelter);
   $("roomTip").textContent = weak.length
-    ? `${weak.map(([r]) => (roomMeta[r.no] || {}).name || r.auto).join(", ")} ${weak.length > 1 ? "fall" : "falls"} short for ${GOALS[goal].replace("Good for ", "")}. ${routers.length < MAXR ? "Try adding a mesh node." : "Try moving the mesh nodes closer."}`
+    ? `${weak.map(([r]) => (roomMeta[r.no] || {}).name || r.auto).join(", ")} ${weak.length > 1 ? "fall" : "falls"} short for ${GOALS[goal].replace("Good for ", "")}. ${routers.length < MAXR ? "Try adding a ceiling AP or mesh node." : "Try moving the APs or nodes closer."}`
     : `Every room meets your needs for ${GOALS[goal].replace("Good for ", "")}.`;
 }
+
+// ---------- smart devices and data points ----------
+const dTag = j => { const t = devices[j].t; const same = devices.filter(d => d.t === t); return same.length > 1 ? DEV[t].tag + (same.indexOf(devices[j]) + 1) : DEV[t].tag; };
+function devVal(d) {
+  if (d.z === lvl) return ai ? ai[d.y * S + d.x] : null;
+  if (d.z >= floors.length) return null;
+  let best = -999; for (const r of routers) if (r.raw[d.z]) best = Math.max(best, realAt(r, d.z, d.x, d.y) + tx + G(r));
+  return best < -500 ? null : Math.min(DMAX, Math.max(DMIN, best));
+}
+function cableM(o) {                  // Cat6 from the main router: along the walls, up the storeys, plus 3 m to terminate
+  const m = routers[0], px = k => ((k === lvl ? plan : (floors[k] || {}).plan) || {}).pxm || 0.1;
+  return Math.ceil((Math.abs(o.x - m.x) + Math.abs(o.y - m.y)) * (px(o.z) + px(m.z)) / 2 + Math.abs(o.z - m.z) * STOREY + 3);
+}
+function renderDevices() {
+  $("devList").innerHTML = devices.map((d, j) => {
+    const D = DEV[d.t], st = devState(d), where = floors.length > 1 ? `Level ${d.z + 1} · ` : "";
+    const sub = D.need == null ? `Cat6 from the main router, about ${cableM(d)} m` : st.v == null ? "Checking…" : `${dbm(st.v)} dBm · ${st.ok ? "strong enough" : `needs ${dbm(D.need)} dBm, add an AP or node nearby`}`;
+    return `<div class="dev"><span class="tag" style="--c:${st.c}">${dTag(j)}</span><span>${D.name}<small class="${st.ok ? "" : "bad"}">${where}${sub}</small></span><button class="x" data-ddel="${j}" aria-label="Remove ${D.name}">×</button></div>`;
+  }).join("");
+}
+function freeNear(x, y) {
+  x = Math.min(S - 2, Math.max(1, Math.round(x))); y = Math.min(S - 2, Math.max(1, Math.round(y)));
+  for (let r = 0; r < 12; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const xx = x + dx, yy = y + dy; if (xx > 0 && yy > 0 && xx < S - 1 && yy < S - 1 && !mat[yy * S + xx]) return [xx, yy]; }
+  return [x, y];
+}
+function devSpot(t) {
+  const e = plan.entrance, a = cs(6, 3, 12);
+  if (e && (t === "bell" || t === "lock" || t === "cam")) {
+    const [ex, ey, dx, dy] = e, px = -dy, py = dx;
+    const p = t === "lock" ? [ex + dx * 2, ey + dy * 2] : t === "bell" ? [ex - dx * 3 + px * a, ey - dy * 3 + py * a] : [ex - dx * 4 - px * a * 1.5, ey - dy * 4 - py * a * 1.5];
+    return freeNear(p[0], p[1]);
+  }
+  const big = rooms.list.reduce((m, r) => (r.area > (m ? m.area : 0) ? r : m), null), n = devices.length;
+  return freeNear((big ? big.lx : routers[0].x) + ((n * 7) % 15) - 7, (big ? big.ly : routers[0].y) + ((n * 5) % 11) - 5);
+}
+function defaultDevices() {           // a video doorbell at the front door, so the check is visible straight away
+  devices = devices.filter(d => d.z !== lvl && d.z < floors.length);
+  if (plan.entrance && !devices.some(d => d.t === "bell")) { const [x, y] = devSpot("bell"); devices.push({ t: "bell", x, y, z: lvl }); }
+}
+function moveDev([x, y]) { const d = devices[dragDev]; if (!d || (d.x === x && d.y === y)) return; d.x = x; d.y = y; renderDevices(); draw(); }
+$("devAdd").onchange = e => {
+  const t = e.target.value; e.target.value = ""; if (!DEV[t] || devices.length >= 16) return;
+  const [x, y] = devSpot(t); devices.push({ t, x, y, z: lvl }); renderDevices(); draw();
+};
+$("devList").addEventListener("click", ev => { const b = ev.target.closest("[data-ddel]"); if (!b) return; devices.splice(+b.dataset.ddel, 1); renderDevices(); draw(); });
 
 // ---------- placement ----------
 async function bestSpot(k) {           // optimise router k with the others fixed; weighted by starred rooms
   const w = weights(), others = new Float32Array(S * S).fill(-999);
-  routers.forEach((r, j) => { if (j !== k && r.map) for (let i = 0; i < S * S; i++) others[i] = Math.max(others[i], r.map[i] + tx); });
-  let m0 = null; for (let j = 0; j < k; j++) if (routers[j].map) { if (!m0) m0 = routers[j].map.slice(); else for (let i = 0; i < S * S; i++) m0[i] = Math.max(m0[i], routers[j].map[i]); }
+  routers.forEach((r, j) => { if (j !== k && r.map) for (let i = 0; i < S * S; i++) others[i] = Math.max(others[i], r.map[i] + tx + G(r)); });
+  const wired = routers[k].t === "ap", gk = G(routers[k]);
+  let m0 = null; if (!wired) for (let j = 0; j < k; j++) if (routers[j].map) { const gj = G(routers[j]); if (!m0) m0 = routers[j].map.map(v => v + gj); else for (let i = 0; i < S * S; i++) m0[i] = Math.max(m0[i], routers[j].map[i] + gj); }
   let linkOk = !m0 || m0.some((v, i) => main[i] && v + tx >= BACKHAUL);   // no spot here reaches the main router: place for coverage and say so
   bestSpot.weak = !linkOk;
   const ok = (x, y) => main[y * S + x] && (!linkOk || !m0 || m0[y * S + x] + tx >= BACKHAUL);
   const off = -30 * Math.log10((plan.pxm || 0.1) / 0.1);
-  const scoreMap = (v, o = off) => { let s = 0; for (let i = 0; i < S * S; i++) if (w[i] && Math.max(others[i], Math.min(DMAX, v(i) + o) + tx) >= goal) s += w[i]; return s; };
+  const scoreMap = (v, o = off) => { let s = 0; for (let i = 0; i < S * S; i++) if (w[i] && Math.max(others[i], Math.min(DMAX, v(i) + o) + tx + gk) >= goal) s += w[i]; return s; };
   let best = [routers[k].x, routers[k].y], bestScore = routers[k].map && routers[k].z === lvl ? scoreMap(i => routers[k].map[i], 0) : -1, tested = 0;
   const btn = $("bBest");
   const grid = (x0, x1, y0, y1, st) => { const c = []; for (let y = y0; y <= y1; y += st) for (let x = x0; x <= x1; x += st) if (x >= 0 && y >= 0 && x < S && y < S && ok(x, y)) c.push([x, y]); return c; };
@@ -732,17 +929,18 @@ async function bestSpot(k) {           // optimise router k with the others fixe
 }
 async function place(k, verb) {
   if (!ready || searching) return;
-  searching = true; $("bBest").disabled = true; $("bMesh").disabled = true;
+  searching = true; $("bBest").disabled = true; $("bMesh").disabled = true; $("bAP").disabled = true;
   const before = coverage(ai);
   let x, y;
   try { [x, y] = await bestSpot(k); }
   catch (e) { searching = false; $("bBest").disabled = false; renderRouters(); $("bestMsg").textContent = "Couldn't finish the search. Try again or drag the router yourself."; return; }
-  routers[k] = { x, y, z: lvl, raw: {}, map: null }; sel = k;
+  routers[k] = mkR(x, y, lvl, routers[k].t); sel = k;
   await update();
   const after = coverage(ai), what = GOALS[goal].replace("Good for ", "").toLowerCase();
   $("bestMsg").textContent = after > before + 0.005
     ? `${verb}: ${what} coverage is now ${Math.round(after * 100)}% of ${floors.length > 1 ? "this level" : "the home"}, up from ${Math.round(before * 100)}%.`
     : `That's already the best spot we found: ${Math.round(after * 100)}% of ${floors.length > 1 ? "this level" : "the home"} is good for ${what}.`;
+  if (k && routers[k].t === "ap") $("bestMsg").textContent += ` It needs a Cat6 run of about ${cableM(routers[k])} m from the main router.`;
   if (k && bestSpot.weak) $("bestMsg").textContent += ` No spot on this level gets a strong wireless link to the main router, so add a node on the level in between or connect this one by Ethernet cable.`;
   searching = false; $("bBest").disabled = false; renderRouters();
 }
@@ -769,16 +967,18 @@ cv.addEventListener("pointerdown", ev => {
   if (tool === 5) { setEntrance(c); return; }
   if (tool === 0) {
     let pick = -1, pd = 64; routers.forEach((r, k) => { if (r.z !== lvl) return; const d = (r.x - c[0]) ** 2 + (r.y - c[1]) ** 2; if (d < pd) { pd = d; pick = k; } });
+    let dp = -1, dd = pd; devices.forEach((d, j) => { if (d.z !== lvl) return; const q = Math.min((d.x - c[0]) ** 2 + (d.y - c[1]) ** 2, (d.x - c[0]) ** 2 + (d.y - 4 - c[1]) ** 2); if (q < dd) { dd = q; dp = j; } });
+    if (dp >= 0) { dragDev = dp; moveDev(c); return; }
     if (pick >= 0) sel = pick;
     moveSel(c); renderRouters();
   } else { undo.push(mat.slice()); if (undo.length > 30) undo.shift(); $("bUndo").disabled = false; artOn = false; paint(c); invalidate(); update(); }
 });
 cv.addEventListener("pointermove", ev => {
   const c = cellAt(ev);
-  if (dragging && !searching) { if (tool === 5) setEntrance(c); else if (tool === 0) moveSel(c); else { paint(c); invalidate(); update(); } }
+  if (dragging && !searching) { if (dragDev >= 0) moveDev(c); else if (tool === 5) setEntrance(c); else if (tool === 0) moveSel(c); else { paint(c); invalidate(); update(); } }
   showTip(ev, c);
 });
-const end = () => { if (dragging && tool > 0 && tool < 5) { computeInside(); renderRooms(); draw(); } dragging = false; };
+const end = () => { if (dragging && tool > 0 && tool < 5 && dragDev < 0) { computeInside(); renderRooms(); draw(); } dragging = false; dragDev = -1; };
 cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
 cv.addEventListener("pointerleave", () => { $("tip").hidden = true; });
 function showTip(ev, [x, y]) {
@@ -799,11 +999,13 @@ $("routerList").addEventListener("click", ev => {
 });
 $("routerList").addEventListener("keydown", ev => { const it = ev.target.closest(".rt"); if (it && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); sel = +it.dataset.k; renderRouters(); draw(); } });
 $("bBest").onclick = () => place(sel, "Moved");
-$("bMesh").onclick = async () => {
+async function addHw(t) {
   if (routers.length >= MAXR || searching || !routers[0].map) return;
-  routers.push({ x: routers[0].x, y: routers[0].y, z: lvl, raw: {}, map: null });
-  await place(routers.length - 1, `Added mesh node ${routers.length - 1}`);
-};
+  routers.push(mkR(routers[0].x, routers[0].y, lvl, t));
+  await place(routers.length - 1, `Added ${rName(routers.length - 1).replace(/^\w/, c => c.toLowerCase())}`);
+}
+$("bMesh").onclick = () => addHw("node");
+$("bAP").onclick = () => addHw("ap");
 // rooms panel
 $("rooms").addEventListener("click", ev => { const b = ev.target.closest("[data-star]"); if (!b) return; const k = +b.dataset.star; roomMeta[k] = Object.assign({}, roomMeta[k], { star: !(roomMeta[k] || {}).star }); renderRooms(); draw(); });
 $("rooms").addEventListener("change", ev => { const k = ev.target.dataset.room; if (!k) return; const v = ev.target.value.trim().slice(0, 40); roomMeta[k] = Object.assign({}, roomMeta[k], { name: v || undefined }); ev.target.blur(); renderRooms(); });
@@ -860,14 +1062,16 @@ function setPlan(m, a = null, rts = null, info = null, ink = null, keep = false)
   if (keep) { invalidate(); for (const r of routers) r.link = null; }
   else { floors = [null]; lvl = 0; findMain(true); }
   if (!info) plan.entrance = detectEntrance();
-  if (rts) { routers = rts.map(([x, y, z]) => ({ x, y, z: z | 0, raw: {}, map: null })); sel = 0; }
-  renderLevels();
+  if (rts) { routers = rts.map(rtOf); sel = 0; }
+  if (!keep) devices = [];
+  defaultDevices(); renderLevels(); renderDevices();
   $("bestMsg").textContent = "Drag a router on the map, or let Huelumi place it."; update();
 }
+const rtOf = (r, k) => mkR(r[0], r[1], r[2] | 0, k ? (HWT[r[3]] && r[3] ? HWT[r[3]] : "node") : "router");
 function loadHome(fl, rts = null) {    // fl: [{m, ...plan info}] ground floor first
   setPlan(fl[0].m, null, null, fl[0]);
   floors = fl.map((f, i) => (i ? floorOf(f.m, f) : null));
-  if (rts) { routers = rts.filter(r => (r[2] | 0) < fl.length).map(([x, y, z]) => ({ x, y, z: z | 0, raw: {}, map: null })); if (!routers.length) findMain(true); sel = 0; }
+  if (rts) { routers = rts.filter(r => (r[2] | 0) < fl.length).map(rtOf); if (!routers.length) findMain(true); sel = 0; }
   renderLevels(); update();
 }
 function switchLevel(k) {
@@ -876,7 +1080,7 @@ function switchLevel(k) {
   computeInside(); showSize(); for (const r of routers) r.map = null; renderLevels(); update();
 }
 function renderLevels() {
-  const n = floors.length; MAXR = Math.min(5, 2 + n);
+  const n = floors.length; MAXR = Math.min(6, 3 + n);
   $("levels").innerHTML = n > 1 ? floors.map((_, k) => `<button data-l="${k}" aria-pressed="${k === lvl}">Level ${k + 1}</button>`).join("") : "";
   $("levels").hidden = n < 2; $("slabBox").hidden = n < 2; $("bDelLvl").hidden = n < 2; $("bAddLvl").disabled = n >= MAXL;
   $("bAddLvl").textContent = n > 1 ? "Add another level" : "Add a level";
@@ -893,6 +1097,7 @@ $("bAddLvl").onclick = () => {
 $("bDelLvl").onclick = () => {
   if (floors.length < 2 || searching) return;
   const gone = lvl; floors.splice(gone, 1);
+  devices = devices.filter(d => d.z !== gone).map(d => ({ ...d, z: d.z > gone ? d.z - 1 : d.z }));
   routers = routers.filter((r, k) => !k || r.z !== gone); routers.forEach(r => { if (r.z > gone) r.z--; if (r.z === gone) r.z = 0; r.raw = {}; r.map = null; r.link = null; });
   lvl = Math.max(0, gone - 1); restore(floors[lvl]); floors[lvl] = null; sel = 0;
   computeInside(); showSize(); renderLevels(); update();
@@ -905,24 +1110,52 @@ function loadSample(k) {
 }
 { const groups = [...new Set(SAMPLES.map(s => s.group || "Homes"))], first = SAMPLES.findIndex(s => s.name === "4-room");
   $("samples").innerHTML = groups.map(g => `<div class="grp"><p class="grp-h">${g}</p><div class="row">${SAMPLES.map((s, k) => ((s.group || "Homes") === g ? `<button class="chip" data-k="${k}" aria-pressed="${k === first}">${s.name}</button>` : "")).join("")}</div></div>`).join(""); }
+{ const Q = [["4-room", "4-room BTO", "Most common flat, with shelter"], ["5-room", "5-room BTO", "Bigger flat, with shelter"], ["3-room", "3-room BTO", "Compact flat, with shelter"], ["Condo · 2-bed", "Condo 2-bed", "Typical new launch unit"]];
+  $("quick").innerHTML = Q.map(([n, label, sub]) => { const k = SAMPLES.findIndex(s => s.name === n); return k < 0 ? "" : `<button class="chip" data-k="${k}" aria-pressed="${n === "4-room"}">${label}<small>${sub}</small></button>`; }).join(""); }
+$("quick").onclick = ev => { const b = ev.target.closest(".chip"); if (b && !searching) loadSample(+b.dataset.k); };
 $("samples").onclick = ev => { const b = ev.target.closest(".chip"); if (b && !searching) loadSample(+b.dataset.k); };
 $("fUp").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) readPlanFile(f); };
 for (const el of [$("drop"), $("stage")]) {
   el.addEventListener("dragover", ev => { ev.preventDefault(); el.classList.add("over"); });
   el.addEventListener("dragleave", () => el.classList.remove("over"));
-  el.addEventListener("drop", ev => { ev.preventDefault(); el.classList.remove("over"); const f = ev.dataTransfer.files[0]; if (f && f.type.startsWith("image/")) readPlanFile(f); else if (f) $("upMsg").textContent = "That file isn't an image. Try a PNG or JPG of your floor plan."; });
+  el.addEventListener("drop", ev => { ev.preventDefault(); el.classList.remove("over"); const f = ev.dataTransfer.files[0]; if (f && (f.type.startsWith("image/") || f.type === "application/pdf" || /\.(pdf|heic)$/i.test(f.name))) readPlanFile(f); else if (f) $("upMsg").textContent = "That file isn't an image or PDF. Try a PNG, JPG or PDF of your floor plan."; });
 }
+function usePlanImage(src, name, extra = "") {
+  const r = imageToMaterial(src), m = r && r.mat, c = [0, 0, 0, 0]; if (m) for (const v of m) c[v]++;
+  if (!m || c[1] + c[2] + c[3] < 50) { $("upMsg").textContent = `We couldn't find walls in ${name}. Try a plan with dark wall lines on a light background, or crop closer to the plan.${extra}`; return; }
+  setPlan(m, r.art, null, null, r.ink, floors.length > 1);
+  for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
+  $("upMsg").textContent = (plan.entrance ? `Loaded ${name}. We've marked the entrance. If it or a wall looks wrong, fix it in Edit walls.` : `Loaded ${name}. We couldn't spot the entrance, so mark it in Edit walls › Entrance.`) + extra;
+}
+// PDF brochures: pdf.js loads only when a PDF is dropped; pick the page with the plan
+let pdfjsP = null, pdfDoc = null, pdfName = "";
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const loadPdfJs = () => pdfjsP || (pdfjsP = new Promise((ok, no) => { if (window.pdfjsLib) return ok(); const sc = document.createElement("script"); sc.src = PDFJS + "pdf.min.js";
+  sc.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.js"; ok(); }; sc.onerror = () => { pdfjsP = null; no(new Error("pdf.js unavailable")); }; document.head.appendChild(sc); }));
+async function renderPdfPage(n) {
+  const page = await pdfDoc.getPage(n), v0 = page.getViewport({ scale: 1 }), sc = Math.min(4, 2400 / Math.max(v0.width, v0.height)), vp = page.getViewport({ scale: sc });
+  const c = document.createElement("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+  await page.render({ canvasContext: g, viewport: vp }).promise; return c;
+}
+async function readPdf(file) {
+  $("upMsg").textContent = "Opening your PDF…"; $("pdfPick").hidden = true;
+  try {
+    await loadPdfJs(); pdfDoc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise; pdfName = file.name;
+    let best = 1;
+    if (pdfDoc.numPages > 1) {           // brochures: the plan page is the one with the most wall-like ink
+      let bs = -1; for (let n = 1; n <= Math.min(pdfDoc.numPages, 12); n++) { const c = await renderPdfPage(n), r = imageToMaterial(c); let w = 0; if (r) for (const v of r.mat) if (v) w++; if (w > bs) { bs = w; best = n; } }
+      $("pdfPage").innerHTML = Array.from({ length: pdfDoc.numPages }, (_, k) => `<option value="${k + 1}"${k + 1 === best ? " selected" : ""}>Page ${k + 1}</option>`).join("");
+      $("pdfPick").hidden = false;
+    }
+    usePlanImage(await renderPdfPage(best), file.name, pdfDoc.numPages > 1 ? ` Using page ${best} of ${pdfDoc.numPages}.` : "");
+  } catch (e) { console.warn(e); $("upMsg").textContent = "That PDF couldn't be opened here. Take a screenshot of the plan page and upload that instead."; }
+}
+$("pdfPage").onchange = async e => { if (!pdfDoc) return; $("upMsg").textContent = "Reading that page…"; usePlanImage(await renderPdfPage(+e.target.value), pdfName, ` Using page ${e.target.value} of ${pdfDoc.numPages}.`); };
 function readPlanFile(file) {
-  const im = new Image(); $("upMsg").textContent = "Reading your floor plan…";
-  im.onload = () => { setTimeout(() => {
-    const r = imageToMaterial(im), m = r && r.mat, c = [0, 0, 0, 0]; if (m) for (const v of m) c[v]++;
-    URL.revokeObjectURL(im.src);
-    if (!m || c[1] + c[2] + c[3] < 50) { $("upMsg").textContent = "We couldn't find walls in that image. Try a plan with dark wall lines on a light background."; return; }
-    setPlan(m, r.art, null, null, r.ink, floors.length > 1);
-    for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
-    $("upMsg").textContent = plan.entrance ? `Loaded ${file.name}. We've marked the entrance. If it or a wall looks wrong, fix it in Edit walls.` : `Loaded ${file.name}. We couldn't spot the entrance, so mark it in Edit walls › Entrance.`;
-  }, 20); };
-  im.onerror = () => { $("upMsg").textContent = "That file couldn't be opened as an image."; };
+  if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) return readPdf(file);
+  const im = new Image(); $("upMsg").textContent = "Reading your floor plan…"; $("pdfPick").hidden = true;
+  im.onload = () => { setTimeout(() => { usePlanImage(im, file.name); URL.revokeObjectURL(im.src); }, 20); };
+  im.onerror = () => { $("upMsg").textContent = /heic|heif/i.test(file.type + file.name) ? "This browser can't open HEIC photos. Take a screenshot of the plan or export it as JPG, then upload that." : "That file couldn't be opened as an image."; };
   im.src = URL.createObjectURL(file);
 }
 // walls
@@ -944,7 +1177,7 @@ function rle(m) {
 }
 function encodeSetup() {
   const all = floors.map((f, k) => (k === lvl ? snap() : f));
-  const meta = { r: routers.map(r => [r.x, r.y, r.z]), g: goal, t: tx, m: all[0].roomMeta, e: all[0].plan.entrance, k: plan.k, p: all[0].plan.pxm, sl: slab,
+  const meta = { r: routers.map(r => [r.x, r.y, r.z, Math.max(0, HWT.indexOf(r.t))]), d: devices.map(d => [d.x, d.y, d.z, DEVT.indexOf(d.t)]), g: goal, t: tx, m: all[0].roomMeta, e: all[0].plan.entrance, k: plan.k, p: all[0].plan.pxm, sl: slab,
     f: all.slice(1).map(f => ({ e: f.plan.entrance, p: f.plan.pxm, m: f.roomMeta })) };
   return all.map((f, k) => `${k ? "plan" + k : "plan"}=${rle(f.mat)}`).join("&") + "&s=" + encodeURIComponent(JSON.stringify(meta));
 }
@@ -955,7 +1188,8 @@ function decodeSetup(str) {
 }
 function applySetup(str) {
   const { ms, meta } = decodeSetup(str);
-  const rts = (meta.r || []).filter(r => Array.isArray(r) && (r.length === 2 || r.length === 3)).slice(0, 5).map(([x, y, z]) => [Math.min(S - 1, Math.max(0, x | 0)), Math.min(S - 1, Math.max(0, y | 0)), Math.min(ms.length - 1, Math.max(0, z | 0))]);
+  const cl = (v, hi) => Math.min(hi, Math.max(0, v | 0));
+  const rts = (meta.r || []).filter(r => Array.isArray(r) && r.length >= 2 && r.length <= 4).slice(0, 6).map(([x, y, z, t]) => [cl(x, S - 1), cl(y, S - 1), cl(z, ms.length - 1), cl(t, 2)]);
   slab = [15, 6].includes(meta.sl) ? meta.sl : 15; for (const b of $("slabSeg").querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === slab);
   goal = [-75, -67, -60].includes(meta.g) ? meta.g : -67; tx = [-3, 0, 3].includes(meta.t) ? meta.t : 0;
   for (const [id, v] of [["goalSeg", goal], ["txSeg", tx]]) for (const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed", +b.dataset.v === v);
@@ -965,6 +1199,8 @@ function applySetup(str) {
   const fl = ms.map((m, i) => { const x = i ? extra[i - 1] || {} : meta, info = { m, entrance: ent(x.e), doors: [], labels: [], k: null, pxm: pxm(x.p) };
     if (sf && sf[i] && sf.length === ms.length) Object.assign(info, { doors: sf[i].doors, labels: sf[i].labels, k: meta.k }); return info; });
   loadHome(fl, rts.length ? rts : null);
+  if (Array.isArray(meta.d)) devices = meta.d.filter(d => Array.isArray(d) && d.length === 4 && DEVT[d[3]]).slice(0, 16).map(([x, y, z, t]) => ({ x: cl(x, S - 1), y: cl(y, S - 1), z: cl(z, ms.length - 1), t: DEVT[t] }));
+  renderDevices(); update();
   roomMeta = rmOf(meta.m); floors.forEach((f, i) => { if (f) f.roomMeta = rmOf((extra[i - 1] || {}).m); });
   for (const ch of document.querySelectorAll(".chip")) ch.setAttribute("aria-pressed", "false");
 }
@@ -1007,13 +1243,255 @@ $("bPng").onclick = () => {
 };
 if (inFrame) { $("bShare").hidden = true; $("bPng").hidden = true; }
 
+// ---------- contractor handover sheet ----------
+const PW = 1240, PH = 1754, SF = "'Plus Jakarta Sans', system-ui, sans-serif", INK = "#2a1733", SOFT = "#66536f", LINE = "#e6dbe6";
+async function levelData(k) {          // walls, rooms, scale and combined signal of level k
+  for (const r of routers) if (!r.raw[k]) r.raw[k] = await predictOn(k, r.x, r.y);
+  const f = k === lvl ? { mat, plan, roomMeta } : floors[k];
+  let heat = k === lvl && ai ? ai : null;
+  if (!heat) { heat = new Float32Array(S * S).fill(DMIN); for (const r of routers) { const m = realMap(r, k), o = tx + G(r); for (let i = 0; i < S * S; i++) heat[i] = Math.max(heat[i], Math.min(DMAX, m[i] + o)); } }
+  let ins = inside, rl = rooms;
+  if (k !== lvl) { const keep = { mat, plan, roomMeta }; ({ mat, plan, roomMeta } = f); computeInside(); ins = inside; rl = rooms; ({ mat, plan, roomMeta } = keep); computeInside(); }
+  let n = 0, good = 0, dead = 0; for (let i = 0; i < S * S; i++) if (ins[i]) { n++; if (heat[i] >= goal) good++; if (heat[i] < -85) dead++; }
+  return { mat: f.mat, plan: f.plan, roomMeta: f.roomMeta, heat, inside: ins, rooms: rl, good: good / Math.max(n, 1), dead: dead / Math.max(n, 1) };
+}
+function sheetItems() {
+  const it = [];
+  routers.forEach((r, k) => {
+    const t = k ? r.t || "node" : "router", link = k && t === "node" && r.link != null ? r.link + tx : null;
+    it.push({ tag: rTag(k), name: k ? HW[t].name : "Main router", x: r.x, y: r.y, z: r.z, t, col: RCOL[k], hw: true,
+      mount: !k ? "At the fibre point (TP). Data point and power socket" : t === "ap" ? "Ceiling, centre of the area. PoE, no socket needed" : "Power socket about 1.2 m high, out in the open",
+      cable: !k ? "Hub" : t === "ap" ? `${cableM(r)} m` : "Optional",
+      sig: link == null ? "" : `Link ${dbm(link)} dBm`, ok: link == null || link >= BACKHAUL });
+  });
+  devices.forEach((d, j) => { const D = DEV[d.t], st = devState(d);
+    it.push({ tag: dTag(j), name: D.name, x: d.x, y: d.y, z: d.z, t: d.t, col: st.c, dev: d, j, mount: D.mount, cable: D.need == null ? `${cableM(d)} m` : "–",
+      sig: D.need == null ? "Wired" : st.v == null ? "–" : `${dbm(st.v)} dBm`, ok: st.ok, need: D.need }); });
+  return it;
+}
+function fitText(g, t, w) { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + "…").width > w) t = t.slice(0, -1); return t + "…"; }
+function wrapText(g, t, x, y, w, lh) {
+  let line = ""; for (const word of t.split(" ")) { const tryL = line ? line + " " + word : word; if (g.measureText(tryL).width > w && line) { g.fillText(line, x, y); y += lh; line = word; } else line = tryL; }
+  if (line) { g.fillText(line, x, y); y += lh; } return y;
+}
+function planBox(L, its) {             // crop to the plan, keep the origin at the top-left outer wall corner
+  let ax = S, bx = -1, ay = S, by = -1;
+  for (let i = 0; i < S * S; i++) if (L.mat[i] || L.inside[i]) { const x = i % S, y = (i / S) | 0; ax = Math.min(ax, x); bx = Math.max(bx, x); ay = Math.min(ay, y); by = Math.max(by, y); }
+  if (bx < 0) { ax = ay = 0; bx = by = S - 1; }
+  const o = [ax, ay];
+  for (const t of its) { ax = Math.min(ax, t.x - 3); bx = Math.max(bx, t.x + 3); ay = Math.min(ay, t.y - 5); by = Math.max(by, t.y + 3); }
+  ax = Math.max(0, ax - 2); ay = Math.max(0, ay - 2); bx = Math.min(S - 1, bx + 2); by = Math.min(S - 1, by + 2);
+  return { ax, ay, bw: bx - ax + 1, bh: by - ay + 1, o };
+}
+// sheet layout: A4 at 150 dpi, drawing frame with a title block along the bottom
+const FX = 40, TB = 120, TY = PH - FX - TB, DF = "Unbounded, 'Plus Jakarta Sans', sans-serif", ZEB = "#faf6fa";
+let logoImg = null;
+const loadLogo = () => logoImg || (logoImg = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = document.querySelector('link[rel="icon"]').href; }));
+function sheetFrame(g, logo, o) {
+  g.fillStyle = "#fff"; g.fillRect(0, 0, PW, PH);
+  g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(FX, FX, PW - 2 * FX, PH - 2 * FX);
+  const gr = g.createLinearGradient(FX, 0, PW - FX, 0); gr.addColorStop(0, "#ff8fa3"); gr.addColorStop(.6, "#ffb23e"); gr.addColorStop(1, "#c6e84b");
+  g.fillStyle = gr; g.fillRect(FX, TY, PW - 2 * FX, 6);
+  g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(FX, TY); g.lineTo(PW - FX, TY); g.stroke();
+  const xs = [FX, 380, 700, 910, 1060, PW - FX], mid = TY + 78;
+  g.strokeStyle = "#cbbccf"; g.lineWidth = 1; g.beginPath();
+  g.moveTo(xs[1], TY + 6); g.lineTo(xs[1], PH - FX);
+  for (let i = 2; i < 5; i++) { g.moveTo(xs[i], TY + 6); g.lineTo(xs[i], mid); }
+  g.moveTo(xs[1], mid); g.lineTo(PW - FX, mid); g.stroke();
+  if (logo) g.drawImage(logo, FX + 22, TY + 26, 64, 64);
+  g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = INK; g.font = `600 28px ${DF}`; g.fillText("Huelumi", FX + 100, TY + 62);
+  g.fillStyle = SOFT; g.font = `500 14px ${SF}`; g.fillText("Home network planner", FX + 101, TY + 88);
+  const cell = (i, label, value, big) => { g.fillStyle = SOFT; g.font = `700 11px ${SF}`; g.fillText(label.toUpperCase(), xs[i] + 16, TY + 32);
+    g.fillStyle = INK; g.font = big ? `600 24px ${DF}` : `600 18px ${SF}`; g.fillText(fitText(g, value, xs[i + 1] - xs[i] - 30), xs[i] + 16, TY + 62); };
+  cell(1, "Project", o.project); cell(2, "Drawing", o.drawing);
+  cell(3, "Date", new Date().toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })); cell(4, "Sheet", `${o.page} / ${o.pages}`, true);
+  g.fillStyle = SOFT; g.font = `500 13px ${SF}`;
+  g.fillText(fitText(g, `Wi-Fi target: ${GOALS[goal].toLowerCase()}. Signal levels are 2.4 GHz estimates from the wall layout; confirm on site before drilling or closing up ceilings.`, PW - FX - xs[1] - 32), xs[1] + 16, TY + 106);
+}
+function sheetHeading(g, title, sub, chips) {
+  g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = INK; g.font = `600 34px ${DF}`; g.fillText(title, 64, 112);
+  g.fillStyle = SOFT; g.font = `500 18px ${SF}`; g.fillText(sub, 64, 146);
+  let x = PW - 64; g.font = `600 15px ${SF}`;
+  for (const [t, col] of [...chips].reverse()) { const w = g.measureText(t).width + 28; x -= w;
+    g.fillStyle = col || "#f8f2f7"; g.beginPath(); g.roundRect(x, 86, w, 36, 18); g.fill(); g.strokeStyle = LINE; g.lineWidth = 1; g.stroke();
+    g.fillStyle = INK; g.textBaseline = "middle"; g.fillText(t, x + 14, 105); g.textBaseline = "alphabetic"; x -= 10; }
+  g.strokeStyle = LINE; g.lineWidth = 2; g.beginPath(); g.moveTo(64, 170); g.lineTo(PW - 64, 170); g.stroke();
+}
+function secLabel(g, t, x, y) { g.fillStyle = "#e8557a"; g.fillRect(x, y - 13, 5, 18); g.fillStyle = INK; g.font = `700 17px ${SF}`; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(t.toUpperCase(), x + 14, y + 2); }
+// cols: [label, width, align]; cells: string or {t, badge, c}
+function sheetTable(g, x, y, cols, rows, rh = 34) {
+  const W = cols.reduce((a, c) => a + c[1], 0);
+  g.fillStyle = INK; g.beginPath(); g.roundRect(x, y, W, 36, [8, 8, 0, 0]); g.fill();
+  g.fillStyle = "#fff"; g.font = `700 14px ${SF}`; g.textBaseline = "middle";
+  let cx = x; for (const [h, w, al] of cols) { g.textAlign = al || "left"; g.fillText(h, al === "right" ? cx + w - 12 : cx + 12, y + 18); cx += w; }
+  y += 36;
+  rows.forEach((r, i) => {
+    if (i % 2) { g.fillStyle = ZEB; g.fillRect(x, y, W, rh); }
+    cx = x; r.forEach((v, ci) => { const [, w, al] = cols[ci], o = typeof v === "object" && v ? v : { t: String(v) };
+      g.textAlign = al || "left";
+      if (o.badge) { g.font = `700 13px ${SF}`; const bw = g.measureText(o.t).width + 14; g.fillStyle = o.badge; g.beginPath(); g.roundRect(cx + 10, y + rh / 2 - 11, bw, 22, 6); g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(o.t, cx + 17, y + rh / 2 + 1); }
+      else { g.font = o.f || `500 15px ${SF}`; g.fillStyle = o.c || INK; g.fillText(fitText(g, o.t, w - 22), al === "right" ? cx + w - 12 : cx + 12, y + rh / 2 + 1); }
+      cx += w; });
+    y += rh;
+  });
+  g.strokeStyle = LINE; g.lineWidth = 1; g.strokeRect(x, y - rows.length * rh - 36, W, rows.length * rh + 36);
+  g.textAlign = "left"; g.textBaseline = "alphabetic"; return y;
+}
+function levelPage(k, L, items, name, page, pages, logo) {
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH; const g = c.getContext("2d");
+  const its = items.filter(t => t.z === k), pxm = L.plan.pxm || 0.1, multi = floors.length > 1;
+  sheetFrame(g, logo, { project: name, drawing: multi ? `Level ${k + 1} layout` : "Network layout", page, pages });
+  sheetHeading(g, multi ? `Level ${k + 1}` : "Network layout", "Equipment positions, Cat6 runs and Wi-Fi coverage",
+    [[`${Math.round(L.good * 100)}% ${GOALS[goal].replace("Good for ", "")}`, "#f1f8dc"], [`${Math.round(L.dead * 100)}% dead zones`, L.dead > 0.02 ? "#ffe6ea" : null]]);
+  const nRows = Math.min(10, its.length || 1), B = planBox(L, its), BW = 1000, BH = 800 + (10 - nRows) * 30, cell = Math.min(BW / B.bw, BH / B.bh), ox = 150 + (BW - B.bw * cell) / 2, oy = 222 + (BH - B.bh * cell) / 2;
+  const X = x => ox + (x - B.ax + .5) * cell, Y = y => oy + (y - B.ay + .5) * cell, u = Math.max(1.1, Math.min(1.8, cell / 7));
+  const hc = document.createElement("canvas"); hc.width = hc.height = S; const hg = hc.getContext("2d"), hi = hg.createImageData(S, S);
+  for (let i = 0; i < S * S; i++) if (L.inside[i]) { const t = Math.min(255, Math.max(0, (L.heat[i] - DMIN) / (DMAX - DMIN) * 255)) | 0; hi.data[i * 4] = TURBO[t * 3]; hi.data[i * 4 + 1] = TURBO[t * 3 + 1]; hi.data[i * 4 + 2] = TURBO[t * 3 + 2]; hi.data[i * 4 + 3] = 105; }
+  hg.putImageData(hi, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(hc, B.ax, B.ay, B.bw, B.bh, ox, oy, B.bw * cell, B.bh * cell);
+  const wc = document.createElement("canvas"); wc.width = wc.height = S; const wg = wc.getContext("2d"), wi = wg.createImageData(S, S);
+  for (let i = 0; i < S * S; i++) { const m = L.mat[i]; if (!m) continue; const col = m === 3 ? [42, 23, 51] : WALLC[m]; wi.data[i * 4] = col[0]; wi.data[i * 4 + 1] = col[1]; wi.data[i * 4 + 2] = col[2]; wi.data[i * 4 + 3] = 255; }
+  wg.putImageData(wi, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(wc, B.ax, B.ay, B.bw, B.bh, ox, oy, B.bw * cell, B.bh * cell); g.imageSmoothingEnabled = true;
+  const [x0, y0] = B.o, W = (B.ax + B.bw - x0) * pxm, H = (B.ay + B.bh - y0) * pxm, step = Math.max(W, H) > 18 ? 2 : 1;
+  g.strokeStyle = SOFT; g.fillStyle = SOFT; g.lineWidth = 1.5; g.font = `600 13px ${SF}`; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const rx = v => ox + (x0 - B.ax + v / pxm) * cell, ry = v => oy + (y0 - B.ay + v / pxm) * cell;
+  g.beginPath(); g.moveTo(rx(0), oy - 14); g.lineTo(rx(Math.floor(W)), oy - 14); g.moveTo(ox - 14, ry(0)); g.lineTo(ox - 14, ry(Math.floor(H))); g.stroke();
+  for (let m = 0; m <= W; m += step) { g.beginPath(); g.moveTo(rx(m), oy - 20); g.lineTo(rx(m), oy - 8); g.stroke(); g.fillText(`${m}`, rx(m), oy - 25); }
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (let m = step; m <= H; m += step) { g.beginPath(); g.moveTo(ox - 20, ry(m)); g.lineTo(ox - 8, ry(m)); g.stroke(); g.fillText(`${m}`, ox - 25, ry(m)); }
+  g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText("m", rx(Math.floor(W / step) * step) + 12, oy - 22);
+  g.font = `600 14px ${SF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  for (const r of L.rooms.list) { const nm = (L.roomMeta[r.no] || {}).name || r.auto; g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = 5; g.strokeText(nm, X(r.lx), Y(r.ly) + 22 * u); g.fillStyle = SOFT; g.fillText(nm, X(r.lx), Y(r.ly) + 22 * u); }
+  if (L.plan.entrance) { const [ex, ey] = L.plan.entrance; pillTag(g, "Entrance", X(ex), Y(ey), 1.3, INK); }
+  const m0 = routers[0];
+  for (const t of its) if (t.t === "ap" || t.t === "lan") cableLine(g, m0, t, cell, ox - B.ax * cell, oy - B.ay * cell, u);
+  for (const t of its) if (t.hw) { drawHw(g, t.t, X(t.x), Y(t.y), u, t.col); pillTag(g, t.tag, X(t.x), Y(t.y) + 24 * u, u, INK); }
+  for (const t of its) if (t.dev) devPin(g, t.dev, t.j, X(t.x), Y(t.y), u);
+  // legend strip
+  const LY = Math.round(oy + B.bh * cell + 24);
+  g.fillStyle = ZEB; g.beginPath(); g.roundRect(64, LY, PW - 128, 44, 10); g.fill();
+  let lx = 84; const ly = LY + 22; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `500 14px ${SF}`;
+  const key = (draw, label) => { draw(lx, ly); g.fillStyle = SOFT; g.fillText(label, lx + 28, ly); lx += 48 + g.measureText(label).width; };
+  key((x, y) => { g.fillStyle = INK; g.fillRect(x, y - 8, 18, 16); }, "Structural RC / shelter: no hacking or drilling");
+  key((x, y) => { g.fillStyle = "rgb(180,156,200)"; g.fillRect(x, y - 8, 18, 16); }, "Partition");
+  key((x, y) => { cableLine(g, { x: 0, y: 0, z: 0 }, { x: 2.2, y: 0, z: 0 }, 8, x - 4, y - 4, 1); }, "Cat6 run");
+  key((x, y) => { const gr = g.createLinearGradient(x, 0, x + 18, 0); gr.addColorStop(0, lutHex(-88)); gr.addColorStop(1, lutHex(-45)); g.fillStyle = gr; g.fillRect(x, y - 8, 18, 16); }, "Wi-Fi, weak to strong");
+  // equipment schedule
+  secLabel(g, "Equipment schedule", 64, LY + 84);
+  const rowsMax = 10, rows = its.slice(0, rowsMax).map(t => [{ t: t.tag, badge: t.hw ? INK : t.col }, t.name, ((t.x - x0) * pxm).toFixed(1), ((t.y - y0) * pxm).toFixed(1), { t: t.mount, c: SOFT }, t.cable,
+    { t: t.sig ? t.sig + (t.need != null && t.sig !== "–" ? (t.ok ? " · OK" : " · weak") : t.hw && t.sig ? (t.ok ? " · OK" : " · weak") : "") : "–", c: t.ok ? INK : "#c43a5c", f: `600 15px ${SF}` }]);
+  let ty = sheetTable(g, 64, LY + 102, [["Tag", 92], ["Item", 190], ["X m", 74, "right"], ["Y m", 74, "right"], ["Mount and install", 404], ["Cat6", 82, "right"], ["Signal", 196]], rows);
+  g.font = `500 15px ${SF}`; g.fillStyle = SOFT;
+  if (!its.length) g.fillText("Nothing placed on this level. Its coverage comes from the hardware on the other levels.", 76, ty + 26);
+  else if (its.length > rowsMax) g.fillText(`+ ${its.length - rowsMax} more items on the bill of materials.`, 76, ty + 26);
+  g.font = `500 13px ${SF}`;
+  wrapText(g, `X and Y are metres from the top-left outer corner of this plan (0 on the rulers). Cat6 lengths run from the main router along the walls${multi ? " and up the storeys" : ""}, plus 3 m to terminate.`, 64, TY - 30, PW - 128, 20);
+  return c;
+}
+function summaryPage(Ls, items, name, page, pages, logo) {
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH; const g = c.getContext("2d");
+  const aps = items.filter(t => t.t === "ap"), nodes = items.filter(t => t.t === "node"), lans = items.filter(t => t.t === "lan"), devs = items.filter(t => t.dev && t.t !== "lan");
+  const drops = [...aps, ...lans], cat6 = drops.reduce((a, t) => a + parseInt(t.cable), 0), ports = aps.length + lans.length, multi = floors.length > 1;
+  sheetFrame(g, logo, { project: name, drawing: "Bill of materials", page, pages });
+  sheetHeading(g, "Bill of materials", "What to buy, cable schedule and installation notes",
+    [[`${drops.length} Cat6 drop${drops.length === 1 ? "" : "s"}`], [`≈ ${Math.ceil(cat6 * 1.1)} m cable`], [`${1 + aps.length + nodes.length} Wi-Fi unit${aps.length + nodes.length ? "s" : ""}`, "#fff1dc"]]);
+  const bom = [[1, "Wi-Fi router (main)", "At the fibre termination point, with a power socket"]];
+  if (aps.length) bom.push([aps.length, "Ceiling access point, PoE", `${aps.map(t => t.tag).join(", ")}. Ceiling mount, Wi-Fi 6 or newer, same brand for roaming`]);
+  if (nodes.length) bom.push([nodes.length, "Mesh node", `${nodes.map(t => t.tag).join(", ")}. Same system as the router; one power socket each`]);
+  if (aps.length) bom.push([1, `PoE switch, ${Math.max(5, ports + 1)}+ ports`, "Powers the APs over Cat6. Budget about 15 W per AP"]);
+  else if (lans.length > 3) bom.push([1, `Network switch, ${Math.max(5, ports + 1)}+ ports`, "More LAN points than the router has ports"]);
+  if (drops.length) {
+    bom.push([`${Math.ceil(cat6 * 1.1)} m`, "Cat6 cable", `${drops.length} drop${drops.length > 1 ? "s" : ""}, about ${cat6} m in total, plus 10% spare`]);
+    bom.push([drops.length, "RJ45 data point (keystone + faceplate)", `${lans.length} wall point${lans.length === 1 ? "" : "s"}${aps.length ? `, ${aps.length} at ceiling AP${aps.length > 1 ? "s" : ""}` : ""}`]);
+    if (drops.length >= 4) bom.push([1, "Patch panel or keystone box", "At the router, keeps the cable ends tidy"]);
+  }
+  for (const t of Object.keys(DEV)) { const n = devs.filter(d => d.t === t).length; if (n) bom.push([n, DEV[t].name, `Needs ${dbm(DEV[t].need)} dBm or better where it is mounted`]); }
+  secLabel(g, "What to buy", 64, 214);
+  let y = sheetTable(g, 64, 232, [["#", 56, "right"], ["Qty", 96, "right"], ["Item", 390], ["Notes", 570]], bom.map(([q, it, n], i) => [{ t: `${i + 1}`, c: SOFT }, { t: String(q), f: `700 15px ${SF}` }, { t: it, f: `600 15px ${SF}` }, { t: n, c: SOFT }]), 36);
+  // cable schedule | coverage
+  y += 50; const y0 = y;
+  secLabel(g, "Cat6 cable schedule", 64, y);
+  let yl = y + 18;
+  if (drops.length) yl = sheetTable(g, 64, yl, [["Tag", 90], ["Run to", 220], ["Level", 90], ["Length", 120, "right"]], drops.slice(0, 9).map(t => [{ t: t.tag, badge: t.hw ? INK : t.col }, t.name, multi ? `${t.z + 1}` : "–", { t: t.cable, f: `700 15px ${SF}` }]), 32);
+  else { g.font = `500 15px ${SF}`; g.fillStyle = SOFT; yl = wrapText(g, "No cabled points yet. Add a ceiling AP or a LAN data point to plan Cat6 runs.", 64, yl + 24, 500, 22); }
+  secLabel(g, "Coverage", 664, y);
+  let yr = y + 18; const bw = Ls.length > 1 ? 250 : 512;
+  Ls.forEach((L, k) => { const bx = 664 + (k % 2) * (bw + 12), by = yr + Math.floor(k / 2) * 112;
+    g.fillStyle = ZEB; g.beginPath(); g.roundRect(bx, by, bw, 100, 12); g.fill(); g.strokeStyle = LINE; g.stroke();
+    g.fillStyle = INK; g.font = `600 34px ${DF}`; g.textBaseline = "alphabetic"; g.fillText(`${Math.round(L.good * 100)}%`, bx + 18, by + 52);
+    g.font = `600 14px ${SF}`; g.fillText(fitText(g, `${multi ? `Level ${k + 1} · ` : ""}${GOALS[goal].toLowerCase()}`, bw - 30), bx + 18, by + 74);
+    g.fillStyle = SOFT; g.font = `500 13px ${SF}`; g.fillText(`${Math.round(L.dead * 100)}% dead zones`, bx + 18, by + 92); });
+  yr += Math.ceil(Ls.length / (Ls.length > 1 ? 2 : 1)) * 112 + 8;
+  const bad = items.filter(t => !t.ok);
+  g.font = `600 15px ${SF}`; g.fillStyle = bad.length ? "#c43a5c" : "#2f7a2b";
+  yr = wrapText(g, bad.length ? `Needs attention: ${bad.map(t => `${t.tag} (${t.sig})`).join(", ")}. Add an AP or node nearby before installing.` : "✓ Every device and mesh link has enough signal.", 664, yr + 14, 512, 22);
+  y = Math.max(yl, yr) + 50;
+  secLabel(g, "Installation notes", 64, y); y += 40;
+  const notes = [
+    "Walls drawn in dark plum are structural reinforced concrete or the household shelter. Don't hack or drill them; HDB doesn't allow it for structural walls or the shelter. Route cables through the false ceiling, cornice or trunking instead.",
+    aps.length ? "Each ceiling AP takes one Cat6 cable back to the PoE switch at the main router. It needs no power socket at the ceiling." : "If coverage is short, a Cat6 point in the ceiling now lets you add a ceiling AP later without hacking.",
+    nodes.length ? "Mesh nodes link back by Wi-Fi. Give each a power socket in the open, not inside a cabinet or behind the TV." : "",
+    "Run Cat6 in conduit or trunking with a draw wire. Leave about 3 m of slack at the router and 0.5 m at each point.",
+    "Positions are in metres from the top-left outer corner of each level, as on the rulers. Check them on site against the real walls.",
+  ].filter(Boolean);
+  g.textBaseline = "alphabetic";
+  notes.forEach((t, i) => { g.fillStyle = "#ffe3e9"; g.beginPath(); g.arc(78, y - 6, 13, 0, 7); g.fill(); g.fillStyle = "#c43a5c"; g.font = `700 14px ${SF}`; g.textAlign = "center"; g.fillText(`${i + 1}`, 78, y - 1); g.textAlign = "left";
+    g.fillStyle = INK; g.font = `500 16px ${SF}`; y = wrapText(g, t, 104, y, PW - 180, 25) + 12; });
+  // sign-off
+  const sy = Math.max(y + 40, TY - 120);
+  if (sy < TY - 50) { g.font = `500 13px ${SF}`; g.fillStyle = SOFT; g.strokeStyle = INK; g.lineWidth = 1;
+    [["Homeowner", 64], ["ID or contractor", 444], ["Date agreed", 824]].forEach(([t, x]) => { g.beginPath(); g.moveTo(x, sy + 40); g.lineTo(x + 340, sy + 40); g.stroke(); g.fillText(t.toUpperCase(), x, sy + 62); }); }
+  return c;
+}
+let sheetPages = [];
+async function buildSheet() {
+  try { await Promise.all([`600 30px Unbounded`, `500 16px "Plus Jakarta Sans"`, `700 16px "Plus Jakarta Sans"`].map(f => document.fonts.load(f))); } catch (e) {}
+  const logo = await loadLogo();
+  const Ls = []; for (let k = 0; k < floors.length; k++) Ls.push(await levelData(k));
+  const items = sheetItems(), s0 = plan.k != null && SAMPLES[plan.k], name = s0 ? s0.name : "Your floor plan", pages = Ls.length + 1;
+  const out = Ls.map((L, k) => levelPage(k, L, items, name, k + 1, pages, logo));
+  out.push(summaryPage(Ls, items, name, pages, pages, logo));
+  return out;
+}
+const saveBlob = (b, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+let jspdfP = null;
+const loadJsPdf = () => jspdfP || (jspdfP = new Promise((ok, no) => { if (window.jspdf) return ok(); const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; sc.onload = () => ok(); sc.onerror = () => { jspdfP = null; no(new Error("jsPDF unavailable")); }; document.head.appendChild(sc); }));
+$("bSheet").onclick = async () => {
+  if (!ready || searching || !ai) return;
+  const b = $("bSheet"); b.disabled = true; b.textContent = "Preparing the sheet…";
+  try {
+    sheetPages = await buildSheet();
+    $("sheetPages").innerHTML = ""; for (const c of sheetPages) { const im = new Image(); im.src = c.toDataURL("image/png"); im.alt = "Handover sheet page"; $("sheetPages").appendChild(im); }
+    $("sheetMsg").textContent = inFrame ? "Open Huelumi in its own tab to download the PDF. You can preview the pages here." : `${sheetPages.length} pages: one per level, then the bill of materials.`;
+    $("sheetDlg").showModal();
+  } catch (e) { console.warn(e); $("saveMsg").textContent = "Couldn't build the sheet. Try again."; }
+  b.disabled = false; b.textContent = "Contractor handover sheet";
+};
+$("bSheetX").onclick = () => $("sheetDlg").close();
+$("bSheetPng").onclick = () => {
+  const c = document.createElement("canvas"); c.width = PW; c.height = PH * sheetPages.length; const g = c.getContext("2d");
+  sheetPages.forEach((p, i) => g.drawImage(p, 0, i * PH)); c.toBlob(b => saveBlob(b, "huelumi-network-plan.png"));
+};
+function printSheet() { const a = $("printArea"); a.innerHTML = ""; for (const c of sheetPages) { const im = new Image(); im.src = c.toDataURL("image/png"); a.appendChild(im); } $("sheetDlg").close(); setTimeout(() => window.print(), 300); }
+$("bPrint").onclick = printSheet;
+$("bPdf").onclick = async () => {
+  const b = $("bPdf"); b.disabled = true; b.textContent = "Making PDF…";
+  try {
+    await loadJsPdf(); const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    sheetPages.forEach((p, i) => { if (i) doc.addPage(); doc.addImage(p.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297); });
+    doc.save("huelumi-network-plan.pdf");
+  } catch (e) { $("sheetMsg").textContent = "Couldn't make the PDF here, so we opened the print dialog. Choose Save as PDF."; printSheet(); }
+  b.disabled = false; b.textContent = "Download PDF";
+};
+if (inFrame) { $("bPdf").hidden = true; $("bSheetPng").hidden = true; }
+
 // ---------- static content ----------
 $("ramp").style.background = `linear-gradient(90deg,${[0, 51, 102, 153, 204, 255].map(i => `rgb(${TURBO[i * 3]},${TURBO[i * 3 + 1]},${TURBO[i * 3 + 2]})`).join(",")})`;
 $("scale").innerHTML = BANDS.map((b, k) => `<div class="lvl" style="--c:${b[2]}"><i></i><b>${b[1]} · ${k === 5 ? "below −85" : (k === 0 ? "−50 or better" : `${dbm(BANDS[k - 1][0] - 1)} to ${dbm(b[0])}`)}</b><span>${b[3]}${k < 5 ? ` · about ${fmtSpeed(k === 0 ? -45 : (BANDS[k - 1][0] + b[0]) / 2)}` : ""}</span></div>`).join("");
 renderSaved();
 
 // ---------- start ----------
-{ const s0 = sampleInfo(Math.max(0, SAMPLES.findIndex(s => s.name === "4-room"))); plan = { ...s0, m: undefined }; mat = s0.m; orig = mat.slice(); computeInside(); findMain(true); renderLevels(); showSize(); draw(); }
+window.__readDbg = im => { const r = imageToMaterial(im); return r ? { mat: Array.from(r.mat), info: r.dbg } : null; };
+{ const s0 = sampleInfo(Math.max(0, SAMPLES.findIndex(s => s.name === "4-room"))); plan = { ...s0, m: undefined }; mat = s0.m; orig = mat.slice(); computeInside(); findMain(true); defaultDevices(); renderLevels(); showSize(); renderDevices(); draw(); }
 (async () => {
   let shared = null; window.__encode = encodeSetup; window.__plan = () => plan;
   window.__dbg = () => ({ pxm: plan.pxm, lvl, levels: floors.length, routers: routers.map(r => [r.x, r.y, r.z, !!r.map, r.map && r.map[r.y * S + r.x], r.link]), ai: ai && [Math.min(...ai), Math.max(...ai)], busy, pending, ins: inside.reduce((a, b) => a + b, 0) });

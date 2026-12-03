@@ -165,16 +165,54 @@ function components(bin, W, H, diag) { // labels + sizes for pixels where bin is
   }
   return { lab, size, n };
 }
-function imageToMaterial(img) {
+function localMax(src, W, H, r) {   // separable max filter
+  const t = new Uint8Array(W * H), o = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 0; const a = Math.max(0, x - r), b = Math.min(W - 1, x + r); for (let k = a; k <= b; k++) { const v = src[y * W + k]; if (v > m) m = v; } t[y * W + x] = m; }
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) { let m = 0; const a = Math.max(0, y - r), b = Math.min(H - 1, y + r); for (let k = a; k <= b; k++) { const v = t[k * W + x]; if (v > m) m = v; } o[y * W + x] = m; }
+  return o;
+}
+function boxBlur(src, W, H, r) {      // separable running-mean blur
+  const t = new Float32Array(W * H), o = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) { let s = 0, n = 0; for (let x = 0; x <= Math.min(W - 1, r); x++) { s += src[y * W + x]; n++; }
+    for (let x = 0; x < W; x++) { t[y * W + x] = s / n; const add = x + r + 1, del = x - r; if (add < W) { s += src[y * W + add]; n++; } if (del >= 0) { s -= src[y * W + del]; n--; } } }
+  for (let x = 0; x < W; x++) { let s = 0, n = 0; for (let y = 0; y <= Math.min(H - 1, r); y++) { s += t[y * W + x]; n++; }
+    for (let y = 0; y < H; y++) { o[y * W + x] = s / n; const add = y + r + 1, del = y - r; if (add < H) { s += t[add * W + x]; n++; } if (del >= 0) { s -= t[del * W + x]; n--; } } }
+  return o;
+}
+function imageToMaterial(img, cropped = false) {
   const sc = 1024 / Math.max(img.width, img.height), W = Math.max(1, Math.round(img.width * sc)), H = Math.max(1, Math.round(img.height * sc)), N = Math.max(W, H);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H);
   const px = g.getImageData(0, 0, W, H).data, gray = new Uint8Array(W * H), hist = new Float64Array(256);
   for (let i = 0; i < W * H; i++) gray[i] = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8;
+  // screenshots: the plan sits on a light page inside a browser window, dock, chat apps... crop to the largest light area first
+  let ringLight = 0, ringN = 0; for (let x = 0; x < W; x++) for (const y of [0, H - 1]) { ringN++; if (gray[y * W + x] >= 200) ringLight++; }
+  for (let y = 0; y < H; y++) for (const x of [0, W - 1]) { ringN++; if (gray[y * W + x] >= 200) ringLight++; }
+  if (!cropped && ringLight / ringN < 0.6) {
+    const light = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) light[i] = gray[i] >= 200 ? 1 : 0;
+    const lc = components(light, W, H, false); let big = 0; for (let k = 1; k <= lc.n; k++) if (lc.size[k] > lc.size[big] || !big) big = k;
+    if (big && lc.size[big] > 0.12 * W * H) {
+      let x0 = W, x1 = 0, y0 = H, y1 = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (lc.lab[y * W + x] === big) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+      if (bw * bh < 0.85 * W * H && bw * bh > 0.15 * W * H) {
+        const cc = document.createElement("canvas"); cc.width = Math.round(bw / sc); cc.height = Math.round(bh / sc);
+        cc.getContext("2d").drawImage(img, x0 / sc, y0 / sc, bw / sc, bh / sc, 0, 0, cc.width, cc.height);
+        const r = imageToMaterial(cc, true); if (r) r.dbg.crop = [x0, y0, bw, bh]; return r;
+      }
+    }
+  }
   // dark-background drawings (blueprints, night mode): flip so walls are the dark ink
   const ring = []; for (let x = 0; x < W; x += 2) ring.push(gray[x], gray[(H - 1) * W + x]); for (let y = 0; y < H; y += 2) ring.push(gray[y * W], gray[y * W + W - 1]);
   ring.sort((p, q) => p - q);
   if (ring[ring.length >> 1] < 110) for (let i = 0; i < W * H; i++) gray[i] = 255 - gray[i];
+  // uneven lighting (phone photos, scans, shaded brochures): divide by the local paper brightness
+  { const r = Math.max(8, Math.round(0.03 * N)), bg = localMax(gray, W, H, r), smp = [];
+    for (let i = 0; i < W * H; i += 13) smp.push(bg[i]); smp.sort((p, q) => p - q);
+    if (!window.__noFlat && smp[Math.floor(smp.length * 0.9)] - smp[Math.floor(smp.length * 0.1)] > 25) {
+      const sm = boxBlur(bg, W, H, r);
+      for (let i = 0; i < W * H; i++) gray[i] = Math.min(255, Math.round(gray[i] * 255 / Math.max(40, sm[i])));
+    } }
   for (let i = 0; i < W * H; i++) hist[gray[i]]++;
   const otsu = hi => { let n = 0, sum = 0, sumB = 0, wB = 0, best = -1, t = hi >> 1; for (let i = 0; i <= hi; i++) { n += hist[i]; sum += i * hist[i]; }
     for (let i = 0; i < hi; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sumB += i * hist[i]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; t = i; } } return t; };
@@ -236,5 +274,5 @@ function imageToMaterial(img) {
     if (k) { ad[o] = COL[k][0]; ad[o + 1] = COL[k][1]; ad[o + 2] = COL[k][2]; ad[o + 3] = 255; }
     else if (dark[i]) { ad[o] = 42; ad[o + 1] = 23; ad[o + 2] = 51; ad[o + 3] = 60; } }
   actx.putImageData(ai2, 0, 0);
-  return { mat, ink, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell } };
+  return { mat, ink, art: { canvas: ac, gx: ox, gy: oy, gw: aw / cell, gh: ah / cell }, dbg: { th, m, dark: dark.reduce((p, q) => p + q, 0) / (W * H) } };
 }
