@@ -221,6 +221,44 @@ details.more[open] summary::after{content:"−"}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 footer .logo{font-size:18px;color:var(--ink)}
 footer .logo svg{width:28px;height:28px;border-radius:8px}
+
+/* live help chat */
+.chat-fab{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--grad);color:#2a1733;box-shadow:0 10px 28px -8px rgba(232,85,122,.65),0 2px 6px rgba(42,23,51,.18);display:grid;place-items:center;transition:transform .18s}
+.chat-fab:hover{transform:translateY(-2px) scale(1.04)}
+.chat-fab svg{width:28px;height:28px}
+.chat-fab .dot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid #fff}
+.chat-fab[aria-expanded="true"] .dot{display:none}
+.chat{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + 74px);z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px -16px rgba(42,23,51,.38);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:chatIn .18s ease-out}
+@keyframes chatIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:var(--plum2);color:#fff}
+.chat-h svg{width:34px;height:34px;border-radius:10px;flex:none}
+.chat-h b{display:block;font:600 15px/1.2 Unbounded,sans-serif}
+.chat-h small{display:flex;align-items:center;gap:6px;font-size:12px;color:#e3d6ea}
+.chat-h small i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.chat-h small i.off{background:#ffb23e}
+.chat-h button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}
+.chat-h button:hover{background:rgba(255,255,255,.12)}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--panel2)}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--plum2);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg.typing{color:var(--soft)}
+.msg.typing span{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:var(--dusk);animation:blink 1s infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0;background:var(--panel2)}
+.chat-chips button{font:500 12.5px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 10px;cursor:pointer}
+.chat-chips button:hover{border-color:var(--rose);color:var(--rose)}
+.chat-f{display:flex;gap:8px;padding:10px 12px 12px;background:var(--panel2);border-top:1px solid var(--line)}
+.chat-f textarea{flex:1;resize:none;height:42px;max-height:110px;font:14px/1.4 "Plus Jakarta Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.chat-f textarea:focus{outline:2px solid #ffb6c5;border-color:var(--rose)}
+.chat-f button{flex:none;width:42px;height:42px;border-radius:12px;border:0;background:var(--grad);cursor:pointer;display:grid;place-items:center;color:#2a1733}
+.chat-f button:disabled{opacity:.5;cursor:default}
+.chat-ai{margin:10px 12px 0;padding:10px 12px;border:1px dashed var(--rose);border-radius:12px;background:#fff5f8;color:var(--ink);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:left}
+.chat-ai small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.chat-note{font-size:11px;color:var(--soft);text-align:center;padding:0 12px 8px;background:var(--panel2)}
+@media(max-width:600px){.chat{right:8px;left:8px;width:auto;bottom:calc(max(8px,env(safe-area-inset-bottom,0px)) + 72px);height:min(70dvh,560px)}.chat-fab{width:54px;height:54px;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px))}}
+@media print{.chat,.chat-fab{display:none!important}}
 </style>
 
 </head>
@@ -444,6 +482,25 @@ Huelumi</a>
   <span>© 2026 Huelumi</span>
 </div></footer>
 
+<button class="chat-fab" id="chatFab" aria-label="Chat with Twinkle, the Huelumi assistant" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span class="dot"></span></button>
+<section class="chat" id="chat" role="dialog" aria-label="Twinkle, the Huelumi assistant" hidden>
+  <div class="chat-h"><svg viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="16" fill="#2a1733"/>
+  <path d="M14 12V50H52" fill="none" stroke="#fbf7fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M23.74 32.15A10 10 0 0 1 31.85 40.26" stroke="#ff8fa3"/>
+    <path d="M25.13 24.27A18 18 0 0 1 39.73 38.87" stroke="#ffb23e"/>
+    <path d="M26.51 16.40A26 26 0 0 1 47.61 37.49" stroke="#c6e84b"/>
+  </g>
+  <circle cx="22" cy="42" r="4.5" fill="#ff8fa3"/>
+</svg>
+<div><b>Twinkle</b><small><i id="chatDot"></i><span id="chatStatus">Here to help</span></small></div><button id="chatX" aria-label="Close chat">×</button></div>
+  <button class="chat-ai" id="chatAI" hidden>✨ Turn on AI chat <small>one-time download (about 1 GB, use Wi-Fi), then it runs privately on your phone</small></button>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-f" id="chatF"><textarea id="chatIn" rows="1" placeholder="Ask me anything…" aria-label="Message"></textarea><button id="chatSend" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="chat-note">Twinkle runs privately on your device and can make mistakes.</div>
+</section>
 <dialog class="sheet" id="sheetDlg" aria-label="Contractor handover sheet">
   <div class="sheet-h"><h3>Contractor handover sheet</h3><button class="btn primary" id="bPdf">Download PDF</button><button class="btn" id="bSheetPng">Download image</button><button class="btn" id="bPrint">Print</button><button class="btn" id="bSheetX" aria-label="Close">Close</button></div>
   <p class="muted" id="sheetMsg" style="margin:0;padding:8px 16px 0;background:var(--panel2)"></p>
@@ -1793,6 +1850,293 @@ if (inFrame) { $("bPdf").hidden = true; $("bSheetPng").hidden = true; }
 $("ramp").style.background = `linear-gradient(90deg,${[0, 51, 102, 153, 204, 255].map(i => `rgb(${TURBO[i * 3]},${TURBO[i * 3 + 1]},${TURBO[i * 3 + 2]})`).join(",")})`;
 $("scale").innerHTML = BANDS.map((b, k) => `<div class="lvl" style="--c:${b[2]}"><i></i><b>${b[1]} · ${k === 5 ? "below −85" : (k === 0 ? "−50 or better" : `${dbm(BANDS[k - 1][0] - 1)} to ${dbm(b[0])}`)}</b><span>${b[3]}${k < 5 ? ` · about ${fmtSpeed(k === 0 ? -45 : (BANDS[k - 1][0] + b[0]) / 2)}` : ""}</span></div>`).join("");
 renderSaved();
+
+// ---------- Twinkle: live help chat with an AI that runs in the visitor's browser ----------
+{
+  const MODEL = window.__twinkleModel || "onnx-community/Qwen2.5-1.5B-Instruct", SMALL = "onnx-community/Qwen2.5-0.5B-Instruct", TJS = window.__tjsURL || "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+  const log = $("chatLog"), inp = $("chatIn"), hist = []; let opened = false, sending = false;
+  let gen = null, lite = false, loading = null, loadPct = 0, aiFailed = false, lastTopic = "";
+  const phone = matchMedia("(max-width: 700px)").matches || /iPhone|iPad|Android/i.test(navigator.userAgent);
+  function planContext() {
+    try {
+      const L = [], st = ai ? roomStats() : [];
+      L.push(`Levels: ${floors.length}, viewing level ${lvl + 1}. Home width about ${Math.round(extent() * (plan.pxm || 0.1))} m. Goal: ${GOALS[goal]} (${goal} dBm).`);
+      L.push("Hardware: " + routers.map((r, k) => `${rName(k)}${floors.length > 1 ? " (level " + (r.z + 1) + ")" : ""}${r.t === "node" && r.link != null ? ", backhaul " + Math.round(r.link) + " dBm" : ""}`).join("; "));
+      if (rooms.list.length && st.length) L.push("Rooms (avg dBm, share meeting goal): " + rooms.list.map((r, k) => `${(roomMeta[r.no] || {}).name || r.auto}${r.shelter ? " [shelter]" : ""} ${Math.round(st[k].avg)} / ${Math.round(st[k].good * 100)}%`).join("; "));
+      if (devices.length) L.push("Devices: " + devices.map(d => { const v = devState(d); return `${DEV[d.t].name} ${DEV[d.t].need == null ? "wired" : v.v == null ? "unknown" : Math.round(v.v) + " dBm " + (v.ok ? "OK" : "TOO WEAK (needs " + DEV[d.t].need + ")")}`; }).join("; "));
+      return L.join("\n");
+    } catch (e) { return ""; }
+  }
+  const FAQ = [...document.querySelectorAll("#faq details")].map(d => ({ q: d.querySelector("summary").textContent, a: d.querySelector("p").textContent }));
+  const STOP = /^(the|and|for|can|how|what|does|why|should|which|with|you|are|this|that|will|where|from|get|use|have|your|its|not|but|any|all|out|too|was|has|our)$/;
+  const words = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !STOP.test(w));
+  function faqFor(q, n = 2) {
+    const qw = new Set(words(q));
+    return FAQ.map(f => { let sc = 0; for (const x of new Set(words(f.q + " " + f.a))) if (qw.has(x)) sc++; return [sc, f]; }).filter(x => x[0] >= 2).sort((x, y) => y[0] - x[0]).slice(0, n).map(x => x[1]);
+  }
+  const FACTS = `Huelumi is a free website for planning home Wi-Fi before renovating, made for Singapore homes (HDB flats, condos, landed). Users load a floor plan (template, image, screenshot, photo or PDF), mark structural/shelter walls, place a main router (at the fibre point), ceiling access points (wired by Cat6 with PoE) and mesh nodes, pin smart devices (doorbell, camera, smart lock, TV, hub, LAN points), and download a contractor handover sheet with X/Y positions, Cat6 runs and a shopping list. Signal is in dBm: closer to zero is stronger; -50 excellent, -67 fine for video calls, -75 basic browsing, below -80 poor. Concrete and the household shelter block Wi-Fi strongly; HDB does not allow drilling the shelter. Everything runs in the browser; nothing is uploaded.`;
+  // answers that need exact numbers from the plan come from the app itself
+  // Singlish, shorthand and typos -> plain English before anything else reads the message
+  const SL = [
+    [/\bgot\b/g, "have"], [/\banot\b|\bonot\b|\ba not\b/g, "or not"], [/\bcan or not\b/g, "is it possible"], [/\bcan\?$/g, "is it possible?"],
+    [/\b(lah|leh|lor|meh|sia|hor|liao|lei|bah|mah|ah|eh|ya|wah|alamak|aiyo|aiya)\b/g, ""],
+    [/\bu\b/g, "you"], [/\bur\b/g, "your"], [/\br\b/g, "are"], [/\bwat\b|\bwht\b|\bwhat's\b/g, "what is"], [/\bdun\b|\bdon\b|\bdont\b/g, "don't"], [/\bcant\b/g, "can't"],
+    [/\bpls\b|\bplz\b/g, "please"], [/\babt\b/g, "about"], [/\bhw\b/g, "how"], [/\bbc\b|\bcos\b|\bcuz\b/g, "because"], [/\bwan\b|\bwanna\b/g, "want to"], [/\bnv\b/g, "never"],
+    [/\bkn\b|\bknn\b|\bcb\b|\bwtf\b|\bfk\b|\bfuck\w*\b/g, ""], [/\bthx\b|\btq\b|\bty\b/g, "thanks"], [/\bmeh\b/g, ""], [/\bsiao\b/g, "crazy"], [/\bpaiseh\b/g, "sorry"], [/\bshiok\b/g, "great"],
+    [/\bhow much ah\b/g, "how much is it"], [/\bwhere got\b/g, "there is no"], [/\bsure or not\b/g, "are you sure"], [/\bwifi\b/g, "Wi-Fi"],
+  ];
+  function plain(q) { let t = " " + q.toLowerCase() + " "; for (const [re, to] of SL) t = t.replace(re, to); t = t.replace(/\s+/g, " ").trim(); return t || q; }
+  const MAKER = /\bwho(se|'s| is| was| did)?\b.*\b(made|make|create[sd]?|built|build|develop(ed|s)?|design(ed|s)?|own(s|ed|er)?|found(ed|er)?|start(ed)?|behind|runs?|invent(ed|or)?|coded|program(med)?|wrote|idea|came up)|creator|founder|developer|inventor|\bauthor|\bowner|made (by|it|this)|built by|created by|invented by|behind (this|huelumi)/i;
+  const MAKER_A = "Huelumi was made by a Year 1 Business Analytics (BZA) undergraduate at NUS. It started as a project to help Singapore homeowners plan their Wi-Fi before renovating.";
+  const PRICE = /promo\w*|sale|discount|deal|voucher|coupon|price|pricing|cost|how much|\bfree\b|\bpay\b|paid|charge|subscription|premium|\bplan(s)? (price|cost)/i, HW = /mesh|node|\baps?\b|access point|router|cable|cat ?6|camera|doorbell|lock|\btv\b|switch|contractor|electrician|renovat/i;
+  // short follow-ups ("legit ah", "really?", "ok", "huh") answered from what Twinkle just said
+  function followUp(q) {
+    const t = q.toLowerCase().replace(/[?!.~]+/g, " ").trim(), n = t.split(/\s+/).length;
+    if (n > 6) return null;
+    if (/^(legit|real|really|serious|seriously|sure|confirm|true|for real|no joke|no catch|is it true|are you sure|you sure|no lie|confirm or not|really or not|cannot be|no way|got catch|any catch|truly)\b/.test(t) || /\b(legit|for real|no catch|confirm plus chop)\b/.test(t)) {
+      if (lastTopic === "price") return "Yes, legit! Huelumi is 100% free. No hidden costs, no account, no trial that runs out, and nothing to buy from us.";
+      if (lastTopic === "maker") return "Yes, really! Huelumi is a student project by a Year 1 Business Analytics (BZA) undergraduate at NUS.";
+      if (lastTopic === "fixed") return "Yes, that one's from Huelumi's own guide, so you can trust it. Anything else you'd like to check?";
+      return "I believe so, but I'm a small AI that runs on your device, so please double-check anything important. Want me to explain more?";
+    }
+    if (/^(ok|okay|oic|i see|cool|nice|wow|lol|haha+|hehe+|great|alright|noted|k|kk|got it|swee|steady|power|shiok|good|thanks|thank you|thx|ty|tq)\b/.test(t))
+      return /^(thanks|thank you|thx|ty|tq)/.test(t) ? "Anytime! ✨ Shout if you need anything else." : "😊 Anything else? I can check which rooms have weak Wi-Fi, suggest where a mesh node or AP should go, or just chat.";
+    if (/^(huh|what|wat|hah|eh|ah|ha|\?|what do you mean|what you mean|don't understand|dont understand|cannot understand|confused)$/.test(t) || t === "")
+      return "Sorry, that wasn't clear! Could you say it another way? You can ask about Wi-Fi in your rooms, mesh nodes, ceiling APs, cabling, or anything else.";
+    if (/^(no|nope|nah|never mind|nvm|nothing|no thanks)\b/.test(t)) return "No problem! I'm here if you need me. ✨";
+    return null;
+  }
+  // feelings get a caring fixed reply, never the small AI's guess
+  function ships(q) {
+    if (!/\bship+(ing)?\s*names?\b|\bship (us|me|them|the two)\b|couple names?|(combine|merge|mix|blend)\w* (our |the |two |both )?names/i.test(q)) return null;
+    const stop = /^(is|was|the|a|an|my|your|his|her|our|and|what|some|ship|name|names|me|i|he|she|for|of|to|are|cute|good)$/i;
+    let names = [], m, re = /(?:name\s*(?:is|'s|=|:)?|named|called)\s+([a-z]{2,})/gi;
+    while ((m = re.exec(q))) if (!stop.test(m[1])) names.push(m[1]);
+    if (names.length < 2) { const p = q.match(/\b([a-z]{2,})\s*(?:and|&|\+|x|n)\s*([a-z]{2,})\s*$/i) || q.match(/(?:for|of)\s+([a-z]{2,})\s*(?:and|&|\+|x|n)\s*([a-z]{2,})/i); if (p) names = [p[1], p[2]].filter(n => !stop.test(n)); }
+    if (names.length < 2) return "Ooh, ship names! 💕 Tell me both names, like \"ship names for Dylan and Megan\", and I'll mix them for you.";
+    const cap = w => w[0].toUpperCase() + w.slice(1).toLowerCase();
+    const A = names[0].toLowerCase(), B = names[1].toLowerCase(), set = new Set();
+    const add = w => { if (w.length > 2 && w !== A && w !== B) set.add(cap(w)); };
+    add(A.slice(0, Math.ceil(A.length / 2)) + B.slice(Math.floor(B.length / 2)));
+    add(B.slice(0, Math.ceil(B.length / 2)) + A.slice(Math.floor(A.length / 2)));
+    add(A.slice(0, 2) + B.slice(1)); add(B.slice(0, 2) + A.slice(2));
+    add(A.slice(0, 3) + B.slice(-3)); add(B.slice(0, 3) + A.slice(-3));
+    return "Cute! 💕 Ship names for " + cap(A) + " and " + cap(B) + ": **" + [...set].slice(0, 5).join("**, **") + "**. Which one's your fave?";
+  }
+  function feelings(q) {
+    const t = q.toLowerCase();
+    if (/kill (myself|me)|suicid|want(ed)? to die|wanna die|end (it all|my life)|don'?t want to (live|be alive|exist)|self[- ]?harm|hurt myself|cut myself|no reason to live|better off dead|unalive/.test(t))
+      return "I'm really sorry you're feeling this way, and I'm glad you said something. You don't have to go through this alone. Please reach out to Samaritans of Singapore: call 1767 (24 hours) or WhatsApp 9151 1767. If you're in danger right now, call 995. I'm still here if you want to keep talking.";
+    if (/(nobody|no one|noone|no1) (loves?|likes?|cares?( about| for)?|wants?) me|i'?m (so |very |really )?(sad|lonely|alone|depressed|upset|down|unloved|tired of everything)|feel(ing)? (so |very |really )?(sad|lonely|alone|down|empty|unloved|worthless|hopeless)|i hate (my life|myself)|i'?m worthless|life sucks|i'?m not okay/.test(t))
+      return "I'm sorry you're feeling that way. That sounds really hard. 💛 You matter, even on days it doesn't feel like it. It can help to talk to someone you trust, and if it ever feels too heavy, Samaritans of Singapore are there 24/7 at 1767. Do you want to tell me what's been going on?";
+    if (/^(do |did )?(you|u) (love|like|luv) me|^i (love|luv|like) (you|u)\b|marry me|be my (gf|bf|girlfriend|boyfriend|partner)|are (you|u) single/.test(t.trim()))
+      return "Aww 💛 I'm an AI, so I can't love the way people do, but I really enjoy chatting with you. What's on your mind?";
+    return null;
+  }
+  function planAnswer(q) {
+    const t = q.toLowerCase(); if (!ai) return null;
+    const G = GOALS[goal].replace("Good for ", ""), st = roomStats(), nm = r => (roomMeta[r.no] || {}).name || r.auto;
+    if (/weak|dead ?zone|which rooms?|my coverage|coverage (is|like)|how('s| is) my/.test(t)) {
+      const weak = rooms.list.map((r, k) => [r, st[k]]).filter(([r, s]) => s.avg < goal && !r.shelter).sort((x, y) => x[1].avg - y[1].avg);
+      const bad = devices.filter(d => !devState(d).ok);
+      let a = weak.length ? `Short of ${G}: ${weak.map(([r, s]) => `${nm(r)} (${dbm(s.avg)} dBm)`).join(", ")}.` : `Every room is good for ${G} right now.`;
+      if (bad.length) a += ` Too weak: ${bad.map(d => DEV[d.t].name).join(", ")}.`;
+      if (weak.length || bad.length) a += routers.length < MAXR ? ` Add a ceiling AP if you're renovating, or a mesh node about halfway between the router and ${weak.length ? nm(weak[0][0]) : "those devices"}. You'll find both under Hardware.` : " Try dragging your units closer to those spots.";
+      else { const best = rooms.list.map((r, k) => [r, st[k]]).sort((x, y) => y[1].avg - x[1].avg)[0]; if (best) a += ` Strongest is ${nm(best[0])} at ${dbm(best[1].avg)} dBm.`; }
+      return a;
+    }
+    if (/how (much|many) (cat ?6|cable)|cable length|total cable/.test(t)) {
+      const runs = [...routers.slice(1).filter(r => r.t === "ap"), ...devices.filter(d => DEV[d.t].need == null)];
+      if (!runs.length) return "You have no wired APs or LAN points yet, so no Cat6 runs. Add a ceiling AP or a LAN data point and I'll total it up.";
+      const m = runs.reduce((a, o) => a + cableM(o), 0);
+      return `About ${m} m of Cat6 for ${runs.length} run${runs.length > 1 ? "s" : ""} from the main router, including 3 m spare each. Buy a 305 m box only if you have a lot of points; otherwise ask your electrician to quote by the run. The handover sheet lists each run.`;
+    }
+    return null;
+  }
+  function quickAnswer(q) {
+    const t = q.toLowerCase().trim();
+    if (MAKER.test(t)) return MAKER_A;
+    if (PRICE.test(t) && !HW.test(t)) return "Huelumi is completely free: no account, no subscription and nothing to pay, so there's no sale or promo to wait for. Everything, including the contractor handover sheet, is free to use.";
+    if (/^(hi|hello|hey|yo|hiya|good (morning|afternoon|evening))\b/.test(t)) return "Hi! I'm Twinkle ✨ Ask me anything: your Wi-Fi plan, renovation wiring, or something random.";
+    if (/^(thanks|thank you|thx|ty)\b/.test(t)) return "Anytime! ✨";
+    const tip = TIPS.find(x => x[0].test(t)); if (tip) return tip[1];
+    const f = faqFor(q, 1)[0]; if (f) return f.a;
+    return null;
+  }
+  let aiErr = "";
+  // each attempt runs in its own worker, so a crash (e.g. out of memory) can't break the next one
+  const WORKER = `import { pipeline, TextStreamer, env } from "${TJS}";
+let gen;
+self.onmessage = async ({ data }) => {
+  if (data.type === "load") {
+    try {
+      if (data.host) { env.remoteHost = data.host; env.remotePathTemplate = "{model}/"; }
+      if (data.nocache) env.useBrowserCache = false;
+      if (data.wasmPaths) env.backends.onnx.wasm.wasmPaths = data.wasmPaths;
+      gen = await pipeline("text-generation", data.model, { device: data.device, dtype: data.dtype, progress_callback: e => { if (e.status === "progress" && e.total) postMessage({ type: "progress", file: e.file, loaded: e.loaded, total: e.total }); } });
+      await gen([{ role: "user", content: "hi" }], { max_new_tokens: 1 });
+      postMessage({ type: "ready" });
+    } catch (e) { postMessage({ type: "error", error: String(e && e.message || e) }); }
+  } else if (data.type === "gen") {
+    try {
+      const streamer = new TextStreamer(gen.tokenizer, { skip_prompt: true, skip_special_tokens: true, callback_function: t => postMessage({ type: "token", id: data.id, t }) });
+      const r = await gen(data.msgs, { ...data.opts, streamer });
+      postMessage({ type: "done", id: data.id, text: r[0].generated_text.at(-1).content });
+    } catch (e) { postMessage({ type: "error", id: data.id, error: String(e && e.message || e) }); }
+  }
+};`;
+  const wURL = URL.createObjectURL(new Blob([WORKER], { type: "text/javascript" }));
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  function tryLoad(cfg, onProgress) {
+    return new Promise((res, rej) => {
+      let w; try { w = new Worker(wURL, { type: "module" }); } catch (e) { return rej(e); }
+      w.onmessage = ({ data }) => { if (data.type === "progress") onProgress(data); else if (data.type === "ready") res(w); else if (data.type === "error") { w.terminate(); rej(new Error(data.error)); } };
+      w.onerror = e => { e.preventDefault && e.preventDefault(); w.terminate(); rej(new Error(e.message || "worker crashed")); };
+      w.postMessage({ type: "load", host: window.__tjsHost || null, wasmPaths: window.__wasmPaths || null, ...cfg });
+    });
+  }
+  function wrap(w) {
+    let n = 0; const jobs = {};
+    w.onmessage = ({ data }) => { const j = jobs[data.id]; if (!j) return; if (data.type === "token") j.tok(data.t); else if (data.type === "done") { delete jobs[data.id]; j.res(data.text); } else if (data.type === "error") { delete jobs[data.id]; j.rej(new Error(data.error)); } };
+    w.onerror = e => { e.preventDefault && e.preventDefault(); for (const k in jobs) { jobs[k].rej(new Error("AI crashed")); delete jobs[k]; } gen = null; setStatus("AI stopped · tap to restart"); $("chatAI").hidden = false; $("chatAI").innerHTML = "↻ Restart the AI <small>It stopped, probably out of memory.</small>"; };
+    return (msgs, opts, tok) => new Promise((res, rej) => { const id = ++n; jobs[id] = { res, rej, tok }; w.postMessage({ type: "gen", id, msgs, opts }); });
+  }
+  async function loadAI() {
+    if (gen) return gen; if (loading) return loading;
+    aiFailed = false; aiErr = "";
+    loading = (async () => {
+      const errs = [];
+      let gpu = false, f16 = false;
+      try { const ad = navigator.gpu && await navigator.gpu.requestAdapter(); gpu = !!ad; f16 = !!(ad && ad.features.has("shader-f16")); } catch (e) {}
+      const tiers = [];
+      if (gpu && (f16 || window.__twinkleDtype)) tiers.push({ id: "gpu-big", model: MODEL, device: "webgpu", dtype: window.__twinkleDtype || "q4f16", lite: false });
+      if (gpu) tiers.push({ id: "gpu-small", model: SMALL, device: "webgpu", dtype: "q4", lite: true });
+      tiers.push({ id: "cpu-q4", model: SMALL, device: "wasm", dtype: "q4", lite: true }, { id: "cpu-q8", model: SMALL, device: "wasm", dtype: "q8", lite: true }, { id: "cpu-q8-nc", model: SMALL, device: "wasm", dtype: "q8", lite: true, nocache: true });
+      const bad = (lsGet("twinkleBad2") || "").split(","), good = lsGet("twinkleGood2");
+      const order = tiers.filter(t => !bad.includes(t.id)); if (good) order.sort((x, y) => (y.id === good) - (x.id === good));
+      setStatus("Waking up… 0%"); $("chatDot").className = "off";
+      for (const t of order.length ? order : tiers) {
+        const files = {};
+        try {
+          const w = await tryLoad(t, e => { files[e.file] = [e.loaded, e.total]; let a = 0, b = 0; for (const k in files) { a += files[k][0]; b += files[k][1]; } loadPct = Math.round(100 * a / Math.max(b, 1)); setStatus(`Waking up… ${loadPct}%`); });
+          const g = wrap(w);
+          setStatus("Checking the AI…");
+          const test = await Promise.race([g([{ role: "system", content: "You are a helpful assistant." }, { role: "user", content: "What is the capital of France? Reply with one word." }], { max_new_tokens: 10, do_sample: false }, () => {}), new Promise(r => setTimeout(() => r("timeout"), 90000))]);
+          if (!/paris/i.test(test || "")) { w.terminate(); throw new Error("gave a wrong answer in its self-check (" + String(test).slice(0, 40) + ")"); }
+          gen = g; lite = t.lite; lsSet("twinkleGood2", t.id); break;
+        } catch (e) {
+          errs.push(`${t.id}: ${e.message}`); console.warn("Twinkle: attempt failed", t.id, e);
+          if (!bad.includes(t.id)) { bad.push(t.id); lsSet("twinkleBad2", bad.filter(Boolean).join(",")); }
+          setStatus("Trying a lighter AI…");
+        }
+      }
+      loading = null;
+      if (gen) { setStatus(lite ? "AI ready (lite) · runs on your device" : "AI ready · runs on your device"); $("chatDot").className = ""; $("chatAI").hidden = true; return gen; }
+      aiFailed = true; aiErr = errs.join(" | ").slice(0, 400) || "unknown";
+      try { localStorage.removeItem("twinkleBad2"); } catch (e) {}   // let a retry try everything again
+      setStatus("AI couldn't start · quick answers"); $("chatDot").className = "off";
+      $("chatAI").hidden = false; $("chatAI").innerHTML = "↻ Try starting the AI again <small>Couldn't start: " + esc(aiErr) + "</small>";
+      return null;
+    })();
+    return loading;
+  }
+  function setStatus(t) { $("chatStatus").textContent = t; }
+  function add(role, text) { const el = document.createElement("div"); el.className = "msg " + (role === "user" ? "me" : "bot"); setText(el, role, text); log.appendChild(el); log.scrollTop = log.scrollHeight; return el; }
+  // fix misspellings of the name in AI replies (Huleumi, HueLumi, Heulumi...)
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99); return d[a.length][b.length]; };
+  const fixName = t => t.replace(/\b[Hh][A-Za-z]{3,8}\b/g, w => { const l = w.toLowerCase(); return /^h(u|e)/.test(l) && /[lm]/.test(l) && lev(l, "huelumi") <= 2 ? "Huelumi" : w; }).replace(/\btwinkel\b|\btwinklee\b|\btwinkie\b/gi, "Twinkle");
+  function setText(el, role, text) { text = String(text).trim(); if (role !== "user") text = fixName(text).replace(/[^.!?\n]*\[[A-Za-z][^\]\n]{0,30}\][^.!?\n]*[.!?]?\s*/g, "").replace(/(https?:\/\/)?(www\.)?huelumi\.(?!vercel\.app)[a-z.]*[a-z]/gi, "huelumi.vercel.app"); if (role === "user") el.textContent = text; else el.innerHTML = esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^\s*[-*] /gm, "• ").replace(/^#+\s*/gm, ""); }
+  const TIPS = [
+    [/cupboard|cabinet|\bdb box|distribution box|closet|\bhid(e|den|ing)\b/, "Don't put the router inside a cupboard or the DB box: doors and metal cut the signal a lot. Keep it out in the open, high up and central. If the fibre point is in a cupboard, run a Cat6 cable from it to an AP in the open."],
+    [/\bmesh\b|\bnodes?\b|\baps?\b|access points?|extender|repeater/, "Ceiling APs wired with Cat6 (PoE) give full speed in every room and suit renovations. Mesh nodes need no cables but must sit about halfway between the router and the weak room, where they still get a good signal; each wireless hop loses some speed. Extenders are the weakest option."],
+    [/shelter|\bbomb\b|concrete|structural|\bwalls?\b/, "The household shelter and structural walls are reinforced concrete and block most Wi-Fi. HDB does not allow drilling them, so route cables through the false ceiling or trunking and put an AP or node on the far side."],
+    [/\brouters?\b|fibre|fiber|\bont\b|modem/, "Put the main router near the fibre point, out in the open and as central as possible. Use Huelumi's map to test spots before the walls close up."],
+    [/\bspeed|\bslow\b|\blag|mbps|gaming|streaming|video calls?/, "Signal above -67 dBm is fine for video calls; above -60 dBm suits 4K and gaming. Slow Wi-Fi is usually distance and walls: add a wired AP or move the router."],
+    [/\bcat ?6\b|\bcables?\b|\bwiring\b|\blan\b|ethernet|data points?|\bpoe\b/, "Cat6 is enough for 10 Gbps up to about 55 m and carries PoE power for ceiling APs. Plan a data point at the TV, desk and each AP before the plastering and false ceiling go up."],
+  ];
+  const homey = /wi-?fi|wifi|router|mesh|\bap\b|signal|dbm|cable|cat ?6|renovat|shelter|room|plan|huelumi|coverage|internet|network|smart|doorbell|camera|lock|tv|fibre|fiber|speed|wall|contractor|electrician|\bid\b|hdb|bto|condo/i;
+  const ABOUT = "Huelumi (huelumi.vercel.app) was made by a Year 1 Business Analytics (BZA) undergraduate at NUS. It is free, needs no account, and runs in your browser. It helps people in Singapore plan Wi-Fi routers, access points and mesh nodes on their floor plan before renovating, and makes a handover sheet for the contractor.";
+  const aboutQ = /huelumi|\bfree\b|cost|price|\bpay|account|website|\bsite\b|\bapp\b|\blink|\burl\b|who (are|made)|what (are|is) (you|this)|twinkle/i;
+  let cloud = null, cloudProbe = null;
+  function probeCloud() {
+    if (!cloudProbe) cloudProbe = (location.protocol.startsWith("http") ? fetch("/api/twinkle", { cache: "no-store" }).then(r => r.ok ? r.json() : null) : Promise.resolve(null))
+      .then(j => (cloud = !!(j && j.ok))).catch(() => (cloud = false));
+    return cloudProbe;
+  }
+  function cloudOn() {
+    setStatus("AI ready · online"); $("chatDot").className = ""; $("chatAI").hidden = true;
+    document.querySelector(".chat-note").textContent = "Twinkle can make mistakes.";
+  }
+  async function cloudReply() {
+    let plan = ""; try { plan = planContext(); } catch (e) {}
+    const r = await fetch("/api/twinkle", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: hist.slice(-10), plan }) });
+    if (!r.ok) { if (r.status === 503) cloud = false; return null; }
+    const j = await r.json(); return (j.reply || "").trim() || null;
+  }
+  async function aiReply(q, el) {
+    const t = q.toLowerCase(), notes = TIPS.filter(x => x[0].test(t)).map(x => "- " + x[1]).slice(0, 2);
+    if (aboutQ.test(q)) notes.unshift("- " + ABOUT);
+    let ctx = "";
+    if (homey.test(q)) {
+      for (const f of faqFor(q, 1)) notes.push("- " + f.a);
+      if (/\bmy\b|room|plan|bedroom|kitchen|living|study/.test(t)) ctx = planContext();
+    }
+    const user = notes.length || ctx ? `${ctx ? `My current plan:\n${ctx}\n\n` : ""}${notes.length ? `Facts (true, use them):\n${notes.join("\n")}\n\n` : ""}Question: ${q}` : q;
+    const system = "You are Twinkle, a friendly chat assistant on the Huelumi website (huelumi.vercel.app). Reply briefly in one to three sentences. If a question is vague, ask a short follow-up question. Never make up links, names or facts, and never use placeholders like [Name]: if you don't know, say you're not sure.";
+    const msgs = [{ role: "system", content: system }, ...hist.slice(-5, -1), { role: "user", content: user }];
+    let out = "";
+    const full = await gen(msgs, { max_new_tokens: lite ? 180 : 260, do_sample: false, repetition_penalty: lite ? 1.15 : 1.05, no_repeat_ngram_size: lite ? 4 : 0 }, t => { out += t; el.classList.remove("typing"); setText(el, "bot", out); log.scrollTop = log.scrollHeight; });
+    return (out || full || "").trim();
+  }
+  async function send(text) {
+    text = text.trim(); if (!text || sending) return;
+    sending = true; $("chatSend").disabled = true; $("chatChips").innerHTML = "";
+    add("user", text); hist.push({ role: "user", content: text });
+    const ty = add("bot", ""); ty.classList.add("typing"); ty.innerHTML = "<span></span><span></span><span></span>";
+    const pq = plain(text);
+    const misspelt = (text.match(/\b[Hh][A-Za-z]{3,8}\b/g) || []).some(w => w.toLowerCase() !== "huelumi" && /^h(u|e)/i.test(w) && /[lm]/i.test(w) && lev(w.toLowerCase(), "huelumi") <= 2);
+    const ACC = /accura|reliab|precise|precision|exact|trust|guarantee|professional|official|government|govt|national|enterprise|commercial|large[- ]scale|mistake|error[- ]?free|certif|compliant|standard|survey|legit for|can (i|we) rely|depend on|serious use/i;
+    let cloudText = null;
+    const crisis = feelings(text);
+    if (cloud !== false && !(crisis && /1767/.test(crisis))) {
+      await probeCloud();
+      if (cloud) { try { cloudText = await cloudReply(); } catch (e) { console.warn(e); } }
+      if (!cloudText && cloud === false && !gen && !loading && !phone) loadAI();
+    }
+    let reply = cloudText || ships(text) || feelings(text) || feelings(pq) || (ACC.test(pq) ? "Honest answer: Huelumi is an estimate, not a professional survey. It models how walls weaken Wi-Fi on a 2.4 GHz map, but it ignores furniture, people, reflections, 5 GHz and the exact hardware, and it reads your plan automatically, which can be wrong. Use it to compare layouts and spot likely dead zones. For anything official, large-scale or high-stakes, get a licensed network engineer to do an on-site survey with real measurements, and don't rely on Huelumi or on me alone." : null) || (/spell|spelt|typo|wrong name|name wrong/i.test(text) || misspelt ? "It's spelled Huelumi: H-U-E-L-U-M-I. Sorry about the typo earlier! I'm a small AI and sometimes mix up letters, so the name on the page is always the right one." : null) || followUp(text) || followUp(pq), topic = "";
+    if (reply == null) reply = planAnswer(pq);
+    if (reply == null && (MAKER.test(pq) || (PRICE.test(pq) && !HW.test(pq)))) { reply = quickAnswer(pq); topic = MAKER.test(pq) ? "maker" : "price"; }
+    if (reply == null && (lite || !gen) && homey.test(pq)) { reply = quickAnswer(pq); if (reply) topic = "fixed"; }
+    if (reply == null && (lite || !gen) && /huelumi|twinkle|this (site|website|app|tool)|your (site|website|app)/i.test(pq)) { reply = "Huelumi is a free website for planning home Wi-Fi in Singapore, made by a Year 1 Business Analytics (BZA) undergraduate at NUS. You load your floor plan, place your router, ceiling APs and mesh nodes, see the Wi-Fi in every room, then download a handover sheet for your contractor. No account, and nothing is uploaded."; topic = "fixed"; }
+    if (reply == null && /^(hi|hello|hey|thanks|thank you)\b/i.test(pq)) reply = quickAnswer(pq);
+    if (reply == null && (gen || loading)) {
+      if (!gen) { ty.classList.remove("typing"); ty.textContent = `One moment, I'm still waking up (${loadPct}%)…`; await loading; }
+      if (gen) { try { reply = await aiReply(pq, ty); } catch (e) { console.warn(e); reply = null; } }
+    }
+    if (reply == null || !reply) reply = quickAnswer(pq) || (aiFailed ? "My AI couldn't start in this browser (the reason is under the button above), so right now I can only answer questions about Wi-Fi, your coverage, cabling and Huelumi. Tap the button to try again." : "Turn on my AI brain with the button above to ask me anything. For now I can answer questions about your coverage, cable runs and the FAQ.");
+    setText(ty, "bot", reply); ty.classList.remove("typing"); hist.push({ role: "assistant", content: reply });
+    if (!followUp(text)) lastTopic = topic;
+    sending = false; $("chatSend").disabled = false; if (!phone) inp.focus();
+  }
+  function chips() { $("chatChips").innerHTML = ""; for (const c of ["Which rooms are weak?", "AP or mesh node?", "How much Cat6 do I need?", "Tell me a fun fact"]) { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => send(c); $("chatChips").appendChild(b); } }
+  function toggle(open) {
+    $("chat").hidden = !open; $("chatFab").setAttribute("aria-expanded", open);
+    if (open && !opened) {
+      opened = true;
+      add("bot", "Hi, I'm Twinkle ✨ I can see your plan, hardware and coverage, and I'm happy to chat about anything else too. What's on your mind?"); chips();
+      setStatus("Connecting…");
+      probeCloud().then(ok => { if (ok) cloudOn(); else if (phone) { $("chatAI").hidden = false; setStatus("Quick answers"); $("chatDot").className = "off"; } else loadAI(); });
+    }
+    if (open && !phone) setTimeout(() => inp.focus(), 50);
+  }
+  $("chatAI").onclick = () => { $("chatAI").hidden = true; gen = null; loadAI(); };
+  $("chatFab").onclick = () => toggle($("chat").hidden);
+  $("chatX").onclick = () => { toggle(false); $("chatFab").focus(); };
+  $("chatF").onsubmit = e => { e.preventDefault(); const v = inp.value; inp.value = ""; inp.style.height = ""; send(v); };
+  inp.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("chatF").requestSubmit(); } };
+  inp.oninput = () => { inp.style.height = ""; inp.style.height = Math.min(110, inp.scrollHeight) + "px"; };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("chat").hidden) toggle(false); });
+}
 
 // ---------- start ----------
 window.__readDbg = im => { const r = imageToMaterial(im); return r ? { mat: Array.from(r.mat), info: r.dbg } : null; };
