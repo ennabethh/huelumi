@@ -3,7 +3,7 @@
 <link rel="icon" href="__FAVICON__">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday product, confident and calm
    IDEA a Wi-Fi survey and mesh planner laid over your own HDB floor plan, in daylight
@@ -64,10 +64,9 @@ h3{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
 .panel{display:grid;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
 .sec{--acc:#e8557a;--tint:#fff1f4;border-top:4px solid var(--acc);background:linear-gradient(180deg,var(--tint),#fff 72px)}
-.sec.s-home{--acc:#ff8fa3;--tint:#fff0f3}.sec.s-route{--acc:#ffb23e;--tint:#fff6e8}.sec.s-tune{--acc:#b5d93a;--tint:#f6fbe6}.sec.s-save{--acc:#3d2448;--tint:#f5eff7}
+.sec.s-home{--acc:#ff8fa3;--tint:#fff0f3}.sec.s-route{--acc:#ffb23e;--tint:#fff6e8}.sec.s-tune{--acc:#b5d93a;--tint:#f6fbe6}.sec.s-save{--acc:#5bc0eb;--tint:#ecf8fe}
 .sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
 .sec-h i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#2a1733;font:700 13px Unbounded,sans-serif;font-style:normal;display:grid;place-items:center}
-.sec.s-save .sec-h i{color:#fff}
 .sec-h h3{margin:0}.sec-h small{margin-left:auto;color:var(--soft);font-size:13px}
 .sub-h{margin:16px 0 8px;font:600 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .drop{display:flex;align-items:center;gap:14px;border:2px dashed #ff8fa3;background:#fff;border-radius:14px;padding:16px;cursor:pointer;position:relative;transition:background .15s,border-color .15s}
@@ -142,7 +141,7 @@ h3{font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;margin:0 0 10px}
 #samples .quick .chip,.quick .chip{border-radius:12px;text-align:left;padding:10px 12px;min-height:56px;font:600 14px "Plus Jakarta Sans",sans-serif}
 .quick .chip small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
 .quick .chip[aria-pressed=true] small{color:#e8d9ee}
-dialog.sheet{border:0;border-radius:16px;padding:0;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}
+dialog.sheet{border:0;border-radius:16px;padding:0;width:min(1080px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:var(--shadow);background:var(--panel);color:var(--ink)}
 dialog.sheet::backdrop{background:rgba(42,23,51,.45)}
 .sheet-h{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
 .sheet-h h3{margin:0 auto 0 0;font:600 17px "Plus Jakarta Sans",sans-serif}
@@ -182,6 +181,17 @@ details.more[open] summary::after{content:"−"}
 .saved{display:grid;gap:6px;margin-top:10px}
 .saved div{display:flex;gap:8px;align-items:center}
 .saved button.ld{flex:1;text-align:left;justify-content:flex-start}
+.handover{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 32px;align-items:start;padding:22px 24px}
+.ho-lead{margin:0 0 16px;color:var(--soft);font-size:15px;max-width:62ch}
+.ho-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.ho-list li{display:grid;gap:4px;align-content:start;padding:14px 18px 2px 0;font-size:14px}
+.ho-list li+li{padding-left:18px;border-left:1px solid var(--line)}
+.ho-list b{font-weight:600}.ho-list span{color:var(--soft);font-size:13px;line-height:1.5}
+.ho-side{padding-left:32px;border-left:1px solid var(--line);align-self:stretch}
+.ho-side .sheetbtn{width:100%}
+.ho-fmt{margin:6px 0 0;font-size:13px;text-align:center}
+.ho-sub{margin:18px 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:900px){.handover{grid-template-columns:minmax(0,1fr);padding:18px}.ho-side{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}.ho-list{grid-template-columns:minmax(0,1fr)}.ho-list li,.ho-list li+li{padding:12px 0 2px;border-left:0}.ho-list li+li{border-top:1px solid var(--line)}}
 .share-out{width:100%;margin-top:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font:14px "Plus Jakarta Sans",sans-serif}
 .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -332,19 +342,6 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
         <div class="rooms" id="rooms"></div>
         <p class="muted" id="roomTip"></p>
       </div>
-      <div class="card sec s-save">
-        <div class="sec-h"><i>5</i><h3>Hand over and share</h3></div>
-        <button class="btn primary sheetbtn" id="bSheet">Contractor handover sheet</button>
-        <p class="muted" style="margin:6px 0 12px">Floor plan with every data point, AP and device pinned in metres, cable runs, and a bill of materials for your ID or electrician.</p>
-        <div class="row">
-          <button class="btn" id="bSave">Save this setup</button>
-          <button class="btn" id="bShare">Copy share link</button>
-          <button class="btn" id="bPng">Download image</button>
-        </div>
-        <input class="share-out" id="shareOut" readonly hidden aria-label="Share link">
-        <p class="muted" id="saveMsg">Setups are saved in this browser only.</p>
-        <div class="saved" id="savedList"></div>
-      </div>
       </div>
       <div class="bcol">
       <div class="card sec s-dev">
@@ -391,6 +388,30 @@ footer .logo svg{width:28px;height:28px;border-radius:8px}
         </details>
       </div>
 
+      </div>
+      <div class="card sec s-save handover">
+        <div class="ho-main">
+          <div class="sec-h"><i>5</i><h3>Hand over and share</h3></div>
+          <p class="ho-lead">A drawing set for your ID or electrician: one layout drawing per level, followed by the bill of materials.</p>
+          <ul class="ho-list">
+            <li><b>Layout drawings</b><span>Router, access points, mesh nodes, devices and data points, positioned in metres from a fixed corner.</span></li>
+            <li><b>Equipment and cable schedules</b><span>Mounting details, Cat6 run lengths and the expected signal at each point.</span></li>
+            <li><b>Bill of materials</b><span>Quantities to purchase, installation notes and a sign-off block for both parties.</span></li>
+          </ul>
+        </div>
+        <div class="ho-side">
+          <button class="btn primary sheetbtn" id="bSheet">Contractor handover sheet</button>
+          <p class="muted ho-fmt">A4 drawing set · PDF or image</p>
+          <p class="ho-sub">Save or share this setup</p>
+          <div class="row">
+            <button class="btn" id="bSave">Save this setup</button>
+            <button class="btn" id="bShare">Copy share link</button>
+            <button class="btn" id="bPng">Download image</button>
+          </div>
+          <input class="share-out" id="shareOut" readonly hidden aria-label="Share link">
+          <p class="muted" id="saveMsg">Setups are saved in this browser only.</p>
+          <div class="saved" id="savedList"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1331,65 +1352,69 @@ function planBox(L, its) {             // crop to the plan, keep the origin at t
   return { ax, ay, bw: bx - ax + 1, bh: by - ay + 1, o };
 }
 // sheet layout: A4 at 150 dpi, drawing frame with a title block along the bottom
-const FX = 40, TB = 120, TY = PH - FX - TB, DF = "Unbounded, 'Plus Jakarta Sans', sans-serif", ZEB = "#faf6fa";
+const FX = 40, TB = 124, TY = PH - FX - TB, CF = "'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif", RF = "'Source Serif 4', Georgia, serif", K = "#1d1d20", M = "#5b5b62", HL = "#cfcfd4";
 let logoImg = null;
 const loadLogo = () => logoImg || (logoImg = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = document.querySelector('link[rel="icon"]').href; }));
+function hline(g, x1, y1, x2, y2) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
 function sheetFrame(g, logo, o) {
   g.fillStyle = "#fff"; g.fillRect(0, 0, PW, PH);
-  g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(FX, FX, PW - 2 * FX, PH - 2 * FX);
-  const gr = g.createLinearGradient(FX, 0, PW - FX, 0); gr.addColorStop(0, "#ff8fa3"); gr.addColorStop(.6, "#ffb23e"); gr.addColorStop(1, "#c6e84b");
-  g.fillStyle = gr; g.fillRect(FX, TY, PW - 2 * FX, 6);
-  g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(FX, TY); g.lineTo(PW - FX, TY); g.stroke();
-  const xs = [FX, 380, 700, 910, 1060, PW - FX], mid = TY + 78;
-  g.strokeStyle = "#cbbccf"; g.lineWidth = 1; g.beginPath();
-  g.moveTo(xs[1], TY + 6); g.lineTo(xs[1], PH - FX);
-  for (let i = 2; i < 5; i++) { g.moveTo(xs[i], TY + 6); g.lineTo(xs[i], mid); }
-  g.moveTo(xs[1], mid); g.lineTo(PW - FX, mid); g.stroke();
-  if (logo) g.drawImage(logo, FX + 22, TY + 26, 64, 64);
-  g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = INK; g.font = `600 28px ${DF}`; g.fillText("Huelumi", FX + 100, TY + 62);
-  g.fillStyle = SOFT; g.font = `500 14px ${SF}`; g.fillText("Home network planner", FX + 101, TY + 88);
-  const cell = (i, label, value, big) => { g.fillStyle = SOFT; g.font = `700 11px ${SF}`; g.fillText(label.toUpperCase(), xs[i] + 16, TY + 32);
-    g.fillStyle = INK; g.font = big ? `600 24px ${DF}` : `600 18px ${SF}`; g.fillText(fitText(g, value, xs[i + 1] - xs[i] - 30), xs[i] + 16, TY + 62); };
-  cell(1, "Project", o.project); cell(2, "Drawing", o.drawing);
-  cell(3, "Date", new Date().toLocaleDateString("en-SG", { day: "numeric", month: "short", year: "numeric" })); cell(4, "Sheet", `${o.page} / ${o.pages}`, true);
-  g.fillStyle = SOFT; g.font = `500 13px ${SF}`;
-  g.fillText(fitText(g, `Wi-Fi target: ${GOALS[goal].toLowerCase()}. Signal levels are 2.4 GHz estimates from the wall layout; confirm on site before drilling or closing up ceilings.`, PW - FX - xs[1] - 32), xs[1] + 16, TY + 106);
+  g.strokeStyle = K; g.lineWidth = 2.5; g.strokeRect(FX, FX, PW - 2 * FX, PH - 2 * FX);
+  const R = PW - FX, B = PH - FX, mid = TY + TB / 2, c0 = 300;
+  g.lineWidth = 2; hline(g, FX, TY, R, TY);
+  g.lineWidth = 1; hline(g, c0, TY, c0, B); hline(g, c0, mid, R, mid);
+  for (const x of [640, 1000]) hline(g, x, TY, x, mid);
+  for (const x of [640, 830, 1000]) hline(g, x, mid, x, B);
+  if (logo) g.drawImage(logo, FX + 20, TY + 22, 46, 46);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = INK; g.font = `600 22px Unbounded, 'Plus Jakarta Sans', sans-serif`; g.fillText("Huelumi", FX + 80, TY + 46);
+  g.fillStyle = M; g.font = `italic 400 14px ${RF}`; g.fillText("Home network planning", FX + 80, TY + 66);
+  g.font = `400 12px ${CF}`; g.fillText("huelumi.vercel.app", FX + 20, TY + 104);
+  const cell = (x1, x2, y, label, value, big) => {
+    g.fillStyle = M; g.font = `500 10.5px ${CF}`; g.fillText(label.toUpperCase(), x1 + 12, y + 18);
+    g.fillStyle = K; g.font = big ? `600 20px ${CF}` : `500 16px ${CF}`; g.fillText(fitText(g, value, x2 - x1 - 24), x1 + 12, y + 45); };
+  cell(c0, 640, TY, "Project", o.project); cell(640, 1000, TY, "Drawing title", o.drawing); cell(1000, R, TY, "Sheet", `${o.page} of ${o.pages}`, true);
+  cell(c0, 640, mid, "Status", "For coordination. Not for construction");
+  cell(640, 830, mid, "Date", new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }));
+  cell(830, 1000, mid, "Drawing no.", `HL-${String(o.page).padStart(2, "0")}`); cell(1000, R, mid, "Revision", "A");
 }
-function sheetHeading(g, title, sub, chips) {
-  g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = INK; g.font = `600 34px ${DF}`; g.fillText(title, 64, 112);
-  g.fillStyle = SOFT; g.font = `500 18px ${SF}`; g.fillText(sub, 64, 146);
-  let x = PW - 64; g.font = `600 15px ${SF}`;
-  for (const [t, col] of [...chips].reverse()) { const w = g.measureText(t).width + 28; x -= w;
-    g.fillStyle = col || "#f8f2f7"; g.beginPath(); g.roundRect(x, 86, w, 36, 18); g.fill(); g.strokeStyle = LINE; g.lineWidth = 1; g.stroke();
-    g.fillStyle = INK; g.textBaseline = "middle"; g.fillText(t, x + 14, 105); g.textBaseline = "alphabetic"; x -= 10; }
-  g.strokeStyle = LINE; g.lineWidth = 2; g.beginPath(); g.moveTo(64, 170); g.lineTo(PW - 64, 170); g.stroke();
+function sheetHeading(g, title, sub, stats) {
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = K; g.font = `600 30px ${CF}`; g.fillText(title.toUpperCase(), 64, 106);
+  g.fillStyle = M; g.font = `italic 400 17px ${RF}`; g.fillText(sub, 64, 136);
+  let x = PW - 64; const y = 82, h = 58; g.strokeStyle = K; g.lineWidth = 1;
+  for (const [l, v] of [...stats].reverse()) {
+    g.font = `500 10.5px ${CF}`; const w = Math.max(120, g.measureText(l.toUpperCase()).width + 26); x -= w; g.strokeRect(x, y, w, h);
+    g.fillStyle = M; g.fillText(l.toUpperCase(), x + 12, y + 19); g.fillStyle = K; g.font = `600 21px ${CF}`; g.fillText(v, x + 12, y + 46); }
+  g.lineWidth = 2; hline(g, 64, 162, PW - 64, 162);
 }
-function secLabel(g, t, x, y) { g.fillStyle = "#e8557a"; g.fillRect(x, y - 13, 5, 18); g.fillStyle = INK; g.font = `700 17px ${SF}`; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText(t.toUpperCase(), x + 14, y + 2); }
-// cols: [label, width, align]; cells: string or {t, badge, c}
+let secNo = 0;
+function secLabel(g, t, x, y, w = PW - 64 - x) {
+  secNo++; g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = K; g.font = `600 15px ${CF}`;
+  g.fillText(`${secNo}.  ${t.toUpperCase()}`, x, y + 2); g.strokeStyle = K; g.lineWidth = 1; hline(g, x, y + 10, x + w, y + 10);
+}
+// cols: [label, width, align]; cells: string or {t, tag, f, c}
 function sheetTable(g, x, y, cols, rows, rh = 34) {
   const W = cols.reduce((a, c) => a + c[1], 0);
-  g.fillStyle = INK; g.beginPath(); g.roundRect(x, y, W, 36, [8, 8, 0, 0]); g.fill();
-  g.fillStyle = "#fff"; g.font = `700 14px ${SF}`; g.textBaseline = "middle";
-  let cx = x; for (const [h, w, al] of cols) { g.textAlign = al || "left"; g.fillText(h, al === "right" ? cx + w - 12 : cx + 12, y + 18); cx += w; }
-  y += 36;
+  g.fillStyle = M; g.font = `500 11.5px ${CF}`; g.textBaseline = "middle";
+  let cx = x; for (const [h, w, al] of cols) { g.textAlign = al || "left"; g.fillText(h.toUpperCase(), al === "right" ? cx + w - 10 : cx + 10, y + 16); cx += w; }
+  y += 30; g.strokeStyle = K; g.lineWidth = 1.5; hline(g, x, y, x + W, y);
   rows.forEach((r, i) => {
-    if (i % 2) { g.fillStyle = ZEB; g.fillRect(x, y, W, rh); }
     cx = x; r.forEach((v, ci) => { const [, w, al] = cols[ci], o = typeof v === "object" && v ? v : { t: String(v) };
       g.textAlign = al || "left";
-      if (o.badge) { g.font = `700 13px ${SF}`; const bw = g.measureText(o.t).width + 14; g.fillStyle = o.badge; g.beginPath(); g.roundRect(cx + 10, y + rh / 2 - 11, bw, 22, 6); g.fill(); g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(o.t, cx + 17, y + rh / 2 + 1); }
-      else { g.font = o.f || `500 15px ${SF}`; g.fillStyle = o.c || INK; g.fillText(fitText(g, o.t, w - 22), al === "right" ? cx + w - 12 : cx + 12, y + rh / 2 + 1); }
+      if (o.tag) { g.font = `600 13px ${CF}`; const bw = g.measureText(o.t).width + 14; g.strokeStyle = K; g.lineWidth = 1; g.strokeRect(cx + 10, y + rh / 2 - 11, bw, 22); g.fillStyle = K; g.textAlign = "left"; g.fillText(o.t, cx + 17, y + rh / 2 + 1); }
+      else { g.font = o.f || `400 15px ${CF}`; g.fillStyle = o.c || K; g.fillText(fitText(g, o.t, w - 20), al === "right" ? cx + w - 10 : cx + 10, y + rh / 2 + 1); }
       cx += w; });
-    y += rh;
+    y += rh; g.strokeStyle = i === rows.length - 1 ? K : HL; g.lineWidth = 1; hline(g, x, y, x + W, y);
   });
-  g.strokeStyle = LINE; g.lineWidth = 1; g.strokeRect(x, y - rows.length * rh - 36, W, rows.length * rh + 36);
   g.textAlign = "left"; g.textBaseline = "alphabetic"; return y;
 }
 function levelPage(k, L, items, name, page, pages, logo) {
   const c = document.createElement("canvas"); c.width = PW; c.height = PH; const g = c.getContext("2d");
   const its = items.filter(t => t.z === k), pxm = L.plan.pxm || 0.1, multi = floors.length > 1;
   sheetFrame(g, logo, { project: name, drawing: multi ? `Level ${k + 1} layout` : "Network layout", page, pages });
-  sheetHeading(g, multi ? `Level ${k + 1}` : "Network layout", "Equipment positions, Cat6 runs and Wi-Fi coverage",
-    [[`${Math.round(L.good * 100)}% ${GOALS[goal].replace("Good for ", "")}`, "#f1f8dc"], [`${Math.round(L.dead * 100)}% dead zones`, L.dead > 0.02 ? "#ffe6ea" : null]]);
+  secNo = 0;
+  sheetHeading(g, multi ? `Network layout, level ${k + 1}` : "Network layout", "Equipment positions, Cat6 cable runs and estimated Wi-Fi coverage",
+    [[`Coverage, ${GOALS[goal].replace("Good for ", "")}`, `${Math.round(L.good * 100)}%`], ["Dead zones", `${Math.round(L.dead * 100)}%`]]);
   const nRows = Math.min(10, its.length || 1), B = planBox(L, its), BW = 1000, BH = 800 + (10 - nRows) * 30, cell = Math.min(BW / B.bw, BH / B.bh), ox = 150 + (BW - B.bw * cell) / 2, oy = 222 + (BH - B.bh * cell) / 2;
   const X = x => ox + (x - B.ax + .5) * cell, Y = y => oy + (y - B.ay + .5) * cell, u = Math.max(1.1, Math.min(1.8, cell / 7));
   const hc = document.createElement("canvas"); hc.width = hc.height = S; const hg = hc.getContext("2d"), hi = hg.createImageData(S, S);
@@ -1399,15 +1424,15 @@ function levelPage(k, L, items, name, page, pages, logo) {
   for (let i = 0; i < S * S; i++) { const m = L.mat[i]; if (!m) continue; const col = m === 3 ? [42, 23, 51] : WALLC[m]; wi.data[i * 4] = col[0]; wi.data[i * 4 + 1] = col[1]; wi.data[i * 4 + 2] = col[2]; wi.data[i * 4 + 3] = 255; }
   wg.putImageData(wi, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(wc, B.ax, B.ay, B.bw, B.bh, ox, oy, B.bw * cell, B.bh * cell); g.imageSmoothingEnabled = true;
   const [x0, y0] = B.o, W = (B.ax + B.bw - x0) * pxm, H = (B.ay + B.bh - y0) * pxm, step = Math.max(W, H) > 18 ? 2 : 1;
-  g.strokeStyle = SOFT; g.fillStyle = SOFT; g.lineWidth = 1.5; g.font = `600 13px ${SF}`; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  g.strokeStyle = M; g.fillStyle = M; g.lineWidth = 1.2; g.font = `400 13px ${CF}`; g.textAlign = "center"; g.textBaseline = "alphabetic";
   const rx = v => ox + (x0 - B.ax + v / pxm) * cell, ry = v => oy + (y0 - B.ay + v / pxm) * cell;
   g.beginPath(); g.moveTo(rx(0), oy - 14); g.lineTo(rx(Math.floor(W)), oy - 14); g.moveTo(ox - 14, ry(0)); g.lineTo(ox - 14, ry(Math.floor(H))); g.stroke();
   for (let m = 0; m <= W; m += step) { g.beginPath(); g.moveTo(rx(m), oy - 20); g.lineTo(rx(m), oy - 8); g.stroke(); g.fillText(`${m}`, rx(m), oy - 25); }
   g.textAlign = "right"; g.textBaseline = "middle";
   for (let m = step; m <= H; m += step) { g.beginPath(); g.moveTo(ox - 20, ry(m)); g.lineTo(ox - 8, ry(m)); g.stroke(); g.fillText(`${m}`, ox - 25, ry(m)); }
   g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillText("m", rx(Math.floor(W / step) * step) + 12, oy - 22);
-  g.font = `600 14px ${SF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
-  for (const r of L.rooms.list) { const nm = (L.roomMeta[r.no] || {}).name || r.auto; g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = 5; g.strokeText(nm, X(r.lx), Y(r.ly) + 22 * u); g.fillStyle = SOFT; g.fillText(nm, X(r.lx), Y(r.ly) + 22 * u); }
+  g.font = `500 14px ${CF}`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  for (const r of L.rooms.list) { const nm = ((L.roomMeta[r.no] || {}).name || r.auto).toUpperCase(); g.strokeStyle = "rgba(255,255,255,.92)"; g.lineWidth = 5; g.strokeText(nm, X(r.lx), Y(r.ly) + 22 * u); g.fillStyle = K; g.fillText(nm, X(r.lx), Y(r.ly) + 22 * u); }
   if (L.plan.entrance) { const [ex, ey] = L.plan.entrance; pillTag(g, "Entrance", X(ex), Y(ey), 1.3, INK); }
   const m0 = routers[0];
   for (const t of its) if (t.t === "ap" || t.t === "lan") cableLine(g, m0, t, cell, ox - B.ax * cell, oy - B.ay * cell, u);
@@ -1415,23 +1440,24 @@ function levelPage(k, L, items, name, page, pages, logo) {
   for (const t of its) if (t.dev) devPin(g, t.dev, t.j, X(t.x), Y(t.y), u);
   // legend strip
   const LY = Math.round(oy + B.bh * cell + 24);
-  g.fillStyle = ZEB; g.beginPath(); g.roundRect(64, LY, PW - 128, 44, 10); g.fill();
-  let lx = 84; const ly = LY + 22; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `500 14px ${SF}`;
-  const key = (draw, label) => { draw(lx, ly); g.fillStyle = SOFT; g.fillText(label, lx + 28, ly); lx += 48 + g.measureText(label).width; };
+  g.strokeStyle = HL; g.lineWidth = 1; g.strokeRect(64, LY, PW - 128, 44);
+  const ly = LY + 22; g.textAlign = "left"; g.textBaseline = "middle"; g.fillStyle = K; g.font = `600 12px ${CF}`; g.fillText("LEGEND", 80, ly);
+  let lx = 80 + g.measureText("LEGEND").width + 24; g.font = `400 14px ${CF}`;
+  const key = (draw, label) => { draw(lx, ly); g.fillStyle = M; g.fillText(label, lx + 28, ly); lx += 44 + g.measureText(label).width; };
   key((x, y) => { g.fillStyle = INK; g.fillRect(x, y - 8, 18, 16); }, "Structural RC / shelter: no hacking or drilling");
   key((x, y) => { g.fillStyle = "rgb(180,156,200)"; g.fillRect(x, y - 8, 18, 16); }, "Partition");
   key((x, y) => { cableLine(g, { x: 0, y: 0, z: 0 }, { x: 2.2, y: 0, z: 0 }, 8, x - 4, y - 4, 1); }, "Cat6 run");
   key((x, y) => { const gr = g.createLinearGradient(x, 0, x + 18, 0); gr.addColorStop(0, lutHex(-88)); gr.addColorStop(1, lutHex(-45)); g.fillStyle = gr; g.fillRect(x, y - 8, 18, 16); }, "Wi-Fi, weak to strong");
   // equipment schedule
   secLabel(g, "Equipment schedule", 64, LY + 84);
-  const rowsMax = 10, rows = its.slice(0, rowsMax).map(t => [{ t: t.tag, badge: t.hw ? INK : t.col }, t.name, ((t.x - x0) * pxm).toFixed(1), ((t.y - y0) * pxm).toFixed(1), { t: t.mount, c: SOFT }, t.cable,
-    { t: t.sig ? t.sig + (t.need != null && t.sig !== "–" ? (t.ok ? " · OK" : " · weak") : t.hw && t.sig ? (t.ok ? " · OK" : " · weak") : "") : "–", c: t.ok ? INK : "#c43a5c", f: `600 15px ${SF}` }]);
-  let ty = sheetTable(g, 64, LY + 102, [["Tag", 92], ["Item", 190], ["X m", 74, "right"], ["Y m", 74, "right"], ["Mount and install", 404], ["Cat6", 82, "right"], ["Signal", 196]], rows);
-  g.font = `500 15px ${SF}`; g.fillStyle = SOFT;
+  const rowsMax = 10, rows = its.slice(0, rowsMax).map(t => [{ t: t.tag, tag: 1 }, { t: t.name, f: `500 15px ${CF}` }, ((t.x - x0) * pxm).toFixed(2), ((t.y - y0) * pxm).toFixed(2), { t: t.mount, f: `400 14px ${RF}`, c: M }, t.cable,
+    { t: t.sig ? t.sig + (t.need != null && t.sig !== "–" ? (t.ok ? ", OK" : ", weak") : t.hw && t.sig ? (t.ok ? ", OK" : ", weak") : "") : "–", c: t.ok ? K : "#b3261e" }]);
+  let ty = sheetTable(g, 64, LY + 100, [["Tag", 88], ["Item", 186], ["X (m)", 80, "right"], ["Y (m)", 80, "right"], ["Mounting and installation", 402], ["Cat6", 80, "right"], ["Signal", 196]], rows);
+  g.font = `italic 400 14px ${RF}`; g.fillStyle = M;
   if (!its.length) g.fillText("Nothing placed on this level. Its coverage comes from the hardware on the other levels.", 76, ty + 26);
   else if (its.length > rowsMax) g.fillText(`+ ${its.length - rowsMax} more items on the bill of materials.`, 76, ty + 26);
-  g.font = `500 13px ${SF}`;
-  wrapText(g, `X and Y are metres from the top-left outer corner of this plan (0 on the rulers). Cat6 lengths run from the main router along the walls${multi ? " and up the storeys" : ""}, plus 3 m to terminate.`, 64, TY - 30, PW - 128, 20);
+  g.font = `italic 400 13.5px ${RF}`; g.fillStyle = M;
+  wrapText(g, `Notes: X and Y are measured in metres from the top-left outer corner of this plan (0 on the rulers). Cat6 lengths run from the main router along the walls${multi ? " and up the storeys" : ""}, with 3 m added for termination. Signal levels are 2.4 GHz estimates based on the wall layout and must be confirmed on site before drilling or closing up ceilings.`, 64, TY - 46, PW - 128, 20);
   return c;
 }
 function summaryPage(Ls, items, name, page, pages, logo) {
@@ -1439,8 +1465,9 @@ function summaryPage(Ls, items, name, page, pages, logo) {
   const aps = items.filter(t => t.t === "ap"), nodes = items.filter(t => t.t === "node"), lans = items.filter(t => t.t === "lan"), devs = items.filter(t => t.dev && t.t !== "lan");
   const drops = [...aps, ...lans], cat6 = drops.reduce((a, t) => a + parseInt(t.cable), 0), ports = aps.length + lans.length, multi = floors.length > 1;
   sheetFrame(g, logo, { project: name, drawing: "Bill of materials", page, pages });
-  sheetHeading(g, "Bill of materials", "What to buy, cable schedule and installation notes",
-    [[`${drops.length} Cat6 drop${drops.length === 1 ? "" : "s"}`], [`≈ ${Math.ceil(cat6 * 1.1)} m cable`], [`${1 + aps.length + nodes.length} Wi-Fi unit${aps.length + nodes.length ? "s" : ""}`, "#fff1dc"]]);
+  secNo = 0;
+  sheetHeading(g, "Bill of materials", "Materials schedule, Cat6 cable schedule and installation notes",
+    [["Cat6 drops", `${drops.length}`], ["Cable, incl. 10%", `${Math.ceil(cat6 * 1.1)} m`], ["Wi-Fi units", `${1 + aps.length + nodes.length}`]]);
   const bom = [[1, "Wi-Fi router (main)", "At the fibre termination point, with a power socket"]];
   if (aps.length) bom.push([aps.length, "Ceiling access point, PoE", `${aps.map(t => t.tag).join(", ")}. Ceiling mount, Wi-Fi 6 or newer, same brand for roaming`]);
   if (nodes.length) bom.push([nodes.length, "Mesh node", `${nodes.map(t => t.tag).join(", ")}. Same system as the router; one power socket each`]);
@@ -1452,46 +1479,42 @@ function summaryPage(Ls, items, name, page, pages, logo) {
     if (drops.length >= 4) bom.push([1, "Patch panel or keystone box", "At the router, keeps the cable ends tidy"]);
   }
   for (const t of Object.keys(DEV)) { const n = devs.filter(d => d.t === t).length; if (n) bom.push([n, DEV[t].name, `Needs ${dbm(DEV[t].need)} dBm or better where it is mounted`]); }
-  secLabel(g, "What to buy", 64, 214);
-  let y = sheetTable(g, 64, 232, [["#", 56, "right"], ["Qty", 96, "right"], ["Item", 390], ["Notes", 570]], bom.map(([q, it, n], i) => [{ t: `${i + 1}`, c: SOFT }, { t: String(q), f: `700 15px ${SF}` }, { t: it, f: `600 15px ${SF}` }, { t: n, c: SOFT }]), 36);
+  secLabel(g, "Materials schedule", 64, 214);
+  let y = sheetTable(g, 64, 234, [["Item", 56, "right"], ["Qty", 96, "right"], ["Description", 390], ["Remarks", 570]], bom.map(([q, it, n], i) => [{ t: `${i + 1}`, c: M }, { t: String(q), f: `600 15px ${CF}` }, { t: it, f: `500 15px ${CF}` }, { t: n, f: `400 14.5px ${RF}`, c: M }]), 36);
   // cable schedule | coverage
   y += 50; const y0 = y;
-  secLabel(g, "Cat6 cable schedule", 64, y);
-  let yl = y + 18;
-  if (drops.length) yl = sheetTable(g, 64, yl, [["Tag", 90], ["Run to", 220], ["Level", 90], ["Length", 120, "right"]], drops.slice(0, 9).map(t => [{ t: t.tag, badge: t.hw ? INK : t.col }, t.name, multi ? `${t.z + 1}` : "–", { t: t.cable, f: `700 15px ${SF}` }]), 32);
-  else { g.font = `500 15px ${SF}`; g.fillStyle = SOFT; yl = wrapText(g, "No cabled points yet. Add a ceiling AP or a LAN data point to plan Cat6 runs.", 64, yl + 24, 500, 22); }
-  secLabel(g, "Coverage", 664, y);
-  let yr = y + 18; const bw = Ls.length > 1 ? 250 : 512;
-  Ls.forEach((L, k) => { const bx = 664 + (k % 2) * (bw + 12), by = yr + Math.floor(k / 2) * 112;
-    g.fillStyle = ZEB; g.beginPath(); g.roundRect(bx, by, bw, 100, 12); g.fill(); g.strokeStyle = LINE; g.stroke();
-    g.fillStyle = INK; g.font = `600 34px ${DF}`; g.textBaseline = "alphabetic"; g.fillText(`${Math.round(L.good * 100)}%`, bx + 18, by + 52);
-    g.font = `600 14px ${SF}`; g.fillText(fitText(g, `${multi ? `Level ${k + 1} · ` : ""}${GOALS[goal].toLowerCase()}`, bw - 30), bx + 18, by + 74);
-    g.fillStyle = SOFT; g.font = `500 13px ${SF}`; g.fillText(`${Math.round(L.dead * 100)}% dead zones`, bx + 18, by + 92); });
-  yr += Math.ceil(Ls.length / (Ls.length > 1 ? 2 : 1)) * 112 + 8;
+  secLabel(g, "Cat6 cable schedule", 64, y, 540);
+  let yl = y + 20;
+  if (drops.length) yl = sheetTable(g, 64, yl, [["Tag", 90], ["Run to", 230], ["Level", 90], ["Length", 130, "right"]], drops.slice(0, 9).map(t => [{ t: t.tag, tag: 1 }, t.name, multi ? `${t.z + 1}` : "–", { t: t.cable, f: `600 15px ${CF}` }]), 32);
+  else { g.font = `italic 400 15px ${RF}`; g.fillStyle = M; yl = wrapText(g, "No cabled points in this design. Add a ceiling access point or a LAN data point to schedule Cat6 runs.", 64, yl + 28, 520, 23); }
+  secLabel(g, "Estimated coverage", 664, y);
+  let yr = sheetTable(g, 664, y + 20, [["Level", 150], [GOALS[goal].replace("Good for ", "Target: "), 200, "right"], ["Dead zones", 162, "right"]],
+    Ls.map((L, k) => [multi ? `Level ${k + 1}` : "Whole home", { t: `${Math.round(L.good * 100)}%`, f: `600 15px ${CF}` }, `${Math.round(L.dead * 100)}%`]), 32);
   const bad = items.filter(t => !t.ok);
-  g.font = `600 15px ${SF}`; g.fillStyle = bad.length ? "#c43a5c" : "#2f7a2b";
-  yr = wrapText(g, bad.length ? `Needs attention: ${bad.map(t => `${t.tag} (${t.sig})`).join(", ")}. Add an AP or node nearby before installing.` : "✓ Every device and mesh link has enough signal.", 664, yr + 14, 512, 22);
+  g.font = `400 15px ${RF}`; g.fillStyle = bad.length ? "#b3261e" : K;
+  yr = wrapText(g, bad.length ? `Attention: ${bad.map(t => `${t.tag} (${t.sig})`).join(", ")}. Add an access point or mesh node nearby before installation.` : "All devices and mesh links meet the required signal level.", 664, yr + 28, 512, 23);
   y = Math.max(yl, yr) + 50;
-  secLabel(g, "Installation notes", 64, y); y += 40;
+  secLabel(g, "Installation notes", 64, y); y += 42;
   const notes = [
-    "Walls drawn in dark plum are structural reinforced concrete or the household shelter. Don't hack or drill them; HDB doesn't allow it for structural walls or the shelter. Route cables through the false ceiling, cornice or trunking instead.",
-    aps.length ? "Each ceiling AP takes one Cat6 cable back to the PoE switch at the main router. It needs no power socket at the ceiling." : "If coverage is short, a Cat6 point in the ceiling now lets you add a ceiling AP later without hacking.",
-    nodes.length ? "Mesh nodes link back by Wi-Fi. Give each a power socket in the open, not inside a cabinet or behind the TV." : "",
-    "Run Cat6 in conduit or trunking with a draw wire. Leave about 3 m of slack at the router and 0.5 m at each point.",
-    "Positions are in metres from the top-left outer corner of each level, as on the rulers. Check them on site against the real walls.",
+    "Walls shown in dark plum are structural reinforced concrete or the household shelter. Do not hack or drill these walls; HDB does not permit works to structural walls or the shelter. Route cables through the false ceiling, cornice or trunking.",
+    aps.length ? "Each ceiling access point requires one Cat6 cable back to the PoE switch at the main router. No power socket is required at the ceiling." : "Where coverage is marginal, provide a spare Cat6 point in the ceiling so that an access point can be added later without hacking.",
+    nodes.length ? "Mesh nodes connect back by Wi-Fi. Provide a power socket for each in an open position, not inside a cabinet or behind the TV." : "",
+    "Run Cat6 in conduit or trunking with a draw wire. Leave approximately 3 m of slack at the router and 0.5 m at each point.",
+    "All positions are in metres from the top-left outer corner of each level, as shown on the rulers. Verify on site against the actual walls before installation.",
   ].filter(Boolean);
   g.textBaseline = "alphabetic";
-  notes.forEach((t, i) => { g.fillStyle = "#ffe3e9"; g.beginPath(); g.arc(78, y - 6, 13, 0, 7); g.fill(); g.fillStyle = "#c43a5c"; g.font = `700 14px ${SF}`; g.textAlign = "center"; g.fillText(`${i + 1}`, 78, y - 1); g.textAlign = "left";
-    g.fillStyle = INK; g.font = `500 16px ${SF}`; y = wrapText(g, t, 104, y, PW - 180, 25) + 12; });
+  notes.forEach((t, i) => { g.fillStyle = K; g.font = `600 15px ${CF}`; g.textAlign = "left"; g.fillText(`${secNo}.${i + 1}`, 64, y);
+    g.font = `400 16px ${RF}`; y = wrapText(g, t, 110, y, PW - 190, 25) + 10; });
   // sign-off
   const sy = Math.max(y + 40, TY - 120);
-  if (sy < TY - 50) { g.font = `500 13px ${SF}`; g.fillStyle = SOFT; g.strokeStyle = INK; g.lineWidth = 1;
-    [["Homeowner", 64], ["ID or contractor", 444], ["Date agreed", 824]].forEach(([t, x]) => { g.beginPath(); g.moveTo(x, sy + 40); g.lineTo(x + 340, sy + 40); g.stroke(); g.fillText(t.toUpperCase(), x, sy + 62); }); }
+  if (sy < TY - 50) { g.strokeStyle = K; g.lineWidth = 1;
+    [["Homeowner", "Name and signature", 64], ["ID or contractor", "Name and signature", 444], ["Date agreed", "DD / MM / YYYY", 824]].forEach(([t, d, x]) => { hline(g, x, sy + 40, x + 340, sy + 40);
+      g.fillStyle = K; g.font = `600 12px ${CF}`; g.fillText(t.toUpperCase(), x, sy + 60); g.fillStyle = M; g.font = `italic 400 13px ${RF}`; g.fillText(d, x, sy + 78); }); }
   return c;
 }
 let sheetPages = [];
 async function buildSheet() {
-  try { await Promise.all([`600 30px Unbounded`, `500 16px "Plus Jakarta Sans"`, `700 16px "Plus Jakarta Sans"`].map(f => document.fonts.load(f))); } catch (e) {}
+  try { await Promise.all([`600 22px Unbounded`, `500 16px "Plus Jakarta Sans"`, `700 16px "Plus Jakarta Sans"`, `400 16px "IBM Plex Sans Condensed"`, `500 16px "IBM Plex Sans Condensed"`, `600 16px "IBM Plex Sans Condensed"`, `400 16px "Source Serif 4"`, `italic 400 16px "Source Serif 4"`, `600 16px "Source Serif 4"`].map(f => document.fonts.load(f))); } catch (e) {}
   const logo = await loadLogo();
   const Ls = []; for (let k = 0; k < floors.length; k++) Ls.push(await levelData(k));
   const items = sheetItems(), s0 = plan.k != null && SAMPLES[plan.k], name = s0 ? s0.name : "Your floor plan", pages = Ls.length + 1;
